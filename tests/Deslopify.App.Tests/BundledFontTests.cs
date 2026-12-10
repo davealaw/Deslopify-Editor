@@ -1,9 +1,10 @@
+using System.Buffers.Binary;
+using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Media;
 using Avalonia.Platform;
-using SkiaSharp;
 
 namespace Deslopify.App.Tests;
 
@@ -12,10 +13,11 @@ namespace Deslopify.App.Tests;
 /// looks a little different. Headless drawing fakes typefaces, so this reads the shipped
 /// files and checks them against the names the theme asks for.
 ///
-/// Weight and slant are read from the file's own OS/2 table, not from <c>SKTypeface</c>:
-/// on macOS Skia asks CoreText, and the macOS 15 CI runner reported the bundled
-/// PlusJakartaSans-700 as weight 0 while newer macOS, Linux and Windows said 700. The
-/// question here is what the file declares, not how one OS version interprets it.
+/// The files are parsed HERE, from their bytes, not through <c>SKTypeface</c>. On macOS Skia
+/// asks CoreText, and the macOS 15 CI runner answered weight 0 for PlusJakartaSans-700 —
+/// both through <c>FontWeight</c> and through the OS/2 table CoreText handed back — while
+/// the file itself declares 700. The question is what the file declares, not what one OS
+/// version's font service makes of it.
 /// </summary>
 public class BundledFontTests
 {
@@ -37,11 +39,11 @@ public class BundledFontTests
             .Select(a =>
             {
                 using var stream = AssetLoader.Open(a);
-                using var face = SKTypeface.FromStream(stream);
-                var (weight, italic) = ReadOs2(face);
-                return (face.FamilyName, weight, Italic: italic);
+                using var buffer = new MemoryStream();
+                stream.CopyTo(buffer);
+                return Describe(buffer.ToArray(), a.AbsolutePath);
             })
-            .Where(f => f.FamilyName == first)
+            .Where(f => f.Family == first)
             .ToList();
 
         Assert.All(weights, w => Assert.Contains((first, w, false), shipped));
@@ -52,12 +54,50 @@ public class BundledFontTests
             $"{first} ships without its licence");
     }
 
-    /// <summary>usWeightClass (offset 4) and fsSelection bit 0, ITALIC (offset 62).</summary>
-    private static (int Weight, bool Italic) ReadOs2(SKTypeface face)
+    /// <summary>
+    /// Family: the typographic family (name id 16) when present, else the legacy family (1),
+    /// Windows platform, UTF-16BE — the name a font picker groups weights under. Weight:
+    /// OS/2 usWeightClass. Italic: OS/2 fsSelection bit 0.
+    /// </summary>
+    private static (string Family, int Weight, bool Italic) Describe(byte[] font, string what)
     {
-        const uint os2 = ('O' << 24) | ('S' << 16) | ('/' << 8) | '2';
-        Assert.True(face.TryGetTableData(os2, out var table), $"{face.FamilyName} has no OS/2 table");
-        Assert.True(table.Length >= 64, $"{face.FamilyName} has a truncated OS/2 table");
-        return ((table[4] << 8) | table[5], (table[63] & 1) != 0);
+        var os2 = Table(font, "OS/2", what);
+        var name = Table(font, "name", what);
+
+        var count = U16(name, 2);
+        var strings = name[U16(name, 4)..];
+        string? legacy = null, typographic = null;
+        for (var i = 0; i < count; i++)
+        {
+            var rec = name.Slice(6 + 12 * i, 12);
+            if (U16(rec, 0) != 3) continue; // Windows platform
+            var text = Encoding.BigEndianUnicode.GetString(strings.Slice(U16(rec, 10), U16(rec, 8)));
+            switch (U16(rec, 6))
+            {
+                case 1: legacy ??= text; break;
+                case 16: typographic ??= text; break;
+            }
+        }
+
+        var family = typographic ?? legacy;
+        Assert.True(family is not null, $"{what} names no family");
+        return (family!, U16(os2, 4), (U16(os2, 62) & 1) != 0);
     }
+
+    private static ReadOnlySpan<byte> Table(byte[] font, string tag, string what)
+    {
+        var tags = U16(font, 4);
+        for (var i = 0; i < tags; i++)
+        {
+            var entry = font.AsSpan(12 + 16 * i, 16);
+            if (Encoding.ASCII.GetString(entry[..4]) != tag) continue;
+            var offset = (int)BinaryPrimitives.ReadUInt32BigEndian(entry[8..]);
+            var length = (int)BinaryPrimitives.ReadUInt32BigEndian(entry[12..]);
+            return font.AsSpan(offset, length);
+        }
+        Assert.Fail($"{what} has no {tag} table");
+        return default;
+    }
+
+    private static int U16(ReadOnlySpan<byte> data, int at) => BinaryPrimitives.ReadUInt16BigEndian(data[at..]);
 }
