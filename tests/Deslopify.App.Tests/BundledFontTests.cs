@@ -11,6 +11,11 @@ namespace Deslopify.App.Tests;
 /// A font that fails to load is silent: Avalonia moves on to the fallback and the app merely
 /// looks a little different. Headless drawing fakes typefaces, so this reads the shipped
 /// files and checks them against the names the theme asks for.
+///
+/// Weight and slant are read from the file's own OS/2 table, not from <c>SKTypeface</c>:
+/// on macOS Skia asks CoreText, and the macOS 15 CI runner reported the bundled
+/// PlusJakartaSans-700 as weight 0 while newer macOS, Linux and Windows said 700. The
+/// question here is what the file declares, not how one OS version interprets it.
 /// </summary>
 public class BundledFontTests
 {
@@ -33,7 +38,8 @@ public class BundledFontTests
             {
                 using var stream = AssetLoader.Open(a);
                 using var face = SKTypeface.FromStream(stream);
-                return (face.FamilyName, face.FontWeight, Italic: face.FontSlant != SKFontStyleSlant.Upright);
+                var (weight, italic) = ReadOs2(face);
+                return (face.FamilyName, weight, Italic: italic);
             })
             .Where(f => f.FamilyName == first)
             .ToList();
@@ -44,5 +50,14 @@ public class BundledFontTests
 
         Assert.True(AssetLoader.Exists(new Uri($"{folder}/OFL-{first.Replace(" ", "")}.txt")),
             $"{first} ships without its licence");
+    }
+
+    /// <summary>usWeightClass (offset 4) and fsSelection bit 0, ITALIC (offset 62).</summary>
+    private static (int Weight, bool Italic) ReadOs2(SKTypeface face)
+    {
+        const uint os2 = ('O' << 24) | ('S' << 16) | ('/' << 8) | '2';
+        Assert.True(face.TryGetTableData(os2, out var table), $"{face.FamilyName} has no OS/2 table");
+        Assert.True(table.Length >= 64, $"{face.FamilyName} has a truncated OS/2 table");
+        return ((table[4] << 8) | table[5], (table[63] & 1) != 0);
     }
 }
