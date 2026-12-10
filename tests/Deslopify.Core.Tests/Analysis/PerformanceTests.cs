@@ -7,6 +7,18 @@ using Deslopify.Core.Tests.Fixtures;
 
 namespace Deslopify.Core.Tests.Analysis;
 
+/// <summary>
+/// Timing tests run in their own collection with parallelization off, so they run alone after
+/// everything else. Run alongside other tests, a timing test measures its neighbours — and its
+/// busy loop starves them, which once tripped an unrelated regex timeout on a 2-vCPU runner.
+/// </summary>
+[CollectionDefinition(Name, DisableParallelization = true)]
+public sealed class TimingCollection
+{
+    public const string Name = "Timing";
+}
+
+[Collection(TimingCollection.Name)]
 public class PerformanceTests
 {
     /// <summary>SPEC §4.2 budget, asserted in Release; Debug gets a smoke threshold so local runs never flake.</summary>

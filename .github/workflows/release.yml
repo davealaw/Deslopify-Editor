@@ -58,9 +58,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      # Debug for the same reason as ci.yml: the Release performance budget is not
-      # meaningful on shared runners.
-      - run: dotnet test Deslopify.slnx --verbosity normal
+      # Debug, and no performance check on Windows, for the reasons given in ci.yml.
+      - name: Test
+        shell: bash
+        run: |
+          filter=()
+          [[ "$RUNNER_OS" == "Windows" ]] && filter=(--filter "Category!=Performance")
+          dotnet test Deslopify.slnx --verbosity normal "${filter[@]}"
 
   windows:
     name: Build Windows (x64)

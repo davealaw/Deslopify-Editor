@@ -142,10 +142,16 @@ public class DocumentFileTests : IDisposable
     /// <summary>
     /// A reader holding the old file still sees the old text, which is only true when the new
     /// text arrives by rename. An in-place write truncates the very file the reader holds.
+    ///
+    /// macOS and Linux only: Windows refuses to rename over a file another process has open,
+    /// even one opened with FileShare.Delete. What Windows does instead is the next test.
     /// </summary>
     [Fact]
     public async Task A_save_replaces_the_file_instead_of_rewriting_it_in_place()
     {
+        if (OperatingSystem.IsWindows())
+            Assert.Skip("Windows will not rename over an open file; see the Windows test below.");
+
         var path = Path("chapter.txt");
         await File.WriteAllTextAsync(path, "The old chapter.", TestContext.Current.CancellationToken);
 
@@ -156,6 +162,31 @@ public class DocumentFileTests : IDisposable
         using var reader = new StreamReader(held);
         Assert.Equal("The old chapter.", await reader.ReadToEndAsync(TestContext.Current.CancellationToken));
         Assert.Equal("The new chapter.", await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken));
+    }
+
+    /// <summary>
+    /// On Windows, a file another program holds open cannot be replaced. The save must then
+    /// FAIL — loudly, so the buffer stays dirty and close still asks — and leave the
+    /// manuscript on disk exactly as it was, with no temp file left beside it.
+    /// </summary>
+    [Fact]
+    public async Task On_windows_a_save_over_a_file_held_open_fails_and_leaves_it_whole()
+    {
+        if (!OperatingSystem.IsWindows())
+            Assert.Skip("Windows file-sharing semantics only.");
+
+        var path = Path("chapter.txt");
+        await File.WriteAllTextAsync(path, "The old chapter.", TestContext.Current.CancellationToken);
+
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        {
+            var ex = await Assert.ThrowsAnyAsync<Exception>(
+                () => DocumentFile.WriteAsync(path, "The new chapter.", DocumentEncoding.Utf8));
+            Assert.True(ex is IOException or UnauthorizedAccessException, $"Unexpected {ex.GetType()}: {ex.Message}");
+        }
+
+        Assert.Equal("The old chapter.", await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken));
+        Assert.Single(Directory.GetFiles(_dir));
     }
 
     [Fact]
