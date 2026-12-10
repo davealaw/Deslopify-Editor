@@ -22,3 +22,6 @@ reference/*
 # Per-developer Claude Code permissions: local paths and session scratch dirs.
 .claude/settings.local.json
 __pycache__/
+
+# dotnet test --blame output
+TestResults/
