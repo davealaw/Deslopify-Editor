@@ -1,0 +1,1 @@
+{"verdict": "problem", "reasoning": "The phrase is one of four stock physiological beats in this scene.", "rewrites": ["She counted the creaks and reached for the bat.", "Her hand found the bat before she decided to pick it up."]}

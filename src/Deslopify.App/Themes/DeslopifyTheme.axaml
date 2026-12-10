@@ -1,0 +1,667 @@
+<!--
+  Deslopify theme (redesign, Dec 2026). One place for every colour, radius, spacing and type
+  size the redesigned chrome uses, in light and dark.
+
+  HOW IT IS WIRED
+  Included from App.axaml, AFTER FluentTheme and the AvaloniaEdit StyleInclude (which must
+  stay — see CLAUDE.md, App notes). Every style below is opt-in by class (ds-*), so a control
+  looks different only once it is given one.
+
+  The accent Fluent uses for check boxes, toggle switches, focus and selection is NOT set
+  here. FluentTheme resolves SystemAccentColor from its own scope, so an override in this file
+  never reached those controls; it is set through FluentTheme.Palettes in App.axaml.
+
+  LIGHT AND DARK
+  Colours live in ThemeDictionaries keyed Light and Dark and MUST be read with
+  DynamicResource. MainWindow.ApplyTheme sets Application.RequestedThemeVariant, and only a
+  dynamic lookup follows that live. A StaticResource here would resolve once at load and
+  keep painting the first variant — the same bug CLAUDE.md records for CategoryPalette.
+  Every key exists in BOTH variants; adding a key to one and not the other is a bug.
+
+  WHAT IS NOT HERE
+  The eight category hues. They stay in Rendering/CategoryPalette.cs, which the editor,
+  the swatches and LegibilityTests already share. A second copy here would drift. The
+  category-tinted "This instance" callout and the category chips take their colour from
+  CategoryPalette in code, not from this file.
+
+  FONTS
+  DsUiFont is Plus Jakarta Sans and DsProseFont is Literata (both SIL OFL). Neither is
+  bundled yet, so both fall back: the UI to Inter (already shipped via WithInterFont), the
+  manuscript to Georgia. Bundling them means adding the .ttf files under Assets/Fonts as
+  AvaloniaResource and pointing these two keys at avares://Deslopify.App/Assets/Fonts#…
+
+  Mockups this was taken from: the "Deslopify Editor redesign" canvas, artboards
+  "Main window — light" and "Main window — dark".
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+
+      <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ============================== LIGHT ============================== -->
+        <ResourceDictionary x:Key="Light">
+          <!-- Surfaces -->
+          <SolidColorBrush x:Key="DsBackgroundBrush" Color="#EDEFF8" />
+          <SolidColorBrush x:Key="DsSurfaceBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DsSurfaceHoverBrush" Color="#F5F6FB" />
+          <SolidColorBrush x:Key="DsSurfaceSunkenBrush" Color="#FAFBFE" />
+          <SolidColorBrush x:Key="DsBorderBrush" Color="#E3E6F2" />
+          <SolidColorBrush x:Key="DsDividerBrush" Color="#EEF0F7" />
+
+          <!-- Text -->
+          <SolidColorBrush x:Key="DsTextPrimaryBrush" Color="#1B1D2E" />
+          <SolidColorBrush x:Key="DsTextProseBrush" Color="#22243A" />
+          <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="#3A3E57" />
+          <SolidColorBrush x:Key="DsTextMutedBrush" Color="#5E6380" />
+          <SolidColorBrush x:Key="DsTextOnAccentBrush" Color="#FFFFFF" />
+
+          <!-- Accent -->
+          <SolidColorBrush x:Key="DsAccentBrush" Color="#4B4FD9" />
+          <SolidColorBrush x:Key="DsAccentHoverBrush" Color="#3F43C7" />
+          <SolidColorBrush x:Key="DsAccentPressedBrush" Color="#3236B0" />
+          <!-- Accent as text or icon on a surface (links, active rail icon, "AI" label). -->
+          <SolidColorBrush x:Key="DsAccentInkBrush" Color="#4B4FD9" />
+          <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#E8E9FC" />
+          <SolidColorBrush x:Key="DsAccentSoftHoverBrush" Color="#DCDDFA" />
+          <SolidColorBrush x:Key="DsAccentSoftTextBrush" Color="#3236B0" />
+
+          <!-- Segmented control (Rule / Findings / Settings) -->
+          <SolidColorBrush x:Key="DsSegmentTrackBrush" Color="#E2E5F3" />
+          <SolidColorBrush x:Key="DsSegmentSelectedBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="DsSegmentTextBrush" Color="#4A4E68" />
+
+          <!-- AI group -->
+          <SolidColorBrush x:Key="DsAiPillBrush" Color="#F3F3FE" />
+          <SolidColorBrush x:Key="DsAiPillBorderBrush" Color="#D6D8F6" />
+          <SolidColorBrush x:Key="DsLocalBadgeBrush" Color="#DDF3E6" />
+          <SolidColorBrush x:Key="DsLocalBadgeTextBrush" Color="#1E6B44" />
+
+          <!-- Rule example: before / after -->
+          <SolidColorBrush x:Key="DsBeforeBrush" Color="#FDF4F4" />
+          <SolidColorBrush x:Key="DsBeforeTextBrush" Color="#8E2F2F" />
+          <SolidColorBrush x:Key="DsAfterBrush" Color="#F2F9F4" />
+          <SolidColorBrush x:Key="DsAfterTextBrush" Color="#23673A" />
+
+          <!-- Switch track when off -->
+          <SolidColorBrush x:Key="DsSwitchOffBrush" Color="#D5D8E8" />
+
+          <!-- "stale", and the read-only import banner -->
+          <SolidColorBrush x:Key="DsWarningBrush" Color="#8A5300" />
+          <SolidColorBrush x:Key="DsWarningSoftBrush" Color="#FBEFD6" />
+
+          <!-- The band behind the three AI tabs -->
+          <SolidColorBrush x:Key="DsAiBandBrush" Color="#1A4C8FD0" />
+
+          <!-- The rail's theme button shows where it will take you: a moon from light. -->
+          <StreamGeometry x:Key="DsIconThemeToggle">M20,14.5 A8.5,8.5 0 1 1 9.5,4 A7,7 0 0 0 20,14.5 Z</StreamGeometry>
+        </ResourceDictionary>
+
+        <!-- ============================== DARK =============================== -->
+        <ResourceDictionary x:Key="Dark">
+          <!-- Surfaces: panels sit one step above the page so cards still read as cards. -->
+          <SolidColorBrush x:Key="DsBackgroundBrush" Color="#0F1120" />
+          <SolidColorBrush x:Key="DsSurfaceBrush" Color="#181B2E" />
+          <SolidColorBrush x:Key="DsSurfaceHoverBrush" Color="#22253A" />
+          <SolidColorBrush x:Key="DsSurfaceSunkenBrush" Color="#14162A" />
+          <SolidColorBrush x:Key="DsBorderBrush" Color="#2C2F4A" />
+          <SolidColorBrush x:Key="DsDividerBrush" Color="#24273E" />
+
+          <!-- Text -->
+          <SolidColorBrush x:Key="DsTextPrimaryBrush" Color="#ECEDF7" />
+          <SolidColorBrush x:Key="DsTextProseBrush" Color="#DCDEEB" />
+          <SolidColorBrush x:Key="DsTextSecondaryBrush" Color="#BCBFD6" />
+          <SolidColorBrush x:Key="DsTextMutedBrush" Color="#9DA1BE" />
+          <SolidColorBrush x:Key="DsTextOnAccentBrush" Color="#FFFFFF" />
+
+          <!-- Accent: the filled accent keeps white text at 5.4:1; on dark surfaces the
+               accent used AS text or an icon is the lighter ink, or it would not read. -->
+          <SolidColorBrush x:Key="DsAccentBrush" Color="#5357E8" />
+          <SolidColorBrush x:Key="DsAccentHoverBrush" Color="#6367F0" />
+          <SolidColorBrush x:Key="DsAccentPressedBrush" Color="#474BD6" />
+          <SolidColorBrush x:Key="DsAccentInkBrush" Color="#A9ACFF" />
+          <SolidColorBrush x:Key="DsAccentSoftBrush" Color="#272A55" />
+          <SolidColorBrush x:Key="DsAccentSoftHoverBrush" Color="#30346A" />
+          <SolidColorBrush x:Key="DsAccentSoftTextBrush" Color="#C0C2FF" />
+
+          <!-- Segmented control -->
+          <SolidColorBrush x:Key="DsSegmentTrackBrush" Color="#1E2138" />
+          <SolidColorBrush x:Key="DsSegmentSelectedBrush" Color="#2E3150" />
+          <SolidColorBrush x:Key="DsSegmentTextBrush" Color="#A6A9C4" />
+
+          <!-- AI group -->
+          <SolidColorBrush x:Key="DsAiPillBrush" Color="#222550" />
+          <SolidColorBrush x:Key="DsAiPillBorderBrush" Color="#3B3F7C" />
+          <SolidColorBrush x:Key="DsLocalBadgeBrush" Color="#173527" />
+          <SolidColorBrush x:Key="DsLocalBadgeTextBrush" Color="#86E0AC" />
+
+          <!-- Rule example: before / after -->
+          <SolidColorBrush x:Key="DsBeforeBrush" Color="#341D24" />
+          <SolidColorBrush x:Key="DsBeforeTextBrush" Color="#FFA39D" />
+          <SolidColorBrush x:Key="DsAfterBrush" Color="#163020" />
+          <SolidColorBrush x:Key="DsAfterTextBrush" Color="#97DDAA" />
+
+          <!-- Switch track when off -->
+          <SolidColorBrush x:Key="DsSwitchOffBrush" Color="#3A3D58" />
+
+          <!-- "stale", and the read-only import banner -->
+          <SolidColorBrush x:Key="DsWarningBrush" Color="#F2B04A" />
+          <SolidColorBrush x:Key="DsWarningSoftBrush" Color="#33270F" />
+
+          <!-- The band behind the three AI tabs -->
+          <SolidColorBrush x:Key="DsAiBandBrush" Color="#264C8FD0" />
+
+          <!-- A sun from dark. -->
+          <StreamGeometry x:Key="DsIconThemeToggle">M12,8 A4,4 0 1 0 12,16 A4,4 0 1 0 12,8 Z M12,2 V4.5 M12,19.5 V22 M2,12 H4.5 M19.5,12 H22 M4.9,4.9 L6.7,6.7 M17.3,17.3 L19.1,19.1 M4.9,19.1 L6.7,17.3 M17.3,6.7 L19.1,4.9</StreamGeometry>
+        </ResourceDictionary>
+
+      </ResourceDictionary.ThemeDictionaries>
+
+      <!-- ===================== Variant-independent tokens ===================== -->
+
+      <!-- Line icons on a 24 px grid, stroked by Path.ds-glyph. -->
+      <StreamGeometry x:Key="DsIconOpen">M3,19 V6 A1,1 0 0 1 4,5 H9 L11,7.5 H20 A1,1 0 0 1 21,8.5 V19 A1,1 0 0 1 20,20 H4 A1,1 0 0 1 3,19 Z</StreamGeometry>
+      <StreamGeometry x:Key="DsIconRecent">M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 Z M12,7 V12 L15.5,14</StreamGeometry>
+      <StreamGeometry x:Key="DsIconSave">M4,4 H16 L20,8 V20 H4 Z M8,4 V9 H15 V4 M8,20 V14 H16 V20</StreamGeometry>
+      <StreamGeometry x:Key="DsIconManuscript">M6,3 H14 L19,8 V21 H6 Z M14,3 V8 H19 M9,12 H16 M9,15.5 H16</StreamGeometry>
+      <StreamGeometry x:Key="DsIconSettings">M12,9 A3,3 0 1 0 12,15 A3,3 0 1 0 12,9 Z M10.5,2.5 H13.5 L14,5.2 L16.2,6.4 L18.8,5.5 L20.3,8.1 L18.2,10 V14 L20.3,15.9 L18.8,18.5 L16.2,17.6 L14,18.8 L13.5,21.5 H10.5 L10,18.8 L7.8,17.6 L5.2,18.5 L3.7,15.9 L5.8,14 V10 L3.7,8.1 L5.2,5.5 L7.8,6.4 L10,5.2 Z</StreamGeometry>
+      <StreamGeometry x:Key="DsIconPrevious">M14.5,6 L8.5,12 L14.5,18</StreamGeometry>
+      <StreamGeometry x:Key="DsIconNext">M9.5,6 L15.5,12 L9.5,18</StreamGeometry>
+      <StreamGeometry x:Key="DsIconRefresh">M19.5,12 A7.5,7.5 0 1 1 17,6.4 M17.5,2.5 V7 H13</StreamGeometry>
+
+      <!-- Type -->
+      <FontFamily x:Key="DsUiFont">avares://Deslopify.App/Assets/Fonts#Plus Jakarta Sans, fonts:Inter#Inter</FontFamily>
+      <FontFamily x:Key="DsProseFont">avares://Deslopify.App/Assets/Fonts#Literata, Georgia, Times New Roman</FontFamily>
+      <x:Double x:Key="DsFontSizeScore">52</x:Double>
+      <x:Double x:Key="DsFontSizeTitle">22</x:Double>
+      <x:Double x:Key="DsFontSizeHeading">20</x:Double>
+      <x:Double x:Key="DsFontSizeProse">18</x:Double>
+      <x:Double x:Key="DsFontSizeBody">14</x:Double>
+      <x:Double x:Key="DsFontSizeSmall">13</x:Double>
+      <x:Double x:Key="DsFontSizeCaption">12</x:Double>
+      <!-- Manuscript line height: 18 px × 1.72. -->
+      <x:Double x:Key="DsProseLineHeight">31</x:Double>
+
+      <!-- Shape -->
+      <CornerRadius x:Key="DsRadiusCard">24</CornerRadius>
+      <CornerRadius x:Key="DsRadiusCallout">16</CornerRadius>
+      <CornerRadius x:Key="DsRadiusControl">14</CornerRadius>
+      <CornerRadius x:Key="DsRadiusSegmentTrack">16</CornerRadius>
+      <CornerRadius x:Key="DsRadiusSegment">12</CornerRadius>
+      <CornerRadius x:Key="DsRadiusPill">999</CornerRadius>
+
+      <!-- Spacing (8-point scale) -->
+      <x:Double x:Key="DsSpaceXs">4</x:Double>
+      <x:Double x:Key="DsSpaceS">8</x:Double>
+      <x:Double x:Key="DsSpaceM">16</x:Double>
+      <x:Double x:Key="DsSpaceL">20</x:Double>
+      <x:Double x:Key="DsSpaceXl">24</x:Double>
+      <Thickness x:Key="DsCardPadding">24</Thickness>
+      <Thickness x:Key="DsPagePadding">24,20,24,24</Thickness>
+      <Thickness x:Key="DsManuscriptPadding">56,44,56,0</Thickness>
+
+      <!-- Layout -->
+      <x:Double x:Key="DsRailWidth">76</x:Double>
+      <x:Double x:Key="DsInspectorMinWidth">380</x:Double>
+      <x:Double x:Key="DsInspectorMaxWidth">420</x:Double>
+      <x:Double x:Key="DsManuscriptMaxWidth">680</x:Double>
+      <x:Double x:Key="DsControlHeight">44</x:Double>
+      <x:Double x:Key="DsChipHeight">34</x:Double>
+
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Everything reads in the interface font, popups included; classes only add weight and size. -->
+  <Style Selector="Window, FlyoutPresenter, MenuFlyoutPresenter, ContextMenu, ToolTip">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+  </Style>
+
+  <!-- ============================== Surfaces ============================== -->
+
+  <!-- The white (or navy) rounded panel: manuscript, score card, rule card. One soft shadow
+       serves both variants; it is near-invisible on dark, which is what we want there. -->
+  <Style Selector="Border.ds-card">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusCard}" />
+    <Setter Property="Padding" Value="{StaticResource DsCardPadding}" />
+    <Setter Property="BoxShadow" Value="0 10 30 0 #14282C5A" />
+  </Style>
+
+  <!-- The icon rail down the left edge. -->
+  <Style Selector="Border.ds-rail">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Width" Value="{StaticResource DsRailWidth}" />
+    <Setter Property="Padding" Value="0,20" />
+  </Style>
+
+  <!-- The strip under the manuscript that holds the category chips. -->
+  <Style Selector="Border.ds-chipbar">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceSunkenBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsDividerBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="Padding" Value="24,16" />
+  </Style>
+
+  <!-- A neutral callout. The "This instance" box sets its own Background from
+       CategoryPalette in code; this supplies only the shape. -->
+  <Style Selector="Border.ds-callout">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceSunkenBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusCallout}" />
+    <Setter Property="Padding" Value="16,14" />
+  </Style>
+
+  <!-- Segmented control track; put the three tab buttons inside it. -->
+  <Style Selector="Border.ds-segment-track">
+    <Setter Property="Background" Value="{DynamicResource DsSegmentTrackBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusSegmentTrack}" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+
+  <Style Selector="Border.ds-before">
+    <Setter Property="Background" Value="{DynamicResource DsBeforeBrush}" />
+    <Setter Property="Padding" Value="14,10" />
+  </Style>
+  <Style Selector="Border.ds-after">
+    <Setter Property="Background" Value="{DynamicResource DsAfterBrush}" />
+    <Setter Property="Padding" Value="14,10" />
+  </Style>
+
+  <!-- Cards inside the inspector are narrower than the score card, so pad less. -->
+  <Style Selector="Border.ds-card.inspector">
+    <Setter Property="Padding" Value="20,18" />
+  </Style>
+  <Style Selector="Border.ds-card-header">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceSunkenBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsDividerBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="20,12" />
+  </Style>
+
+  <!-- The before/after pair reads as one rounded block. -->
+  <Style Selector="Border.ds-example">
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusControl}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsDividerBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+
+  <Style Selector="Border.ds-quote">
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="Padding" Value="10,2" />
+    <Setter Property="Margin" Value="0,3" />
+  </Style>
+
+  <Style Selector="Border.ds-warning, Border.ds-error">
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusCallout}" />
+    <Setter Property="Padding" Value="14,10" />
+  </Style>
+  <Style Selector="Border.ds-warning">
+    <Setter Property="Background" Value="{DynamicResource DsWarningSoftBrush}" />
+  </Style>
+  <Style Selector="Border.ds-warning TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource DsWarningBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="Border.ds-error">
+    <Setter Property="Background" Value="{DynamicResource DsBeforeBrush}" />
+  </Style>
+  <Style Selector="Border.ds-error TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource DsBeforeTextBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <Style Selector="Border.ds-local-badge">
+    <Setter Property="Background" Value="{DynamicResource DsLocalBadgeBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="Padding" Value="9,4" />
+  </Style>
+
+  <!-- A rounded surface that groups top-bar controls: the switch, previous/next. -->
+  <Style Selector="Border.ds-pill">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsControlHeight}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Border.ds-accent-badge">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="Padding" Value="10,3" />
+  </Style>
+  <Style Selector="TextBlock.ds-accent-badge">
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeCaption}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+  </Style>
+
+  <!-- A line icon that follows its button's current foreground, hover included. -->
+  <Style Selector="Path.ds-glyph">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Stroke" Value="{Binding $self.(TextElement.Foreground)}" />
+    <Setter Property="StrokeThickness" Value="1.6" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+  </Style>
+
+  <!-- Smaller, for chevrons and a glyph beside a label. -->
+  <Style Selector="Path.ds-glyph.small">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+  </Style>
+
+  <Style Selector="ToggleSwitch.ds-switch">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ToggleSwitch.ds-switch /template/ Border#OuterBorder">
+    <Setter Property="Background" Value="{DynamicResource DsSwitchOffBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ToggleSwitch.ds-switch /template/ Ellipse#SwitchKnobOff">
+    <Setter Property="Fill" Value="{DynamicResource DsTextOnAccentBrush}" />
+  </Style>
+
+  <!-- ================================ Text ================================ -->
+
+  <Style Selector="TextBlock.ds-score">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeScore}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="LetterSpacing" Value="-1.5" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-title">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeTitle}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-heading">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeHeading}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <!-- Section heads inside a card: "Why it's flagged", "When it's fine", "Try instead". -->
+  <Style Selector="TextBlock.ds-subheading">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-body">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeBody}" />
+    <Setter Property="LineHeight" Value="21.7" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-muted">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextMutedBrush}" />
+  </Style>
+  <!-- Manuscript-voice text outside the editor: the quoted instance, the before/after. -->
+  <Style Selector="TextBlock.ds-prose">
+    <Setter Property="FontFamily" Value="{StaticResource DsProseFont}" />
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="LineHeight" Value="21.75" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextProseBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-before">
+    <Setter Property="Foreground" Value="{DynamicResource DsBeforeTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-after">
+    <Setter Property="Foreground" Value="{DynamicResource DsAfterTextBrush}" />
+  </Style>
+  <Style Selector="TextBlock.ds-local-badge">
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource DsLocalBadgeTextBrush}" />
+  </Style>
+
+  <!-- =============================== Buttons ============================== -->
+  <!--
+    Fluent paints a button's hover and pressed colours on the template's ContentPresenter,
+    not on the Button, so each state below targets PART_ContentPresenter. Without those
+    selectors a styled button snaps back to Fluent grey the moment the pointer is over it.
+  -->
+
+  <!-- Shared shape for every ds- button. -->
+  <Style Selector="Button.ds-primary, Button.ds-secondary, Button.ds-soft, Button.ds-ai-pill, Button.ds-chip">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- Primary: Re-analyze. One per screen. -->
+  <Style Selector="Button.ds-primary">
+    <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsControlHeight}" />
+    <Setter Property="Padding" Value="22,0" />
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style Selector="Button.ds-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.ds-primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentPressedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+  </Style>
+
+  <!-- Secondary: outlined surface button ("Mark intentional", pill groups in the top bar). -->
+  <Style Selector="Button.ds-secondary">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusControl}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsControlHeight}" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeBody}" />
+  </Style>
+  <Style Selector="Button.ds-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.ds-secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsDividerBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+
+  <!-- Soft: accent-tinted ("Ask AI"). -->
+  <Style Selector="Button.ds-soft">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusControl}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsControlHeight}" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeBody}" />
+  </Style>
+  <Style Selector="Button.ds-soft:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+  </Style>
+
+  <!-- AI pills: Sentence / Sweep / Chapter. Add .active to the open one. -->
+  <Style Selector="Button.ds-ai-pill">
+    <Setter Property="Background" Value="{DynamicResource DsAiPillBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsAiPillBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsChipHeight}" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+  </Style>
+  <Style Selector="Button.ds-ai-pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsAiPillBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+  </Style>
+  <Style Selector="Button.ds-ai-pill.active">
+    <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.ds-ai-pill.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+  </Style>
+
+  <!-- Category chips under the manuscript. The coloured stroke inside each is a
+       CategorySwatch, so it stays in step with the editor. Add .off when the category is
+       hidden; TextBlock.hidden-category (MainWindow) still strikes the label through. -->
+  <Style Selector="Button.ds-chip">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+    <Setter Property="MinHeight" Value="{StaticResource DsChipHeight}" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.ds-chip:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceHoverBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DsBorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.ds-chip.off">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+
+  <!-- Segment buttons inside Border.ds-segment-track. Add .selected to the current one. -->
+  <Style Selector="Button.ds-segment">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource DsSegmentTextBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusSegment}" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeBody}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.ds-segment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.ds-segment.selected">
+    <Setter Property="Background" Value="{DynamicResource DsSegmentSelectedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Button.ds-segment.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsSegmentSelectedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+
+  <!-- Icon-only buttons: the rail and the previous/next arrows. Give each an
+       AutomationProperties.Name, since there is no label to read. Add .active to the
+       rail item for the current view. -->
+  <Style Selector="Button.ds-icon">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextMutedBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusControl}" />
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.ds-icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsSurfaceHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.ds-icon.active">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentInkBrush}" />
+  </Style>
+  <Style Selector="Button.ds-icon.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentInkBrush}" />
+  </Style>
+
+  <!-- Quiet: a text link of a button ("Open example"). -->
+  <Style Selector="Button.ds-quiet">
+    <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentInkBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusControl}" />
+    <Setter Property="Padding" Value="10,6" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.ds-quiet:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+  </Style>
+
+  <Style Selector="Button.ds-icon.compact">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+  </Style>
+  <!-- "Recent" with nothing to list: faded, not Fluent's grey block. -->
+  <Style Selector="Button.ds-icon:disabled">
+    <Setter Property="Opacity" Value="0.4" />
+  </Style>
+  <Style Selector="Button.ds-icon:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource DsTextMutedBrush}" />
+  </Style>
+
+  <Style Selector="Border.ds-local-badge.remote">
+    <Setter Property="Background" Value="{DynamicResource DsWarningSoftBrush}" />
+  </Style>
+  <Style Selector="Border.remote > TextBlock.ds-local-badge">
+    <Setter Property="Foreground" Value="{DynamicResource DsWarningBrush}" />
+  </Style>
+
+  <!-- A shorter button for lists and settings rows. -->
+  <Style Selector="Button.ds-secondary.compact, Button.ds-soft.compact">
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+  </Style>
+
+  <!-- The selected row in a list inside a card: tinted, not a block of accent. -->
+  <Style Selector="Border.ds-card.inspector ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+  </Style>
+  <Style Selector="Border.ds-card.inspector ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+  </Style>
+
+</Styles>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Deslopify.Calibration</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Calibration must measure the SHIPPED engine, not a reimplementation of it,
+         or the recommended thresholds would describe a detector that does not exist. -->
+    <ProjectReference Include="../../src/Deslopify.Core/Deslopify.Core.csproj" />
+  </ItemGroup>
+
+</Project>

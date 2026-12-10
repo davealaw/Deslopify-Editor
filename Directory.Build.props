@@ -1,0 +1,26 @@
+<Project>
+  <!-- Applies to src/ and tests/ only; spikes/ are a frozen historical record. -->
+  <PropertyGroup Condition="!$(MSBuildProjectDirectory.Contains('spikes'))">
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!--
+      THE version. The assembly carries it, `AppInfo` reads it back out for the About box,
+      and scripts/make-app-bundle.sh asks MSBuild for it to fill CFBundleShortVersionString
+      and CFBundleVersion. The release workflow refuses a tag that disagrees with it.
+      Nothing else may state a version: a bundle that disagrees with
+      the About box is a bug report nobody can act on.
+
+      0.9.0 — built and calibrated, but NOT feature complete and not yet validated in
+      practice. SPEC §15 lists the features the spec names and the app does not have; §9.5 chapter review is plumbing-tested only; 13 rules carry provisional
+      thresholds that real manuscripts may move. SPEC §12.1 lists what 1.0 requires.
+
+      No test count belongs here, or in README or CONTRIBUTING. One lived in all three, went
+      stale within a release, and was then quoted back as evidence of coverage. The CI badge
+      is the only place that number is ever current.
+    -->
+    <Version>0.9.0</Version>
+  </PropertyGroup>
+</Project>

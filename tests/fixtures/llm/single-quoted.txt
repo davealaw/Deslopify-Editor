@@ -1,0 +1,1 @@
+{'verdict': 'problem', 'reasoning': 'Python-style quoting that is not valid JSON.', 'rewrites': []}

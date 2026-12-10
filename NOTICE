@@ -1,0 +1,58 @@
+Deslopify Editor
+Copyright (c) 2026 Dave A. Law
+
+Licensed under the MIT License. See LICENSE.
+
+--------------------------------------------------------------------------------
+Third-party material informing the rule packs
+--------------------------------------------------------------------------------
+
+The rule packs in src/rulepacks/ contain original documentation prose, but their
+patterns, word lists and phrase catalogues are derived from the sources below.
+Full details and links: reference/README.md
+
+  Wikipedia: "Signs of AI writing"
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+  Licensed CC BY-SA 4.0 by its contributors.
+  Words-to-watch lists and several rule descriptions in the General pack are
+  derived from this essay.
+
+  "AI Writing Tropes to Avoid" — tropes.fyi
+  https://tropes.fyi
+  Rhetorical and tonal trope catalogue; several General-pack regex patterns are
+  derived from its example phrasings.
+
+  ANTI-SLOP.md — NousResearch/autonovel
+  https://github.com/NousResearch/autonovel/blob/master/ANTI-SLOP.md
+  The tier 1 and tier 2 vocabulary lists in gen.ai-vocabulary-* are adopted from
+  this reference.
+
+  Shaib, Chakrabarty, Garcia-Olano & Wallace, "Measuring AI 'Slop' in Text" (2025)
+  https://arxiv.org/abs/2509.19163
+  The slop taxonomy informing the SDI's stated scope (SPEC §7) and the chapter
+  review dimensions (SPEC §9.5).
+
+  Russell, Rajendhran, Pham, Iyyer & Wieting, "StoryScope: Investigating
+  idiosyncrasies in AI fiction" (2026)
+  https://arxiv.org/abs/2604.03136
+  Source of the §6.3 discourse checklist and empirical support for several
+  fiction rules. Its released AI-narrative dataset forms the positive class of
+  the calibration corpus.
+
+--------------------------------------------------------------------------------
+
+Bundled fonts (src/Deslopify.App/Assets/Fonts), both under the SIL Open Font
+License 1.1, static instances as served by Google Fonts. The licence texts sit
+beside the files and ship inside the application.
+
+  Plus Jakarta Sans — Copyright 2020 The Plus Jakarta Sans Project Authors
+  https://github.com/tokotype/PlusJakartaSans
+
+  Literata — Copyright 2017 The Literata Project Authors
+  https://github.com/googlefonts/literata
+
+--------------------------------------------------------------------------------
+
+No text from any of these sources is redistributed in this repository. The
+calibration corpus is likewise uncommitted and re-fetchable; see
+docs/corpus-sources.md.

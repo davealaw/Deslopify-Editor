@@ -1,0 +1,1 @@
+{"verdict":"PROBLEM","reasoning":"Stock phrasing.","rewrites":[{"text":"Relief, then."},{"rewrite":"She let herself believe it."}]}

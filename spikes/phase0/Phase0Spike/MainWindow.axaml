@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ae="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        x:Class="Phase0Spike.MainWindow"
+        Title="Deslopify — Phase 0 Spike"
+        Width="1100" Height="700">
+
+  <DockPanel>
+
+    <!-- Toolbar -->
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="8">
+      <Button Name="ReanalyzeButton" Content="Re-analyze" />
+      <TextBlock Name="StatusText" VerticalAlignment="Center" Text="Ready." />
+    </StackPanel>
+
+    <!-- Status bar -->
+    <Border DockPanel.Dock="Bottom" Padding="8,4" Background="#20808080">
+      <TextBlock Name="AnchorStatusText" Text="" FontSize="12" />
+    </Border>
+
+    <Grid ColumnDefinitions="*,4,320">
+
+      <!-- Editor -->
+      <ae:TextEditor Name="Editor"
+                     Grid.Column="0"
+                     FontSize="15"
+                     WordWrap="True"
+                     ShowLineNumbers="True"
+                     HorizontalScrollBarVisibility="Disabled"
+                     Margin="8,0,0,8" />
+
+      <GridSplitter Grid.Column="1" Background="Transparent" />
+
+      <!-- Inspector panel (exit criterion c) -->
+      <Border Grid.Column="2" Padding="12" Background="#10808080" Margin="0,0,8,8" CornerRadius="4">
+        <StackPanel Spacing="8">
+          <TextBlock Text="INSPECTOR" FontSize="11" Opacity="0.6" />
+          <TextBlock Name="RuleNameText" FontWeight="Bold" FontSize="16"
+                     Text="Click or hover a highlight" TextWrapping="Wrap" />
+          <TextBlock Name="RuleDocText" TextWrapping="Wrap" Opacity="0.9"
+                     Text="Highlighted spans are AI-ism demo matches. Click inside one (or hover) and this panel updates. Edit the text freely — highlights should move with your edits. Press Re-analyze to run the demo rules again." />
+        </StackPanel>
+      </Border>
+
+    </Grid>
+  </DockPanel>
+</Window>

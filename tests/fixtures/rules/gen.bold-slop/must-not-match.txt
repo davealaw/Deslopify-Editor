@@ -1,0 +1,5 @@
+The asterisk in C means a pointer, he explained, *once*.
+---
+Rate the pain from 1 to 10, the nurse said.
+---
+The hash was #4f2a according to the designer.

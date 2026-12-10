@@ -1,0 +1,9 @@
+{
+  "observations": [
+    {
+      "itemId": "disc.pacing",
+      "observation": "The middle third moves faster than the scenes on either side of it.",
+      "citations": ["Three weeks went by in a paragraph."]
+    }
+  ]
+}

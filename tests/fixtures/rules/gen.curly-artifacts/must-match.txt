@@ -1,0 +1,5 @@
+Input → Processing → Output.
+---
+This leads to better outcomes ⇒ higher engagement.
+---
+The invoice used a non-breaking space before the total.

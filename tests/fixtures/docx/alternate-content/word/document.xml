@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  mc:AlternateContent holds the same content twice, once per branch. A sweep of
+  all w:t descendants would emit DOUBLED once from mc:Choice and again from
+  mc:Fallback — the container/child double-count that inflated six corpus
+  sources, wearing a different hat. Exactly one branch may be taken.
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+  <w:body>
+    <w:p><w:r><w:t>Before the box.</w:t></w:r></w:p>
+    <w:p>
+      <w:r>
+        <mc:AlternateContent>
+          <mc:Choice Requires="wps">
+            <w:t>DOUBLED text in a shape.</w:t>
+          </mc:Choice>
+          <mc:Fallback>
+            <w:t>DOUBLED text in a shape.</w:t>
+          </mc:Fallback>
+        </mc:AlternateContent>
+      </w:r>
+    </w:p>
+    <w:p><w:r><w:t>After the box.</w:t></w:r></w:p>
+  </w:body>
+</w:document>

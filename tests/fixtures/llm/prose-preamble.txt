@@ -1,0 +1,9 @@
+Sure! I've analyzed the flagged phrase in context. Here is my assessment:
+
+{
+  "verdict": "false_positive",
+  "reasoning": "Austen's usage predates the pattern's association with machine writing and the density here is low.",
+  "rewrites": []
+}
+
+Let me know if you'd like me to look at anything else!

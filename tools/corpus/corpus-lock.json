@@ -1,0 +1,2506 @@
+{
+  "human": [
+    {
+      "id": 84,
+      "title": "Frankenstein",
+      "author": "Shelley, Mary Wollstonecraft",
+      "year": 1818,
+      "words": 75363,
+      "sha256": "3839fa35c116713f811903545470041a86079268307ae9fd3ed4d04c88788bc0"
+    },
+    {
+      "id": 730,
+      "title": "Oliver Twist",
+      "author": "Dickens, Charles",
+      "year": 1838,
+      "words": 162229,
+      "sha256": "73786d8a70fe199a203ca4b2aff47e6a5f1439fb81888f651eb5a9b27dcecfae"
+    },
+    {
+      "id": 1260,
+      "title": "Jane Eyre",
+      "author": "Brontë, Charlotte",
+      "year": 1847,
+      "words": 189427,
+      "sha256": "67453a6d7b7ebe4c3f4525bea71e5564ca1562eb4c62c01e8e086d65370627e1"
+    },
+    {
+      "id": 768,
+      "title": "Wuthering Heights",
+      "author": "Brontë, Emily",
+      "year": 1847,
+      "words": 119360,
+      "sha256": "56e5d1d6c7da5fdd2b7f18ed1a9d5c9f2425a0fb9dd5023b6c15c0474161026c"
+    },
+    {
+      "id": 766,
+      "title": "David Copperfield",
+      "author": "Dickens, Charles",
+      "year": 1850,
+      "words": 363869,
+      "sha256": "89d9f891b34de8bbb43e5def31253e4f394c31643fcee3e4884174edf874145e"
+    },
+    {
+      "id": 25344,
+      "title": "The Scarlet Letter",
+      "author": "Hawthorne, Nathaniel",
+      "year": 1850,
+      "words": 85841,
+      "sha256": "f102d3d68582678f773aefa54da1d0d38d521528925657dd227d21bc305d96a1"
+    },
+    {
+      "id": 2701,
+      "title": "Moby Dick",
+      "author": "Melville, Herman",
+      "year": 1851,
+      "words": 219381,
+      "sha256": "e07e2815ee417b62b25bae5c5810cd1be8be523760579648dbb37cf3ab6fad2e"
+    },
+    {
+      "id": 4276,
+      "title": "North and South",
+      "author": "Gaskell, Elizabeth Cleghorn",
+      "year": 1855,
+      "words": 186648,
+      "sha256": "4f2aa4e439db63130a3aaa1326b84302d42246919f78a1790dd78bcda0f06030"
+    },
+    {
+      "id": 3409,
+      "title": "Barchester Towers",
+      "author": "Trollope, Anthony",
+      "year": 1857,
+      "words": 199908,
+      "sha256": "cacb75efe17f0712f0d05913bac17c5ad2c4e10a4b29cb0a151c3602419621a2"
+    },
+    {
+      "id": 98,
+      "title": "A Tale of Two Cities",
+      "author": "Dickens, Charles",
+      "year": 1859,
+      "words": 138427,
+      "sha256": "b2ae358bd4f2f8fc82f886e295fd6e934561debd716409cf3a0b6d94e165e671"
+    },
+    {
+      "id": 583,
+      "title": "The Woman in White",
+      "author": "Collins, Wilkie",
+      "year": 1859,
+      "words": 250581,
+      "sha256": "1e0d41fc1c5bb79feefc09a2e1f46c3e5826845287c88f6e0dcbd4ee2475be75"
+    },
+    {
+      "id": 1400,
+      "title": "Great Expectations",
+      "author": "Dickens, Charles",
+      "year": 1861,
+      "words": 189055,
+      "sha256": "c6196113039a054e075999518fd4f081838335b58cc0371f04b99080de03e7fe"
+    },
+    {
+      "id": 514,
+      "title": "Little Women",
+      "author": "Alcott, Louisa May",
+      "year": 1868,
+      "words": 191226,
+      "sha256": "b49b1524c1c57d9680a0b2e8e806cae04df210968844f986cb36a82268e68dfd"
+    },
+    {
+      "id": 155,
+      "title": "The Moonstone",
+      "author": "Collins, Wilkie",
+      "year": 1868,
+      "words": 199840,
+      "sha256": "f063b3ba89a331a77f7cec25e466535c25f9fe05710298963038e73b4d24d1e2"
+    },
+    {
+      "id": 145,
+      "title": "Middlemarch",
+      "author": "Eliot, George",
+      "year": 1872,
+      "words": 323818,
+      "sha256": "eafd8bf8dfa3748a2846c1022dd5df2001d9c14f65f0a0b6daca228ab1d99e9d"
+    },
+    {
+      "id": 107,
+      "title": "Far from the Madding Crowd",
+      "author": "Hardy, Thomas",
+      "year": 1874,
+      "words": 141867,
+      "sha256": "3df6841c3b30e33d399110eeef4ec00285c3f83e8b294aa2f1ab662952d06525"
+    },
+    {
+      "id": 74,
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Twain, Mark",
+      "year": 1876,
+      "words": 74366,
+      "sha256": "3155a9d6a6a66bc11fbcce48c4709795c868e0763040333e8e675cef4fa9b4a3"
+    },
+    {
+      "id": 2833,
+      "title": "The Portrait of a Lady, Volume 1",
+      "author": "James, Henry",
+      "year": 1881,
+      "words": 121696,
+      "sha256": "46e4a81ce8446d5ac6516a2c5dca3e52bb5aa24acd868d7cee5c02ddcd5fba70"
+    },
+    {
+      "id": 120,
+      "title": "Treasure Island",
+      "author": "Stevenson, Robert Louis",
+      "year": 1883,
+      "words": 70538,
+      "sha256": "ce5b10ab3756b36db3a037c8c412e5835e4095cd1059ddf02ea4a3c2add776bc"
+    },
+    {
+      "id": 76,
+      "title": "Adventures of Huckleberry Finn",
+      "author": "Twain, Mark",
+      "year": 1884,
+      "words": 117787,
+      "sha256": "15070045ff4635e595fa2906b8ebd33d9790a14f4cbfa9ba6590a1037977f7f4"
+    },
+    {
+      "id": 43,
+      "title": "The Strange Case of Dr Jekyll and Mr Hyde",
+      "author": "Stevenson, Robert Louis",
+      "year": 1886,
+      "words": 25972,
+      "sha256": "74a557d0409dc870625c089b20dc8823edf828ac4f658492df64b81b6cc1e9ff"
+    },
+    {
+      "id": 174,
+      "title": "The Picture of Dorian Gray",
+      "author": "Wilde, Oscar",
+      "year": 1890,
+      "words": 80461,
+      "sha256": "1311e14e3576ced84f2760043afc85194eabdd2db55d2c59b957299eb65075a6"
+    },
+    {
+      "id": 110,
+      "title": "Tess of the d'Urbervilles",
+      "author": "Hardy, Thomas",
+      "year": 1891,
+      "words": 154660,
+      "sha256": "d25a923198b2437daf36267f21874aa4cd1900deb52f0d8c5fbc7d6eb226c0c0"
+    },
+    {
+      "id": 1661,
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Doyle, Arthur Conan",
+      "year": 1892,
+      "words": 105958,
+      "sha256": "4e41a08bd5e025f3f1614e33759be839a9101a97a689538968cdb3d4c642eb97"
+    },
+    {
+      "id": 35,
+      "title": "The Time Machine",
+      "author": "Wells, H. G.",
+      "year": 1895,
+      "words": 32887,
+      "sha256": "8b0e67baf93e9a01fff89aa84437d6adb9f0a908bacb9faea3db12b98564bbc7"
+    },
+    {
+      "id": 73,
+      "title": "The Red Badge of Courage",
+      "author": "Crane, Stephen",
+      "year": 1895,
+      "words": 47095,
+      "sha256": "10d72d7955a0d1605cf252d0f3d4221f8072da81da5d3f39b76d341192ed4131"
+    },
+    {
+      "id": 345,
+      "title": "Dracula",
+      "author": "Stoker, Bram",
+      "year": 1897,
+      "words": 163636,
+      "sha256": "f20fc68a26f548cbc0c7ea33129b0d65dffb6cbd9f5d382fde64837dea445fc3"
+    },
+    {
+      "id": 209,
+      "title": "The Turn of the Screw",
+      "author": "James, Henry",
+      "year": 1898,
+      "words": 43413,
+      "sha256": "3ce892f5b1803b17b9f88a2d35245859bbc3eeca887177186b40fdf9626b003d"
+    },
+    {
+      "id": 36,
+      "title": "The War of the Worlds",
+      "author": "Wells, H. G.",
+      "year": 1898,
+      "words": 61016,
+      "sha256": "ffcae851be1ef46a60135eebda1e8fca70d9e4de0803a9d3550b5f9c8f829128"
+    },
+    {
+      "id": 219,
+      "title": "Heart of Darkness",
+      "author": "Conrad, Joseph",
+      "year": 1899,
+      "words": 39071,
+      "sha256": "88d13f368afb4d76fb8937d16a4bbea7c5d59a524381e46978f5c594ed560075"
+    },
+    {
+      "id": 160,
+      "title": "The Awakening",
+      "author": "Chopin, Kate",
+      "year": 1899,
+      "words": 65324,
+      "sha256": "9aa49ce9652bbd1d288a2787c7c03f37ac9bc07a551879366fa520fccfe60cc5"
+    },
+    {
+      "id": 5658,
+      "title": "Lord Jim",
+      "author": "Conrad, Joseph",
+      "year": 1900,
+      "words": 132468,
+      "sha256": "061c309666b9df4a38ec5be458dd6afbca4f7cb7d90fb8de63df23e168843e6d"
+    },
+    {
+      "id": 2852,
+      "title": "The Hound of the Baskervilles",
+      "author": "Doyle, Arthur Conan",
+      "year": 1902,
+      "words": 60045,
+      "sha256": "9136797d60b0293b4bd879783abfe090dfffe56c989c8f2c511c20c3950d32c4"
+    },
+    {
+      "id": 2641,
+      "title": "A Room with a View",
+      "author": "Forster, E. M.",
+      "year": 1908,
+      "words": 68548,
+      "sha256": "ddbc7b21d916bd52b23dccb1798f947526e27d25865880d707f1838fe61fa23c"
+    },
+    {
+      "id": 2946,
+      "title": "Howards End",
+      "author": "Forster, E. M.",
+      "year": 1910,
+      "words": 112462,
+      "sha256": "46f459bb48214d2242ce1019bb7a7b339237a109c3b0c2e3f800bfd1b631edb1"
+    },
+    {
+      "id": 24,
+      "title": "O Pioneers!",
+      "author": "Cather, Willa",
+      "year": 1913,
+      "words": 57155,
+      "sha256": "5c3eac346b5c9989384a5c41d1080ce9f2c18bb424b854db8aeeb7e18a3b0d01"
+    },
+    {
+      "id": 217,
+      "title": "Sons and Lovers",
+      "author": "Lawrence, D. H.",
+      "year": 1913,
+      "words": 165668,
+      "sha256": "909b8b7efbb67cc0c29df42047a060d42dcd3396bd54a7f6a9e452fd4ce91d42"
+    },
+    {
+      "id": 2814,
+      "title": "Dubliners",
+      "author": "Joyce, James",
+      "year": 1914,
+      "words": 69243,
+      "sha256": "ccd682339c1390f6a2401e29016ca4fbdc453c23256607ab4dcbfbe844cbaa77"
+    },
+    {
+      "id": 4217,
+      "title": "A Portrait of the Artist as a Young Man",
+      "author": "Joyce, James",
+      "year": 1916,
+      "words": 85698,
+      "sha256": "49ae2904d2a1f7d5f6f19c7d6abc2274f9d4526a25c0da5a31bc289ebd094acc"
+    },
+    {
+      "id": 242,
+      "title": "My Ántonia",
+      "author": "Cather, Willa",
+      "year": 1918,
+      "words": 83472,
+      "sha256": "66207a9b1a8dc28c5762c2d7ab4c55ff46a6e550809f5942c0bb89af7b17420b"
+    },
+    {
+      "id": 805,
+      "title": "This Side of Paradise",
+      "author": "Fitzgerald, F. Scott",
+      "year": 1920,
+      "words": 84781,
+      "sha256": "103381b7d037feb7b9bf5499d850a1434bfd438f62a95e06e4388eab8b4cce50"
+    },
+    {
+      "id": 5670,
+      "title": "Jacob's Room",
+      "author": "Woolf, Virginia",
+      "year": 1922,
+      "words": 55442,
+      "sha256": "c515674e8c7c7f0c5dd4b51d352dfc9fefe0f63957bf05fb6551c95c0e81550c"
+    }
+  ],
+  "ai": [
+    {
+      "model": "gpt",
+      "prompt_id": 151,
+      "words": 4413,
+      "sha256": "dc41ffe915efc4052c8e6dc124ca04a724b603576170e8603d3ea0f1886c7186"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 151,
+      "words": 2595,
+      "sha256": "e8b5529f4bcbbe3a482b96dc1d819dc67e791632af6205b7f8a4c810d1883f90"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 151,
+      "words": 2695,
+      "sha256": "e8c6470dcb29975e7f2e95455242b7d37d4e24eba6921d572320839ffe5b70f4"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 151,
+      "words": 3357,
+      "sha256": "13fed32d1b1af6903e833f730f155f0782e882fa5bc875985bf18e10f052a714"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 1388,
+      "words": 12402,
+      "sha256": "413deee34be82376ce8b7a9b393e49a547a0a872095639a396275e45175afa54"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 1388,
+      "words": 10711,
+      "sha256": "12c947d312dea637f9e2fc41d861caba3448a1fc289ecaacd4201d7dc01deb44"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 1388,
+      "words": 4748,
+      "sha256": "c1c5fcf2fe587dc5172aedd0a052f48d63469f718032a3aecfc6068629147a39"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 1388,
+      "words": 10709,
+      "sha256": "3db6904a90f92677f55aae034aa3a34286efb773e456f6308f6f1c68aaa3223a"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 1388,
+      "words": 2599,
+      "sha256": "490d904554e85514f301ad19f382477dcbe804d1881cfdb7ffded2e482faa66e"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 737,
+      "words": 3369,
+      "sha256": "4bba00ab4c58cbaa0b3d09fc8172bd019c0395023324f6f5238464722dc25aa3"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 737,
+      "words": 3506,
+      "sha256": "31d6e2112ca7841966346d8013c6a8e442d60c788c364049f755fb06f49c2db3"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 737,
+      "words": 2160,
+      "sha256": "fa62ae61d7ecf703673a73f227d4a52e203033b0dec8cdf83921de917d3b4cc4"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 737,
+      "words": 3490,
+      "sha256": "9b021f7fd2a5a7fcb35226bd82feaa5020f93efd3246c63e450d1fe6bbb5ed2e"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 737,
+      "words": 2839,
+      "sha256": "76eed44f4dbba0fee4df5ef13916bf51dbfd627286cdface56cfd4045e6351d7"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7978,
+      "words": 7394,
+      "sha256": "f6766341fd6cb6308d8624037991ba0699685fe261ddf9de63eb7c5223f6c4f6"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7978,
+      "words": 7504,
+      "sha256": "09a7f08691c64df1e66795621bf29fdcf56b6389895f118dc222775ab68ee341"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7978,
+      "words": 3084,
+      "sha256": "ac1b939e6787e4ff6fcbebcc1a2ed3b6c7b6ae6d2297044856762a32045c18cb"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7978,
+      "words": 4664,
+      "sha256": "42c50afc96ccd02e06d5ead0bd7b19a82b48c61ff84a9c75fde39225225ee46d"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7978,
+      "words": 2394,
+      "sha256": "db6cbe0816dbde31bcb636ce881c17e658b1b41f60c3bce41073c4e5bc7c11ce"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4253,
+      "words": 9247,
+      "sha256": "04051dd8f9510f0454251b8cf4d39c78525164ef1f68c1fcdcffa100c4410b63"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4253,
+      "words": 9210,
+      "sha256": "9d83b1cd17797a2f5844e123cb0a272b5536e5184d3b7e6ce1596c10318e41ec"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4253,
+      "words": 2347,
+      "sha256": "1868a54232b9e7cad70891cf22ba5401da3314a2b0731d7db741f766011ec289"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4253,
+      "words": 2578,
+      "sha256": "e94495e2874fbf4721aa81bc218b8235007d4cd08157fe0acf448f1b8b4a4496"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4253,
+      "words": 1739,
+      "sha256": "cb08f096ee352cb7511e9151a5fb1955692cddcb10dc63313c78373a4d1a0a19"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8240,
+      "words": 3059,
+      "sha256": "5f5a74e8da8c1213367149d2ef82ca105ba4d9ceaf44f8d3a2d2263e1146304a"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8240,
+      "words": 2094,
+      "sha256": "2636bbe6e54c68ed5f488c4589fa644fcce2eec5e570a4b56792046f6a29cbee"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8240,
+      "words": 1858,
+      "sha256": "ca1c57167c9375a92ea2bff49a105260d1fdda6edb9b2ecbce78da78d9cc53c0"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8240,
+      "words": 1714,
+      "sha256": "2df836a950b69fbe85ec7f184247644cec6e667ce45cc17fc676ad1af7eea072"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8240,
+      "words": 2030,
+      "sha256": "c65f301dda0ee7a25ab44e1ca897794ca46438b84f35b06db35cdba6fdd3b91f"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 10281,
+      "words": 5327,
+      "sha256": "6883f9fcff363f2c1bb575653d52a853bd718cc5538298562869a2db8485026c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 10281,
+      "words": 4214,
+      "sha256": "1f35ed724ce28bf4a5fd3997a793c83ef3e8e1cf01a0d8c3be59e134bc93156a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 10281,
+      "words": 3424,
+      "sha256": "4af35018f4fad4a49b7a78101dfa46bbb0a5604def68aedfcbb53a0a7065d344"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 10281,
+      "words": 2798,
+      "sha256": "1d435d6ff315f2b56c1d3a71c0a4cb853b6df879e469bc52225bcb904695cbf8"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 10281,
+      "words": 4777,
+      "sha256": "3e0e367f8993bb5caf6e59cb9ef3e33df9af70a03883f39c2f9bb83a55d74e8e"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 6291,
+      "words": 6890,
+      "sha256": "59eab3178772d8a31e9c3082e9000c0bbb8619bd840f5348efbe6c90535e5915"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 6291,
+      "words": 6581,
+      "sha256": "80540441f55af001ccc4434fb067b12d154a534b273b2180335726550f3a004c"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 6291,
+      "words": 2145,
+      "sha256": "e4ad7b57e9651bf706242ac6a82439b9f1882fa9d505ab1a952ff8d0ff16da96"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 6291,
+      "words": 2508,
+      "sha256": "d030cc64a5bbf9c0712c7f71c164240779d2dce7dcdb26c6cf819632841ebbe6"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 6291,
+      "words": 4126,
+      "sha256": "f3e3b3ec8dc9e9cf66052047ceafeb40857c74693d8115834dbd05c24e10c18a"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 3807,
+      "words": 3737,
+      "sha256": "7ddd4517a48a3b7e6649982d2c40f6d76e4f8268b32431d9352834ca8d48ba57"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 3807,
+      "words": 3260,
+      "sha256": "83fbbe7268167dbd43c955d95545d3fbca7690fa32e71ed18c585df43fb3acea"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 3807,
+      "words": 2237,
+      "sha256": "fce4c3c19716e9a23b4b7321bbeb500d40eb28537c89fb7141aa7582ec8e7fda"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 3807,
+      "words": 2486,
+      "sha256": "3150fc7380b529c9beaa91c0bd639311d921749c894cd5f9752915d63590b873"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 3807,
+      "words": 2494,
+      "sha256": "b5f5bfb492a9a1979ebf1a235532d72ecafa884627e7c74fe63fce1ad209153b"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2669,
+      "words": 7269,
+      "sha256": "565380813a31118c57a659a3cbc4b308ec401c85115626d1a47be840904a2b08"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2669,
+      "words": 6910,
+      "sha256": "c8e76e3e486a32454c0d75d61831eb37fb33dd6204dbd98bc8e0d1bbfbc8c39b"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2669,
+      "words": 2793,
+      "sha256": "31d9dcc42c396cacba6903281881f498b202b15481a61266b1c9024543fe12c7"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2669,
+      "words": 3905,
+      "sha256": "1734cee7140ccccbeefe39025df177fb5c021a78ba5e050b67cdfa60fe3dc864"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2669,
+      "words": 3995,
+      "sha256": "1bc7df8eb81e5650d35f19aef2771f11e728941cd54339c8055912a7dc122c22"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 1529,
+      "words": 6254,
+      "sha256": "ac8f8b6d78af47a001f31a4f3052ebb8592dfeb43914f268eb7040ac6dee4e98"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 1529,
+      "words": 3716,
+      "sha256": "de30a651ba563a46e128b466a9faf7fdf237f1b879a2f0ce8e13139c338e4d63"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9764,
+      "words": 13528,
+      "sha256": "ea397a32c51efd55b60fdbc7376e37f0321bdc68527784348d5039b8cb0bda1d"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9764,
+      "words": 14220,
+      "sha256": "3c997567c353b0aba36477b68d81a647dbf57025f126391a69a1652e95e67763"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9764,
+      "words": 3838,
+      "sha256": "87c5541ebec1e98b27c24f2d8c11d65e16991773ff4ba0169f80c3dc65821c2e"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9764,
+      "words": 3869,
+      "sha256": "b7cb234abed5f77604ebf733fa2d910798c1f214637b06fa6e4ccd0bd5e0e0bd"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9764,
+      "words": 2999,
+      "sha256": "cc4bb70349c83a9e619bd2286fd0e72dd7bfd2dd0332706a8ba4d421242ef3a2"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 5215,
+      "words": 8125,
+      "sha256": "bbd923fa7d29c53c93945906af2cb41376f6e9afbfb55ccabeff2d80e870e1e9"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 5215,
+      "words": 8530,
+      "sha256": "3d28e318d4b3747091ae804ba6251773f4c752e49e07c406d5a2842124f47d4a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 5215,
+      "words": 2832,
+      "sha256": "289d3c46e82250264ef9a9efe6d3f7bb156207fb4ce3f01ce6aa57463e4b56e3"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 5215,
+      "words": 2889,
+      "sha256": "237b54885261e2c00b6da6882110587ebbbbb81b65721ce03bb4ff61f3a5b424"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 5215,
+      "words": 4279,
+      "sha256": "9c3a99ac2f8d59f6ed1c4a478cee8acecb89e852553a547f097d5bdf48ffe6aa"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4968,
+      "words": 7934,
+      "sha256": "fb0ac93379aa10aaf32ebf36032771d9a0bc78720f25c882c4e7ccce698d419c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4968,
+      "words": 13514,
+      "sha256": "ba4988ab44bd503c059e39a0925053b6e400ebe753ac1e2f63bfb90869a0fa05"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4968,
+      "words": 2873,
+      "sha256": "d2ca1e47321cbb736d565eff998f455ad49473988eabef0ee476f2f8749f285e"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4968,
+      "words": 5690,
+      "sha256": "74465425bcad274af1dd703b05e9520e96f4efc9ca7ac25b6caee50d0f47a52a"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4968,
+      "words": 1798,
+      "sha256": "534c102d09eaf0bd1a4620321927b62280ba84e7797a613592b904c69f4ef101"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9141,
+      "words": 5904,
+      "sha256": "0982da289d2f5f93e07b63bbc12410b65d189508741d5e3a3c498fdceb52bffe"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9141,
+      "words": 6637,
+      "sha256": "71447133b6c0c33eb293e57da83534a649639976f2996f3b954d1e8c6a9b4e51"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9141,
+      "words": 3284,
+      "sha256": "f2cfddeff83955b185f60c1bf2dd81f1e1fd137c521ad25a9a1da31517ce0c86"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9141,
+      "words": 2660,
+      "sha256": "2be61d839d0ced54d6fc2217b1a67a32f61685d1b473b21ef38eed83f5a095c9"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9141,
+      "words": 4684,
+      "sha256": "ec730f6b1437fde0937d877b8a2efe2fb00f9d1d059d5b72658a772d8a7e3422"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7393,
+      "words": 9739,
+      "sha256": "8cd8506c52c95c3e801c53536c598e875619261c86e7e40fbac79100a6f364b0"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7393,
+      "words": 9078,
+      "sha256": "55d4b19a9abada4c5b638c86209c1cdf4c98941230bc9e25be66125b187e7f11"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7393,
+      "words": 2508,
+      "sha256": "434724c400e89eb2674fb9173fa71dc282998eedd34e83048d05ff0b28b38d2a"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7393,
+      "words": 2804,
+      "sha256": "2b3af5c184c49fd4b92cf2d65dfc76515c6be93de481857c0af85c1b474af6c5"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7393,
+      "words": 2688,
+      "sha256": "6c637a93ef7743b2197e540f7b4fccda02938758895f1c4adce00227c9e960f5"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2481,
+      "words": 8755,
+      "sha256": "07d4bbecc0e85cacbf6c062ca724290e939d74753d5f32d17ac803ca11d39e7c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2481,
+      "words": 7379,
+      "sha256": "81d6ded8d6e62fe35f968c1ca5b344475d4ac05a5b44cd8f84b12faf80d608d4"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2481,
+      "words": 2365,
+      "sha256": "e1fe04aac3eff2e2cfc9a1ac56c7ea5e3e79830e9d4beb773dfa78b0beaa283c"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2481,
+      "words": 3970,
+      "sha256": "83351df53d418afc200119a867f4736691360a0e079e8fc0c870d1ef937d284c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2481,
+      "words": 4044,
+      "sha256": "d4db84f53ed2698f24d0f298c2955a3ad90ea7c62523935fd9c12f54501b6776"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8778,
+      "words": 3639,
+      "sha256": "1ac4438f7c5180bdac24e788a133c29d86c6c2c03966a25be986d0b219344c17"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8778,
+      "words": 2243,
+      "sha256": "11ad581507c0db1f7603ed57aa09f7e5a368042ef7f2083f21dc6c96e5997598"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8778,
+      "words": 1791,
+      "sha256": "ee85a11ba1b940dd6ca797ddf45b1eadfbbfd608737b0d000d590cc00e29b5ef"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8778,
+      "words": 2163,
+      "sha256": "7833396461289c8a1d819ec525a179227d65c1c89f97031926f446fc94d6894c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8778,
+      "words": 2390,
+      "sha256": "9c2afcb49ff3d9f227d2b7f6a069b6b333b6fc659d560ac5d3d28983c80843b8"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8790,
+      "words": 7642,
+      "sha256": "4bfd87008e84233e3128ad759cbc667ce9c234e2ebdea1d95b720e9f7e28f3e0"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8790,
+      "words": 5565,
+      "sha256": "459aecc05f0d048e01acfd0cd99be5a38610b658bb8a7cb91d2bcf3aff8c9b3d"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8790,
+      "words": 3900,
+      "sha256": "9f43d97af48ca5a036eb72a10660baf0275ff7610c9fe3b01b0ec1756223ecff"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8790,
+      "words": 2264,
+      "sha256": "41d4af7d1796da1f323db2b10de4f9589c18d387ea4c6eeb5ac9f5c929834aa5"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8790,
+      "words": 3855,
+      "sha256": "ce12d952694a800f5395b3a91191530a2b6542d82e2df07ac4821fa69dbb139e"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 635,
+      "words": 7044,
+      "sha256": "fc9c472b4cd39ebe8d321162cdd075b095f5ac59a7fb48445a5d464382a0b0b8"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 635,
+      "words": 5813,
+      "sha256": "3c0f0b76163f46bb9ac8781856c26787d1398bd7778890f9decfd6bbc4e8e94e"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 635,
+      "words": 2657,
+      "sha256": "90816d7fba9ec22a99774c058e5259b951346661681476884df5ecdd5405e9e1"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 635,
+      "words": 3523,
+      "sha256": "982cb0d140eb622c400ea05c6696dc13d269a64c6d44fe4cf78e197c4143e97c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 635,
+      "words": 5294,
+      "sha256": "9f207fcac700154d0be61967588345a76b88e5ede1d25f28d57375466e103d91"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 10382,
+      "words": 5258,
+      "sha256": "6b7446566a580409b01ca2b6fca240f0a133a1ff420cb50ac24df7abd53dd493"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 10382,
+      "words": 4764,
+      "sha256": "73cb7c880e32c17d1d36fef75cc7a30211b801e5ec3def5d651853e30c546484"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 10382,
+      "words": 2753,
+      "sha256": "c2d2a6aaf655ade4ab537dae59f932cb36e2fcf9a77d73b40309b5bc7ed1f6dd"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 10382,
+      "words": 3575,
+      "sha256": "cd5dda74037ffaab3028c1efdadffa332ab874ac1433836d172e9b6a53a6baed"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 10382,
+      "words": 4587,
+      "sha256": "76edfcd53de479137da736d4e9f8be2e054e601bef31402afd65b721f471bd5a"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7516,
+      "words": 1652,
+      "sha256": "7b0579ff2fb0a01dcd2553aafbc037b6a3de46c6f1466dda23e9c511503d74fa"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7516,
+      "words": 1055,
+      "sha256": "e742cc5a83504dbd743b4c82c6f35ba0290d757f8735b548bcbed1a9a0476c4a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7516,
+      "words": 898,
+      "sha256": "3b98366f23030eb1f5027aa5366821bde56a08baed76db16a83722cabebfb6ed"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7516,
+      "words": 943,
+      "sha256": "32c900c7116d6100f72dc4dc0d2da60877039afdf12775e0627d9ebfefc9cab5"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7516,
+      "words": 1397,
+      "sha256": "0df28c427361d0ca805033f2c3871648a3ab8eb5bd2968ae72d34838f0f0246f"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4029,
+      "words": 9383,
+      "sha256": "fe78268161e6a911a6921c93ecf707748352b411d650a22065b8a3f4e10bacf4"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4029,
+      "words": 11328,
+      "sha256": "1bde0cb2a2147c4f2851d31a2779bf811f95858ac586ebfc3c10ae63e7f2a26a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4029,
+      "words": 5513,
+      "sha256": "0982381f1325e9be32dc816131a2c9195410304c92d169a514543921c0e29409"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4029,
+      "words": 3474,
+      "sha256": "6b784b5ebe67dcd427f56a55ab9cd1bc5cc17fa7e70115458493920285aec718"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4029,
+      "words": 4627,
+      "sha256": "7720ee3936413b5c19d691e2fad7912c07098be40effdd927e7ab4714d67d00d"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8627,
+      "words": 3213,
+      "sha256": "8e1dee1cc89f29e21bb740aa5e2df1b4452c9e04607cc0532c1044d3c3abebfd"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8627,
+      "words": 2151,
+      "sha256": "ec5768f5564c052a781c3ae5e3aab7a6ce04e95499e2c4a045de188504f115e9"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8627,
+      "words": 2019,
+      "sha256": "6e1c5a3d394e767dd1731eb894350751bd4f930bc9c3ee1aba54ad5cde50012d"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8627,
+      "words": 1946,
+      "sha256": "2b8db47c156024b5d6e1d16113abc02fbae46239919bd0ecf1a64aeb0e65e749"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8627,
+      "words": 2402,
+      "sha256": "bffef3377864ad920c3762248dd0a8f1f0959a04c39dea64826b3dd7bce24d33"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7538,
+      "words": 4393,
+      "sha256": "ae64f4325e32cf7364b824b9e48f76f956549ce4d1a0b1503461d2ff6c3d5682"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7538,
+      "words": 3517,
+      "sha256": "72fb37e9583659f056756769e0fe88a37d1e01b701abd6f7ff3536fd92edb08a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7538,
+      "words": 3294,
+      "sha256": "677bd287b44fef3c177169d725f2b326e65eb460147585dae219cd2eb7c67316"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7538,
+      "words": 2282,
+      "sha256": "1ade4c044b1edf4786c7b75dad0ae36d8a2b35a0dd55a930ceb56d5059f03190"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7538,
+      "words": 3688,
+      "sha256": "5e8c0ac19fddc45bd04b06a1c56809d447b022b134488140b32e42acb95591d5"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4150,
+      "words": 6716,
+      "sha256": "98c8e767ab5df2b9ec02a3e8027fda8b785939df431c3722b0dc90f875abee7f"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4150,
+      "words": 4748,
+      "sha256": "d35978162d6be1467491c1a3e785af31c1f58a3675a3e63490733bbd9759a683"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4150,
+      "words": 2422,
+      "sha256": "92f399438a710c23a7c18d055eba9ac42a3f4a977d91f6525b5c21a9c12f7e87"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4150,
+      "words": 3081,
+      "sha256": "9fa9fe31dbd9666ddcfb2acb62cb448e8339635b1c2c161481fc087ca116b62c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4150,
+      "words": 3850,
+      "sha256": "f83977e29e93830ecd209cdf5ea2f74e9a0a5886acc39541a5509ec568b36020"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 10158,
+      "words": 4209,
+      "sha256": "53dbfb7d74bc2bfcd8f446ed1c9f3ddc8ac9378b45e5d8f2eb226bc162126b98"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 10158,
+      "words": 2923,
+      "sha256": "24f88245b1491fd1822f3fb8619dbb33fff99ed1b266f2cecc77a4814505d66a"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 10158,
+      "words": 2711,
+      "sha256": "bcf0b005cb3e2fa81a66acae232aceaf968f4de049b2cf2055bb163b48483e40"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 10158,
+      "words": 2312,
+      "sha256": "bcd17ef84f45ff16775eb812dfc8ac0d76683e9f9f51506aa5ab7d0d3875e9eb"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 10158,
+      "words": 3523,
+      "sha256": "789055517011a6cb682df9568cecaff916b5c8d2b22ab0bf9e18d261589846c6"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 5322,
+      "words": 9923,
+      "sha256": "cc152e260d43d8e6499aed232cf63ecf2da8714478ead3944383cc3258bab05e"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 5322,
+      "words": 7776,
+      "sha256": "7cd0eebd2e1dfb5c0e84b168288ff99fb4870f25c88795c8501f892f438bb55e"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 5322,
+      "words": 3054,
+      "sha256": "a869345fc2877892a8cf5c0f19055b0e77913cf551d105092ebb92e7385be05b"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 5322,
+      "words": 2573,
+      "sha256": "d50afcd310e82b570b02a9c6810fbdcdc34b4d2a9ab4ec24fc7e9aa48e6f4973"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 5322,
+      "words": 3044,
+      "sha256": "c96b78acbb92d5cf2f9b4ab07f11b50d7fc55c50b6524c7d392abacbb5e1d95c"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 5555,
+      "words": 3082,
+      "sha256": "85d78d0b7190d81f804c6026c74675306c421ab539774f46b6ed722f4c40e12c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 5555,
+      "words": 2114,
+      "sha256": "73ee7f5e4670dce44c51a53472f9b8f8422d607c0362655f6fc8489288182707"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 5555,
+      "words": 1927,
+      "sha256": "fa255d63ee4eda0ca442ac01241ce6d535af9751bfcd86631ec7622b311e9128"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 5555,
+      "words": 2134,
+      "sha256": "30bd2b719071d08b89028857f4f21fc8366571db0aebff3b6739771d717e1eaf"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 5555,
+      "words": 2411,
+      "sha256": "e402ea36b1ca81c321e345bf24f39c8c53e130967057fa12d64b70901fd9a993"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 1153,
+      "words": 13109,
+      "sha256": "b3f4d74760a60e03fa0f92d4e83b976b301d2ca1fa795292415a323beab259df"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 1153,
+      "words": 11179,
+      "sha256": "970bf7baba9428f7f92a6b079dd0c7304fe0174194084e84ca27dbb27f7ca833"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 1153,
+      "words": 3953,
+      "sha256": "7877617c44588dd7e5a59580355f4cd8cfde90f45a8ed30dcbc3e126c927eebe"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 1153,
+      "words": 4801,
+      "sha256": "b9b8eb89d447c17df1764876791d96ac1c7d583bf4a54941266cdb231829950a"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 1153,
+      "words": 2678,
+      "sha256": "93f1faccbf041bd8a6b05bd311310d1b6a062fbfba615996cd5f6b6bbf882023"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 84,
+      "words": 3199,
+      "sha256": "e9a7e6ddadc4dc42423b51de43dfe081cff2437fdf13ee863b336f7d06cbb1da"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 84,
+      "words": 2046,
+      "sha256": "c6120aba69f4e3f24cde89828340c1697dafa01ec9b2162909c6bf08475f6e19"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 84,
+      "words": 1609,
+      "sha256": "de8a1c722b20b0cbb2d66a68bde31c164c6f697cecc1bd94e99b84349270e6f0"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 84,
+      "words": 1579,
+      "sha256": "5b7a63f80842fbfca630af4c999b228296760b353ab79be634b2e8b8ef825bbd"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 84,
+      "words": 2035,
+      "sha256": "5c821e5e3a0666201fb47de680e6cc725f9561f59da73181d3106b2a90b16e9d"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8156,
+      "words": 9753,
+      "sha256": "1b3637343fefc332a183e8a17f212d0d98613114a39705c2c23658bec36bc39f"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8156,
+      "words": 6869,
+      "sha256": "284a533492eca48f8a0fae7e29500a86ebed040f6acdd8f6228faa5c9c17fd98"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8156,
+      "words": 2925,
+      "sha256": "bf5b6dfb4ea976ad6005a9d14711ec3e9979d08e56204f82f5f301da132a6547"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8156,
+      "words": 3145,
+      "sha256": "b62369d591d22ec0dd68b5fb6cd287778b3bd94af2d38f95ec7ab387021c8327"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8156,
+      "words": 4824,
+      "sha256": "e3a936b59a1c15a9f82841d50a4242591c2ef4f5c908526e53575adc1e27e45c"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2848,
+      "words": 10521,
+      "sha256": "ba755643aa0ec1df421f018b1cd9973bc76533e30aaf6c1c48db80aad4a34767"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2848,
+      "words": 14919,
+      "sha256": "abf25babb6286e669101c2eaa9563c87f59f786fd43e6ea86887ff33dc051661"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2848,
+      "words": 3438,
+      "sha256": "a4b29ce6eebf647fcd07212cb6eeeab493a14449451035204fc9b6b302b98515"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2848,
+      "words": 6177,
+      "sha256": "b1f8138270c01382d84593afffeaa90393cabd07576b186d52f0ac17a2f8e487"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2848,
+      "words": 1610,
+      "sha256": "54ec91a5e71dc108aa8f1cb0fb23031fdfbe3aed13668f120b3ac89b9263146b"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2835,
+      "words": 12885,
+      "sha256": "1ee2aad0e468d6ac7c712c1bb1be5bd8c50aeb69e79cbf8a62d7c4bf63302a8e"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2835,
+      "words": 11119,
+      "sha256": "7938ca34a7d06a4f87a023e8d7ae0e8fc13594122273ff811fa553a2a64267f5"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2835,
+      "words": 3532,
+      "sha256": "b053414d05119afe8b5e7eaaae9105d2787da3638872b7b838eb35c18c282f4c"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2835,
+      "words": 5721,
+      "sha256": "3a549608fb0de3abc5d40291ea31be2634749987e5d72fd4944065b61882c6f4"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2835,
+      "words": 3704,
+      "sha256": "d21d51763d3352576b57ee5a5a0c80140ffc9591eae183c062e260a2d57014f8"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 5587,
+      "words": 1604,
+      "sha256": "4a7178e0b8dac2cf623a6c3bc0b6f97dee316250fc75ab3e476817a924190369"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 5587,
+      "words": 1015,
+      "sha256": "586e643459c26ba2e653daad0864f544d66cdcd4ddb907262a026af407e7e181"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 5587,
+      "words": 998,
+      "sha256": "9f3e2434f0c36b7af9e10e913c23cebb4e391f2bc38c6097be0cc47144294e8b"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 5587,
+      "words": 999,
+      "sha256": "3334756eaddda39644a2d2e5009c0d534caa857587ed518a74338e4984e7679b"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 5587,
+      "words": 1295,
+      "sha256": "990957c47ef334e2b5605d5494b165ec11781a1bed9fc636018f26856b1c1330"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 764,
+      "words": 5653,
+      "sha256": "df8a556835257a132c1b9507abbaa0a8f11f9e8da56dccddfd1fcf8fe9e70f9d"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 764,
+      "words": 4539,
+      "sha256": "73886a0959894c86455771d84a327915a2e72bf753be0a843c0f033185550084"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 764,
+      "words": 2715,
+      "sha256": "111eb9b8255d594a00f9680f0a1a009b73683a6f55e9154aaf68d01c5e5aff96"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 764,
+      "words": 2526,
+      "sha256": "ac037a33fa1e854435baab54b0d67cd471b1302d58e1ed1134128847d5dec274"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 764,
+      "words": 2506,
+      "sha256": "70d09a6c2ef3f257f63ecd4ff71d1f77cabee4bff63f31b09acd1bbdcf7d352f"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9870,
+      "words": 4595,
+      "sha256": "89319b5e23ad74a3bb256e0fda60074cf36fb4c98df3bee42cadd8691786c159"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9870,
+      "words": 3388,
+      "sha256": "da509af7556b88d388c5f7d86a303c14b1ac16b4fc2cb57bcf2fcaf719bf0ca9"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9870,
+      "words": 2139,
+      "sha256": "4982df5cbfc89e3fd954d9a647b08432525af8a0b12deb26ea3320dde19912d4"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9870,
+      "words": 2186,
+      "sha256": "02bcc2d8f5b48ae4eb948fc582065ef4aa0fa97e08d2e19d48cf7d4376358b09"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9870,
+      "words": 2815,
+      "sha256": "45c5524bb0c247901792670a80496ef1bc8cb22f425dd4cd3ecfbc2c97ea9547"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8402,
+      "words": 1307,
+      "sha256": "e2ae7261b7af6314a9bc3c8ffff8a2f3f84c3c6c374564a46d046c761883ba07"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8402,
+      "words": 2106,
+      "sha256": "b702749c9264f6c4d0b1196bc4937a27228531c0b5b7fc7b826cedd41a8dc2d2"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8402,
+      "words": 1974,
+      "sha256": "ba49836705526cd302b3f6b50fb13ff831b9857f0c91016b4b20a8b20b4af254"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8402,
+      "words": 2400,
+      "sha256": "a1bb1041fcd2ed4d06a1498a807a21ddf0ff5a4ead47590a8224c163734de251"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8402,
+      "words": 2848,
+      "sha256": "a899df64ccfb2256ff78c794988e0b60117b8a368a8efa45822f13e9ee494f9b"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7795,
+      "words": 4171,
+      "sha256": "23e3dd674d9c144594e4533f4f80d2c4f4407ceeb32986ccd2fd15af5e51f869"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7795,
+      "words": 3373,
+      "sha256": "0307f467ca59e5fab9c8893635f8e312b59ad7e112a0f242b915d4886d9541b1"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7795,
+      "words": 2226,
+      "sha256": "7490f0cb5e80f98658d1b6eda5620ca572e531ae52f5e7b94a0f719c9f973133"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7795,
+      "words": 2215,
+      "sha256": "8241ded52f025c2d2a104ca17a104081739a2954f488c379e52385e8f927ac2c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7795,
+      "words": 3429,
+      "sha256": "0f649a21cd2b355174bd61b8bcb25dc6502c4eed12626929517635a8735c4f54"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 3277,
+      "words": 3246,
+      "sha256": "cf1c6f48ec8b847905a19dbb046d08fa74fb971c989c4b2b6af17cbd9745010f"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 3277,
+      "words": 2106,
+      "sha256": "b7d9b8820e2744b23a53330ee5c01b5fc40d42e8c7578ba82e77aee555dcf893"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 3277,
+      "words": 2031,
+      "sha256": "5a0ebd8629bd46e7cb63386eb0b70046e8f2d21f8c1c85a44ddbee91d99d3f18"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 3277,
+      "words": 2200,
+      "sha256": "c5502b2406a3eefe6734c4c4fdeda7efc83af0e801103546db19aeaf4c017867"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 3277,
+      "words": 2788,
+      "sha256": "d472921aee2cec7955b2773a3efd738b9cef826274e5d6e212f10f0235ed7fb5"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9155,
+      "words": 6991,
+      "sha256": "9408c84945ef6293a4d6f907f83687248b22c99451d3bd5bbf652145528cbb1c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9155,
+      "words": 7513,
+      "sha256": "d39cbaf2e39c201bf6fa2f366e22f6b1bf4ad58d76b21102bf8ebe34fdbd1445"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9155,
+      "words": 3405,
+      "sha256": "1a9a2859bb82fef1a630f44abd6a2651b8140d4dc3d62e7f215100fcd1087090"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9155,
+      "words": 3546,
+      "sha256": "d418c457a5bab67e8dcd9b8ffdfc6108cb2bdc5553a55681441245b59ef7d733"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9155,
+      "words": 3452,
+      "sha256": "036bae751674ecfb46044a60f80de7f72a6f30edeedd2d8046761dfab02f2ba1"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7317,
+      "words": 7668,
+      "sha256": "2604b5e8cf0e4ab836943dc1faccfa331fad523ae4cc46efbc3513910e7b4b1b"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7317,
+      "words": 6648,
+      "sha256": "1e6eafb88992e0ce2c7069fb54c0fa9266a983e524b9d1d57db96d4339e02a37"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7317,
+      "words": 2952,
+      "sha256": "ddf09194e8815308feefdde2da087bef3c0283d725a87e36c4b60786b35ea1c3"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7317,
+      "words": 3160,
+      "sha256": "46418ea6de8d83f8135a5643fd014a88474026f827e240696fa25e1c9c953669"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7317,
+      "words": 4644,
+      "sha256": "be93ce27dbefa7c386f00302cefa9aca0db4f68befc2ca5908b34fbc53dfde1b"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 8984,
+      "words": 3153,
+      "sha256": "deead2bfefc11e01ca25ed40556fd2d8572b1e8b6b5b9545742f4d77fb4946ac"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 8984,
+      "words": 2249,
+      "sha256": "f952bd784d0df441840d8102b236f48de5e0af73d8087b257d3f9394814bbcf8"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 8984,
+      "words": 1497,
+      "sha256": "49b5533eb361d3779297c3859dfc979f25779f48ff2dbaa290be294c16439852"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 8984,
+      "words": 1963,
+      "sha256": "662d17e2b935c8e6a0e84708d8bcc9660ef1f4ba9ced083de63ff02ea2403628"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 8984,
+      "words": 2026,
+      "sha256": "068329a23c9a489b3bf8782b16d3986c059cb7a02888514ebaff5994c193c199"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 6785,
+      "words": 10166,
+      "sha256": "ae3ca047e0cae6c036db03edc46f955a619ce37a283c5053fa2ef225067619f7"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 6785,
+      "words": 9731,
+      "sha256": "603b0ff0f4db81530a600ab2fe343237ab93cb57c9d1ccbf76b1f097f3217df1"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 6785,
+      "words": 3463,
+      "sha256": "4c8669efd36b7be1f50af5c3bfab79701ed451519f2500bac69832a292c1110b"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 6785,
+      "words": 4970,
+      "sha256": "3a5d67076f3d7cb009f08aebb592ef7c9fef74c49ac48df4db4818ff430ca45c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 6785,
+      "words": 2451,
+      "sha256": "855e290e41c4a7eaa004364217f35b39994d692f678f4cd81d0a60aa53862665"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9507,
+      "words": 5564,
+      "sha256": "33331bfe7291a5c9c050a43509ecbb7fe6f680b4f06603f92efd496a1b1bad7c"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9507,
+      "words": 4683,
+      "sha256": "561b0593f910befdf3f7000fac6bfff55d5867896ef7f71bc65554fa3051517f"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9507,
+      "words": 2665,
+      "sha256": "be27414142d76872bce38401ec9cb480b883f28c0d619d331dea8076a8257691"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9507,
+      "words": 2518,
+      "sha256": "2e10174b4c5b0d36f408b3a4488d72febab8a77f49d8da4be5a7ddb4ce6891fc"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9507,
+      "words": 3627,
+      "sha256": "f733aea413e66f38b4b80f6ba206249465a87b3bc194b920a1f999383a3bcd2f"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 3121,
+      "words": 7418,
+      "sha256": "3c301f0b41f58a04d1f7cd0cfe810f3bf57828c74f37895d37add700ef70f8c9"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 3121,
+      "words": 10052,
+      "sha256": "74dc83f280f5987f7353611f6601ca029fe83db427ebc6f3d1660977d8765490"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 3121,
+      "words": 2972,
+      "sha256": "cd2384a07475523430070832b0df13ac32dec080afc90802c8be30dc47366b53"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 3121,
+      "words": 3868,
+      "sha256": "38be7905cf64fe3679e75117f92910803a8112fccdef4ae2d097e83fa2d17d01"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 3121,
+      "words": 2647,
+      "sha256": "6e39dfc5297187c412e1bc9371642a26eeb9a5335d1b2acb165209d63cc2460f"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4421,
+      "words": 4397,
+      "sha256": "cf265fc0fb28254a73048976dc8472ce3e6cd0d507671cb1093ff507c20a3564"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4421,
+      "words": 2958,
+      "sha256": "6cfb229e5f42b4582ba7bf885571ff8818ab8341f90fbfdbe4a18a558a519f50"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4421,
+      "words": 2522,
+      "sha256": "d548ae38259a58d1de24618753236b6342bd7384754924d29944aab9cf710b29"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4421,
+      "words": 2776,
+      "sha256": "913b70f2ee1f0529d6371591cc988f81ab2c1c9b0afdbd3cd2b355470bf144a0"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4421,
+      "words": 2723,
+      "sha256": "8b6589c24ccc842df04ca8c430d1416487130faacb47265d24b0d960dfe4547a"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 3356,
+      "words": 3368,
+      "sha256": "8316b6af4feec39d375e2cda68455f954a6aea475e16a70f5bb357d939fbbda5"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 3356,
+      "words": 2376,
+      "sha256": "75bc87a17db2c9c1a228e7d5a72b6f150f9c3b8b244fe17d0a25772827dde8fe"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 3356,
+      "words": 1807,
+      "sha256": "2316efa14978c273e1ec0de1a4a959dcacfa8d4b9701e7432f244a1a12a9e202"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 3356,
+      "words": 2102,
+      "sha256": "62d12ce0d8efe09cd9ae298c037b29c484151ac6a0ae0f6a874fed3f41331334"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 3356,
+      "words": 2372,
+      "sha256": "adf4e92425a6d41befec22e0deb2bf3bf0000f8505616fa8e48f29d91204fe83"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 454,
+      "words": 3840,
+      "sha256": "cec511abbffca89927733945782dd94f2b9074c483e7a9313814643d10acb9ce"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 454,
+      "words": 3166,
+      "sha256": "4f4140add57018f8f8e51d0dc1108be0650f54a7fdc411f7198aa6bf154da9f6"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 454,
+      "words": 1892,
+      "sha256": "b52fc2a1cdf345e5172e88d883859fd847bcdb4820824e832d85246ecbd0e50a"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 454,
+      "words": 2953,
+      "sha256": "3854753f98a67afc91b65ac685ac443c82717732a8f5641cd880d04319bd2e02"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 454,
+      "words": 2392,
+      "sha256": "8c1fbeb1eba5a82188c76b069cda54f07737b9a8cd01eef7f7688a9dff06bc7a"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 9426,
+      "words": 7897,
+      "sha256": "f97235bc8b1dca3f15817f80db134bb9d71635e3835b5e8a698f966e5c70b796"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 9426,
+      "words": 6324,
+      "sha256": "c0b54f2f9bc5a149a1300256ffa7e2760cb23a7e06af68e02ac1187e636cefbc"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 9426,
+      "words": 2836,
+      "sha256": "64e7a3c4da4296742e5351a5570204d024bf6da454cab1b0af10aba7bd43e834"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 9426,
+      "words": 2326,
+      "sha256": "c591bf39e72259fd9d4816fe7bb82e8bbd58678f9e5067acedd44a7712007de9"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 9426,
+      "words": 4476,
+      "sha256": "6bb568ed6f701b562f112ea1da6fb0e195728469aa9afa842638615986f22c87"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7923,
+      "words": 4025,
+      "sha256": "7c0052ca04335b62ae1cba50281906db7b196943e25d60abfdb421bb5e42b36a"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7923,
+      "words": 3192,
+      "sha256": "f270a0c6d51916c1c8d2b231ff0a149555e955f765956c1073606603d7a7a8f6"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7923,
+      "words": 2767,
+      "sha256": "04593da74c03b1bdef523f42c976257039bcdc5b63e025f824096d3649301531"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7923,
+      "words": 3330,
+      "sha256": "d477f8eaf788e19ffaeac465ce0cbb19c4e2902c13343ed83a7007eabda4334e"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2441,
+      "words": 7262,
+      "sha256": "404dac41e0f4d772db23a77f954cb14dee2b5733a5dbe9b44d8efe828f596aff"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2441,
+      "words": 6688,
+      "sha256": "dd9f0229de8de524ef4fc0eeda9a9a01b4ce7dd20cc71ec1dfbac78a615afa1d"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2441,
+      "words": 2743,
+      "sha256": "c428bb6c6909cc4fdac448e0317563951926dabdea28706e2e2aebf5d91fa17a"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2441,
+      "words": 1209,
+      "sha256": "b8d725d52115152bf394ed558888f5372d13287341e2eb32aef8c74d2eef55d7"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2441,
+      "words": 4501,
+      "sha256": "dc5d64ad15a5db7938a249916982732908d44b33a854b5fb9e0119a4bdda893a"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4597,
+      "words": 4816,
+      "sha256": "2265a5471598806cdb43bb6ed0b45a1bb713a31c2de5d067a2989ed07f2f83d8"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4597,
+      "words": 3076,
+      "sha256": "ca7251f44c3a31f7801f9466708310edef5488b41c4d060f88293e2551c19946"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4597,
+      "words": 2674,
+      "sha256": "8a9e5c350270bf7e0283bdc43fee2152fef29e750dea04dacec43ca6c110a160"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4597,
+      "words": 1963,
+      "sha256": "b0e4dd94eae23551adbc452cae9951deb5e1908200385deaa3505f988ea04861"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4597,
+      "words": 2545,
+      "sha256": "30fdcd54c8d14b9818f326478316c892cbbe635d6049e2258c42eabf85ee2ca4"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 5926,
+      "words": 1508,
+      "sha256": "05018a582ae58ae405345644ba3f7379e70d650c1bd04dc71ba430c7b608dcac"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 5926,
+      "words": 1017,
+      "sha256": "5b109a8f98703e1f416b5379eb7745227a2477ce3a83b875e812ae62a00b19df"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 5926,
+      "words": 982,
+      "sha256": "82037ecab1c2103b4cac6df4e4fbf0f34917557cec6a1543931dfe7d00258058"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 5926,
+      "words": 1013,
+      "sha256": "89c79411ace1d4e484ea722b53af996d218a5226bc2bd2f0d56c5ae46e839358"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 5926,
+      "words": 1432,
+      "sha256": "90747b379e79a38c4a440e7852f4d48912110178a3c66fa1f2fb36f752e1f367"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 7581,
+      "words": 8891,
+      "sha256": "6d8f41831dea5353d7ab09bc78ac5775bb0d25ca459e267b8f6a0134ebc80f73"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 7581,
+      "words": 10028,
+      "sha256": "a46f5be5a4bb271e4edd1ead43f508b39ba37c9b8ee408ce205f43d99f0cd754"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 7581,
+      "words": 3271,
+      "sha256": "fab596db4df6684783d3256af82374b0cd994ee63f989a879edeed63d7a7edd1"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 7581,
+      "words": 4283,
+      "sha256": "b7da9205bf93c2ad869280081d53cc70f3675f64d3e842260e4f3c3fca54b96c"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 7581,
+      "words": 2757,
+      "sha256": "0e9335bc657e9f503859dea13e1872ee4a6970da1bf92b8cc64021dafd20c0b0"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 866,
+      "words": 8426,
+      "sha256": "b11c4766605211158e7881462b23b217e5425bdfd41b7cadb55e2c9a41d2ec62"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 866,
+      "words": 7016,
+      "sha256": "564dcb5bce473688326f5824e08ea5cc0c49c4a8087cd670ce09b52194f335b0"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 866,
+      "words": 3639,
+      "sha256": "902799d00d37d0a7322216e649baa43f5c7c8602b0a09f8800d5e78da6689aee"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 866,
+      "words": 5577,
+      "sha256": "dcb087a995e2336b31b4bbdf07625cc940b4cf72e916f823baa0c4b9f9c399a6"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 866,
+      "words": 5152,
+      "sha256": "c6de60554f78edeca1adbda4250515fd0fadba5c24c2b46192d3c7f3f834273b"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 3395,
+      "words": 4863,
+      "sha256": "6ed391ba30d727015d2d6912c424cf62bfcea032bc6912426e1756fe98ed1fcd"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 3395,
+      "words": 4741,
+      "sha256": "d86dda7b793df4dc40cf0c328a740db8d28ec880bb0055200378c4ae587b8fb1"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 3395,
+      "words": 2952,
+      "sha256": "c91e9b578b41a113121df0b353c385ce6d9806a2205f64cee99b9401c9983129"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 3395,
+      "words": 4008,
+      "sha256": "8b739225c3daf9976fb36a2cb6b8c914c16c10e9b66cc2c2ed7436011bf2fd5f"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 3395,
+      "words": 3523,
+      "sha256": "3d98316d0fd9634b3a7cd4dba56a9eda5a144aa9c09c6a67cc875fbac97d1639"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 107,
+      "words": 14827,
+      "sha256": "3469f02c7a6d55649b11e3c5619fe9ad777357ddf216d06acc5be0e94196ffe0"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 107,
+      "words": 11191,
+      "sha256": "50226850483bea81cf3804de521c7cde2726ba25f62c74e4c5d4161019466fac"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 107,
+      "words": 5844,
+      "sha256": "c777a43692949154e1329589eb6423988305fa4bf08fcdbac552e6dd66b9e640"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 107,
+      "words": 6407,
+      "sha256": "d6c689ba87516d56778b7dbe7e31bbfa31d0b4992a06ce2a1d5f8181ce5b6b94"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 107,
+      "words": 4722,
+      "sha256": "2b3cd02dda00e907657424568c6b447a1a62b787ba39c7a2d5a1a8261b7e551c"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 2351,
+      "words": 3208,
+      "sha256": "785ea017cb48628e2eb314247950ba9d85d44446ea5c1e57f3b842143d6166e0"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 2351,
+      "words": 2032,
+      "sha256": "ce5c5de59debaf8b20f26a3e56c05bda5a41cfd8368b1c127101db3fa8a065fb"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 2351,
+      "words": 1517,
+      "sha256": "5febfa3f64ad61fc9bf508ea8865d944d167d48647361e3f33d75cf074b4b13c"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 2351,
+      "words": 2119,
+      "sha256": "e1739cf17d73e33952ba0defb266b1d4b0ba88fcfe45252dce30948eb3b7d6c7"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 2351,
+      "words": 1805,
+      "sha256": "b569d18a45886387d3b3a3ec9e9ba02504ab40cb529073004d8ae5b9cf1a7768"
+    },
+    {
+      "model": "gpt",
+      "prompt_id": 4440,
+      "words": 10038,
+      "sha256": "23851b4ba71d835be9974148cdb5793d5a38687173c2193d801158b6b3f0c202"
+    },
+    {
+      "model": "claude",
+      "prompt_id": 4440,
+      "words": 8658,
+      "sha256": "54d6359a1c3af3f9a1ce9f46f46f66e1f31882b069594500a84abcd7064482af"
+    },
+    {
+      "model": "deepseek",
+      "prompt_id": 4440,
+      "words": 2055,
+      "sha256": "071b9968c8bb18f2865525079c0e45e951559e93de8a774398ebd01a3bb5be17"
+    },
+    {
+      "model": "kimi",
+      "prompt_id": 4440,
+      "words": 3275,
+      "sha256": "b45666a3627301d5a5cf19c593b99da1596ff932c49b645825717ac2f5d769ed"
+    },
+    {
+      "model": "gemini",
+      "prompt_id": 4440,
+      "words": 3240,
+      "sha256": "4b803f4bacda29d931ff6eb4c36cb13a745f3d1bd2b297c01d5f3d5902564911"
+    }
+  ],
+  "modern": [
+    {
+      "id": "doctorow-down-and-out",
+      "title": "Down and Out in the Magic Kingdom",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2003,
+      "genre": "SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/down/download/",
+      "text_url": "https://craphound.com/down/Cory_Doctorow_-_Down_and_Out_in_the_Magic_Kingdom.txt",
+      "format": "txt",
+      "words": 53807,
+      "sha256": "9eadda6992e5a0b6f476c05f818e1d77ebef381bd9082289c2e14b668be0d80a",
+      "license_as_found": "CC BY-NC-SA 1.0",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC BY-NC-SA 1.0",
+        "CC BY-ND-NC 1.0",
+        "CC Attribution-NonCommercial-ShareAlike 1.0 (prose)"
+      ]
+    },
+    {
+      "id": "doctorow-eastern-standard-tribe",
+      "title": "Eastern Standard Tribe",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2004,
+      "genre": "SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/est/download/",
+      "text_url": "https://craphound.com/est/Cory_Doctorow_-_Eastern_Standard_Tribe.txt",
+      "format": "txt",
+      "words": 53826,
+      "sha256": "1ad5d0877f1fee18578df310a1b5c7bc85a9429f40419e8a40aff43cb70aa3d9",
+      "license_as_found": "CC BY-ND-NC 1.0",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC BY-ND-NC 1.0"
+      ]
+    },
+    {
+      "id": "doctorow-someone-comes-to-town",
+      "title": "Someone Comes to Town, Someone Leaves Town",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2005,
+      "genre": "Contemporary fantasy",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/someone/download/",
+      "text_url": "https://craphound.com/someone/Cory_Doctorow_-_Someone_Comes_to_Town_Someone_Leaves_Town.txt",
+      "format": "txt",
+      "words": 113416,
+      "sha256": "ecbb4c78734f22e4606f337a126edbe2e066437b5c4efbdf3d349528453724a8",
+      "license_as_found": "CC BY-ND-NC 1.0",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC DEVNATIONS 2.0",
+        "CC BY-ND-NC 1.0",
+        "CC Attribution-NonCommercial-NoDerivs 2.0 (prose)"
+      ]
+    },
+    {
+      "id": "doctorow-little-brother",
+      "title": "Little Brother",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2008,
+      "genre": "YA technothriller",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/littlebrother/download/",
+      "text_url": "https://craphound.com/littlebrother/Cory_Doctorow_-_Little_Brother.txt",
+      "format": "txt",
+      "words": 120598,
+      "sha256": "24ac213b5bd7840df63f3bf970fee9bcdaec19a0dc994a4eb66e72ae56d3aa66",
+      "license_as_found": "CC BY-NC-SA 3.0",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC BY-NC-SA 3.0"
+      ]
+    },
+    {
+      "id": "doctorow-makers",
+      "title": "Makers",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2009,
+      "genre": "SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/makers/download/",
+      "text_url": "https://craphound.com/makers/Cory_Doctorow_-_Makers.txt",
+      "format": "txt",
+      "words": 181835,
+      "sha256": "5cbea89a6bc6a25ad6066baf365170f82311bbc12d5aea97a8349699be54c993",
+      "license_as_found": "CC BY-NC-SA 3.0",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC BY-NC-SA 3.0"
+      ]
+    },
+    {
+      "id": "doctorow-for-the-win",
+      "title": "For the Win",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2010,
+      "genre": "YA SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/ftw/download/",
+      "text_url": "https://craphound.com/ftw/Cory_Doctorow_-_For_the_Win.txt",
+      "format": "txt",
+      "words": 171211,
+      "sha256": "10219058edfcf29c4e86b8ad6ce6b41e924aedee078dfcba1dff47110b3923ea",
+      "license_as_found": "CC BY-NC-SA 3.0",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC BY-NC-SA 3.0"
+      ]
+    },
+    {
+      "id": "doctorow-pirate-cinema",
+      "title": "Pirate Cinema",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2012,
+      "genre": "YA SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/pc/download/",
+      "text_url": "https://craphound.com/pc/Cory_Doctorow_-_Pirate_Cinema.txt",
+      "format": "txt",
+      "words": 146983,
+      "sha256": "a8ff2236723e40989f6e6b20bef80efa9f3d3ce3011f457775228c0d4f8f7fa8",
+      "license_as_found": "CC BY-NC-ND 3.0",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC BY-NC-ND 3.0"
+      ]
+    },
+    {
+      "id": "doctorow-homeland",
+      "title": "Homeland",
+      "author": "Cory Doctorow",
+      "author_key": "doctorow",
+      "publisher": "Tor",
+      "year": 2013,
+      "genre": "YA technothriller",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/homeland/download/",
+      "text_url": "https://craphound.com/homeland/Cory_Doctorow_-_Homeland.txt",
+      "format": "txt",
+      "words": 133729,
+      "sha256": "4ae128c76cb4ef730f5829f274f53cb3ac76a86172e1f4b7d84bd1453597035f",
+      "license_as_found": "CC BY-NC-ND 3.0",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC BY-NC-ND 3.0"
+      ]
+    },
+    {
+      "id": "doctorow-stross-rapture-of-the-nerds",
+      "title": "The Rapture of the Nerds",
+      "author": "Cory Doctorow and Charles Stross",
+      "author_key": "doctorow-stross",
+      "publisher": "Tor",
+      "year": 2012,
+      "genre": "SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://craphound.com/rotn/download/",
+      "text_url": "https://craphound.com/rotn/Cory_Doctorow_and_Charles_Stross_-_Rapture_of_the_Nerds.txt",
+      "format": "txt",
+      "words": 100221,
+      "sha256": "75e846145bc0206e095479f1c04c5b5d4a39dd3cff60242b54f9e229119f39d0",
+      "license_as_found": "CC BY-NC-ND 3.0",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC BY-NC-ND 3.0"
+      ]
+    },
+    {
+      "id": "watts-blindsight",
+      "title": "Blindsight",
+      "author": "Peter Watts",
+      "author_key": "watts",
+      "publisher": "Tor",
+      "year": 2006,
+      "genre": "Hard SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://www.rifters.com/real/Blindsight.htm",
+      "text_url": "https://www.rifters.com/real/Blindsight.htm",
+      "format": "html",
+      "words": 107053,
+      "sha256": "70944b530c63462d895df569b48777290d72a25d9dfa0af2d79702335d8a9b82",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)"
+      ]
+    },
+    {
+      "id": "watts-starfish",
+      "title": "Starfish",
+      "author": "Peter Watts",
+      "author_key": "watts",
+      "publisher": "Tor",
+      "year": 1999,
+      "genre": "Hard SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://www.rifters.com/real/STARFISH.htm",
+      "text_url": "https://www.rifters.com/real/STARFISH.htm",
+      "format": "html",
+      "words": 101154,
+      "sha256": "f621fa80db48e228a27f0d17043a1df858a754dcca86e37d94bdca019b7bebc1",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)"
+      ]
+    },
+    {
+      "id": "watts-maelstrom",
+      "title": "Maelstrom",
+      "author": "Peter Watts",
+      "author_key": "watts",
+      "publisher": "Tor",
+      "year": 2001,
+      "genre": "Hard SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://www.rifters.com/real/MAELSTROM.htm",
+      "text_url": "https://www.rifters.com/real/MAELSTROM.htm",
+      "format": "html",
+      "words": 112125,
+      "sha256": "b3dd16b98d9f9bc936f2f73a663f0f43498104162e91949f20834173316ace1d",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)"
+      ]
+    },
+    {
+      "id": "watts-behemoth",
+      "title": "Behemoth",
+      "author": "Peter Watts",
+      "author_key": "watts",
+      "publisher": "Tor",
+      "year": 2004,
+      "genre": "Hard SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://www.rifters.com/real/Behemoth.htm",
+      "text_url": "https://www.rifters.com/real/Behemoth.htm",
+      "format": "html",
+      "words": 161745,
+      "sha256": "217c0bc1c4510fceb87c6f02621a70eaec679d28f5ba08dd6cbc800de943bd56",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 2.5 (prose)"
+      ]
+    },
+    {
+      "id": "stross-accelerando",
+      "title": "Accelerando",
+      "author": "Charles Stross",
+      "author_key": "stross",
+      "publisher": "Ace/Orbit",
+      "year": 2005,
+      "genre": "SF",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html",
+      "text_url": "https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html",
+      "format": "html",
+      "words": 145866,
+      "sha256": "01cb9405ee5b2cf7f2b0bb8993194ae242e2496898cac6af552321204a1360be",
+      "license_as_found": "CC BY-NC-ND 2.5",
+      "license_source": "work front matter",
+      "licenses_seen": [
+        "CC BY-NC-ND 2.5",
+        "CC Attribution-NonCommercial-NoDerivs 2.5 (prose)"
+      ]
+    },
+    {
+      "id": "link-stranger-things-happen",
+      "title": "Stranger Things Happen",
+      "author": "Kelly Link",
+      "author_key": "link",
+      "publisher": "Small Beer Press",
+      "year": 2001,
+      "genre": "Literary short fiction",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://smallbeerpress.com/creative-commons/",
+      "text_url": "https://smallbeerpress.com/wp-content/uploads/Kelly_Link_Stranger_Things.htm",
+      "format": "html",
+      "words": 87023,
+      "sha256": "bf406579debca79bcef481fdc3b62207fb79434dc8695a6f03fa8b6fb40ed306",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)"
+      ]
+    },
+    {
+      "id": "kessel-baum-plan",
+      "title": "The Baum Plan for Financial Independence",
+      "author": "John Kessel",
+      "author_key": "kessel",
+      "publisher": "Small Beer Press",
+      "year": 2008,
+      "genre": "Literary short fiction",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://smallbeerpress.com/creative-commons/",
+      "text_url": "https://smallbeerpress.com/wp-content/uploads/John_Kessel_Baum_Plan.htm",
+      "format": "html",
+      "words": 125848,
+      "sha256": "3b27dabe55e430879c504611ae56da7c090e69cb28bb93ef81f746aadd6f7243",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)"
+      ]
+    },
+    {
+      "id": "mchugh-mothers-and-other-monsters",
+      "title": "Mothers and Other Monsters",
+      "author": "Maureen McHugh",
+      "author_key": "mchugh",
+      "publisher": "Small Beer Press",
+      "year": 2005,
+      "genre": "Literary short fiction",
+      "language_of_composition": "English",
+      "translated": false,
+      "source_page": "https://smallbeerpress.com/creative-commons/",
+      "text_url": "https://smallbeerpress.com/wp-content/uploads/McHugh_Mothers.htm",
+      "format": "html",
+      "words": 102144,
+      "sha256": "b2c724c00719465fbdf0203321b27f4aad5fb06c682b75f28d3d3a138eb386c9",
+      "license_as_found": "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)",
+      "license_source": "source page",
+      "licenses_seen": [
+        "CC Attribution-NonCommercial-ShareAlike 3.0 (prose)"
+      ]
+    },
+    {
+      "id": "sanderson-warbreaker",
+      "title": "Warbreaker",
+      "author": "Brandon Sanderson",
+      "author_key": "sanderson",
+      "publisher": "Tor",
+      "year": 2009,
+      "genre": "Commercial epic fantasy",
+      "language_of_composition": "English",
+      "translated": false,
+      "manual": true,
+      "draft": true,
+      "local_file": "Warbreaker - Brandon Sanderson.mobi",
+      "source_sha256": "2128a5ae05f51fe1e484889deded2560204cdc72a33dd346f4d2cdec5d5d98f4",
+      "format": "mobi",
+      "license": "CC BY-NC-ND 3.0 US",
+      "draft_provenance": "Draft 6 of ~8, before copy editing. Author's own front matter: 'Though this is the sixth draft of the book, my novels usually see near eight drafts before they go to press. This is still a work in progress.' metadata.opf: 'Final draft of upcoming book before copy editing and final publication in spring of 2009.' Sanderson released every draft under CC, so no copy-edited CC text exists.",
+      "excluded_from": [
+        "punctuation"
+      ],
+      "exclusion_reason": "Copy editing is a line-level pass that normalises dashes, quotes and house style. This text contains ZERO em dashes and 1,168 double hyphens — a manuscript convention a copy editor would have converted — so its punctuation measures the author's typing, not published practice. Craft-level habits (dialogue beats, somatic narration, paragraph rhythm) are authorial and survive copy editing, so the draft still informs those. See docs/corpus-sources.md.",
+      "body_start_marker": "Prologue",
+      "body_end_marker": "Ars Arcanum",
+      "matter_stripped": "Front: introduction, rights/CC licence explanation, dedication, acknowledgements (1,851 words). Back: Ars Arcanum appendix (bare terms and numbers), author's revision notes, and sample chapters of THREE other novels — Elantris, Mistborn and Alcatraz Versus the Evil Librarians (40,488 words total). The samples are other books and would have been measured as this author's craft.",
+      "extraction_note": "Extracted from the .mobi, not the supplied .docx. Both were extracted and compared: all seven punctuation counts (em dash, en dash, four curly quotes, double hyphen) matched EXACTLY, so the conversion was clean and either would have served. The .mobi is the original artifact rather than a derivative, so it was preferred.",
+      "words": 201391,
+      "sha256": "6670da957deb2024a274dd1025427d29b1566f6ff7e60411767073cfdc1d80f1",
+      "license_as_found": "CC BY-NC-ND 3.0 US",
+      "license_source": "manifest (manually supplied source, not re-verified online)"
+    }
+  ]
+}

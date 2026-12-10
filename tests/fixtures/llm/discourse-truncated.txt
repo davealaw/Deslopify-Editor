@@ -1,0 +1,5 @@
+{
+  "observations": [
+    {
+      "itemId": "disc.theme-overexplained",
+      "observation": "The closing lines state the lesson rather than leaving it in the

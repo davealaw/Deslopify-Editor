@@ -1,0 +1,6 @@
+{
+  "observations": [
+    { "note_to_self": "think about theme" },
+    { "todo": true }
+  ]
+}

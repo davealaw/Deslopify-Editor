@@ -1,0 +1,7 @@
+```json
+{
+  "verdict": "borderline",
+  "reasoning": "One em dash in this paragraph is defensible; the density elsewhere is the concern.",
+  "rewrites": ["The problem, and nobody talks about this part, is systemic."]
+}
+```

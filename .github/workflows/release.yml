@@ -1,0 +1,156 @@
+name: Release
+
+# Pushing a tag like v0.9.0 builds Windows and macOS downloads and attaches them to a DRAFT
+# GitHub Release. Nothing is published until someone reads the draft and presses Publish:
+# a release is the one thing this repository puts in front of people who did not build it.
+#
+#   git tag v0.9.0 && git push origin v0.9.0
+#
+# The macOS builds are ad-hoc signed, not Developer ID signed or notarized. They launch after
+# the one-time "Open Anyway" step the README describes; that is a decision, not an omission.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Check tag against <Version>
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # Directory.Build.props is the only home of the version (SPEC §12.1). A tag that says
+      # something else would ship downloads whose About box contradicts their file name.
+      - id: read
+        name: Read version
+        run: |
+          version="$(dotnet msbuild src/Deslopify.App/Deslopify.App.csproj -getProperty:Version -nologo | tr -d '[:space:]')"
+          tag="${GITHUB_REF_NAME#v}"
+          if [[ "$version" != "$tag" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match <Version>$version</Version> in Directory.Build.props."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Test (${{ matrix.os }})
+    needs: version
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      # Debug for the same reason as ci.yml: the Release performance budget is not
+      # meaningful on shared runners.
+      - run: dotnet test Deslopify.slnx --verbosity normal
+
+  windows:
+    name: Build Windows (x64)
+    needs: [version, test]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish
+        shell: bash
+        run: |
+          dotnet publish src/Deslopify.App/Deslopify.App.csproj \
+            --configuration Release --runtime win-x64 --self-contained true \
+            --output publish/Deslopify \
+            -p:SourceRevisionId="${GITHUB_SHA::7}" --nologo
+          # The apphost names the DLL it loads internally, so renaming the launcher is safe
+          # and gives users "Deslopify.exe" rather than the project's assembly name.
+          mv publish/Deslopify/Deslopify.App.exe publish/Deslopify/Deslopify.exe
+          cp LICENSE NOTICE publish/Deslopify/
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/Deslopify -DestinationPath "Deslopify-${{ needs.version.outputs.version }}-windows-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: Deslopify-*.zip
+          if-no-files-found: error
+
+  macos:
+    name: Build macOS (${{ matrix.arch }})
+    needs: [version, test]
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - rid: osx-arm64
+            arch: apple-silicon
+          - rid: osx-x64
+            arch: intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build bundle
+        run: ./scripts/make-app-bundle.sh --rid ${{ matrix.rid }} --output dist
+
+      # ditto, not zip: it keeps the bundle's symlinks, modes and attributes intact. A zip
+      # tool that does not can break the signature, and the app then opens as "damaged".
+      # LICENSE and NOTICE are already inside the bundle (Contents/Resources).
+      - name: Zip
+        run: |
+          ditto -c -k --keepParent dist/Deslopify.app \
+            "Deslopify-${{ needs.version.outputs.version }}-macos-${{ matrix.arch }}.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: Deslopify-*.zip
+          if-no-files-found: error
+
+  release:
+    name: Draft GitHub Release
+    needs: [version, windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloads
+          merge-multiple: true
+
+      - name: Create draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          cd downloads
+          sha256sum Deslopify-*.zip > SHA256SUMS.txt
+          # Below 1.0 every release is a pre-release (SPEC §12.1).
+          prerelease=""
+          [[ "$VERSION" == 0.* || "$VERSION" == *-* ]] && prerelease="--prerelease"
+          gh release create "$GITHUB_REF_NAME" Deslopify-*.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --draft $prerelease --generate-notes \
+            --title "Deslopify Editor $VERSION"

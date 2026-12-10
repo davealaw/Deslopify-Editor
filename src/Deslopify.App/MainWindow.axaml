@@ -1,0 +1,1070 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ae="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        xmlns:vm="clr-namespace:Deslopify.App.ViewModels"
+        xmlns:core="clr-namespace:Deslopify.Core.Models;assembly=Deslopify.Core"
+        xmlns:scoring="clr-namespace:Deslopify.Core.Scoring;assembly=Deslopify.Core"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        xmlns:llm="clr-namespace:Deslopify.Llm;assembly=Deslopify.Llm"
+        xmlns:render="clr-namespace:Deslopify.App.Rendering"
+        x:Class="Deslopify.App.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding WindowTitle}"
+        Icon="avares://Deslopify.App/Assets/AppIcon.png"
+        Width="1240" Height="800" MinWidth="940" MinHeight="600"
+        Background="{DynamicResource DsBackgroundBrush}">
+
+  <Window.Styles>
+    <!--
+      The inspector's header strip. The tabs are still tabs — keyboard, selection and names
+      as before — drawn as a segmented control (offline) over a row of pills (needs a
+      provider). InspectorTabPanel places the two rows; SPEC §8.5 is why the AI names keep
+      their prefix.
+    -->
+    <Style Selector="TabControl#Inspector > TabItem">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="PART_LayoutRoot" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource DsSegmentTextBrush}" />
+      <Setter Property="CornerRadius" Value="{StaticResource DsRadiusSegment}" />
+      <Setter Property="FontFamily" Value="{StaticResource DsUiFont}" />
+      <Setter Property="FontSize" Value="{StaticResource DsFontSizeBody}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="MinHeight" Value="38" />
+    </Style>
+    <Style Selector="TabControl#Inspector > TabItem:pointerover">
+      <Setter Property="Background" Value="{DynamicResource DsSurfaceHoverBrush}" />
+    </Style>
+    <Style Selector="TabControl#Inspector > TabItem:selected">
+      <Setter Property="Background" Value="{DynamicResource DsSegmentSelectedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource DsTextPrimaryBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <Style Selector="TabControl#Inspector > TabItem.ai">
+      <Setter Property="Background" Value="{DynamicResource DsAiPillBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource DsAccentSoftTextBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource DsAiPillBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource DsRadiusPill}" />
+      <Setter Property="FontSize" Value="{StaticResource DsFontSizeSmall}" />
+      <Setter Property="Padding" Value="11,0" />
+      <Setter Property="MinHeight" Value="{StaticResource DsChipHeight}" />
+    </Style>
+    <Style Selector="TabControl#Inspector > TabItem.ai:pointerover">
+      <Setter Property="Background" Value="{DynamicResource DsAccentSoftBrush}" />
+    </Style>
+    <Style Selector="TabControl#Inspector > TabItem.ai:selected">
+      <Setter Property="Background" Value="{DynamicResource DsAccentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource DsTextOnAccentBrush}" />
+    </Style>
+
+    <!-- Before there is a number, the dash stands back. -->
+    <Style Selector="TextBlock.ds-score.empty">
+      <Setter Property="FontSize" Value="{StaticResource DsFontSizeTitle}" />
+      <Setter Property="Foreground" Value="{DynamicResource DsTextMutedBrush}" />
+    </Style>
+
+    <!-- A hidden legend category (SPEC §8.6): struck through, not merely dimmer. -->
+    <Style Selector="TextBlock.hidden-category">
+      <Setter Property="TextDecorations" Value="Strikethrough" />
+      <Setter Property="FontStyle" Value="Italic" />
+    </Style>
+
+    <Style Selector="Border#ExampleBadge">
+      <Setter Property="Margin" Value="10,0,0,0" />
+    </Style>
+    <Style Selector="ToggleSwitch#AutoAnalyzeCheck">
+      <Setter Property="OnContent" Value="Auto re-analyze" />
+      <Setter Property="OffContent" Value="Auto re-analyze" />
+    </Style>
+
+    <!--
+      A narrow window gives the document's name the room: the badge goes (the file line still
+      says which file) and the switch's label shortens. Its accessible name stays in full.
+    -->
+    <ContainerQuery Name="topbar" Query="max-width:950">
+      <Style Selector="ToggleSwitch#AutoAnalyzeCheck">
+        <Setter Property="OnContent" Value="Auto" />
+        <Setter Property="OffContent" Value="Auto" />
+      </Style>
+      <Style Selector="Border#ExampleBadge">
+        <Setter Property="MaxWidth" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+      </Style>
+    </ContainerQuery>
+  </Window.Styles>
+
+  <DockPanel>
+
+    <!--
+      Icon rail (SPEC §8.1's document actions). Every button is icon-only, so each carries an
+      AutomationProperties.Name as well as its tooltip.
+    -->
+    <Border DockPanel.Dock="Left" Classes="ds-rail">
+      <DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top" Spacing="8" HorizontalAlignment="Center">
+          <!-- The app icon, scaled 1024/836 so the PNG's flat margin falls outside the clip. -->
+          <Border Width="44" Height="44" Margin="0,0,0,16" CornerRadius="{StaticResource DsRadiusControl}"
+                  ClipToBounds="True">
+            <Image Name="AppMark" Source="avares://Deslopify.App/Assets/AppIcon.png" RenderTransform="scale(1.22)"
+                   RenderOptions.BitmapInterpolationMode="HighQuality"
+                   AutomationProperties.Name="Deslopify" />
+          </Border>
+          <Button Name="OpenButton" Classes="ds-icon" ToolTip.Tip="{Binding OpenHint}"
+                  AutomationProperties.Name="Open">
+            <Path Classes="ds-glyph" Data="{StaticResource DsIconOpen}" />
+          </Button>
+          <!--
+            Recent files (SPEC §11). Entries route through the GUARDED open path, so choosing
+            one asks about unsaved work exactly as the Open button does.
+          -->
+          <!-- The menu itself is built in code-behind (see RebuildRecentFilesMenu). -->
+          <Button Name="RecentButton" Classes="ds-icon" IsEnabled="{Binding HasRecentFiles}"
+                  AutomationProperties.Name="Recent files"
+                  ToolTip.Tip="Recent files: documents you have opened before. Clearing the list erases the record of which files those were.">
+            <Path Classes="ds-glyph" Data="{StaticResource DsIconRecent}" />
+          </Button>
+          <Button Name="SaveButton" Classes="ds-icon" ToolTip.Tip="{Binding SaveHint}"
+                  AutomationProperties.Name="Save">
+            <Path Classes="ds-glyph" Data="{StaticResource DsIconSave}" />
+          </Button>
+          <Rectangle Width="28" Height="1" Margin="0,8" Fill="{DynamicResource DsBorderBrush}" />
+          <Button Name="ManuscriptButton" Classes="ds-icon active" ToolTip.Tip="Manuscript"
+                  AutomationProperties.Name="Manuscript">
+            <Path Classes="ds-glyph" Data="{StaticResource DsIconManuscript}" />
+          </Button>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" HorizontalAlignment="Center">
+          <Button Name="ThemeToggleButton" Classes="ds-icon" ToolTip.Tip="Switch between light and dark"
+                  AutomationProperties.Name="Switch between light and dark">
+            <Path Classes="ds-glyph" Data="{DynamicResource DsIconThemeToggle}" />
+          </Button>
+          <Button Name="RailSettingsButton" Classes="ds-icon" ToolTip.Tip="Settings"
+                  AutomationProperties.Name="Settings">
+            <Path Classes="ds-glyph" Data="{StaticResource DsIconSettings}" />
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Top bar: what is open, and the analysis controls (SPEC §8.1) -->
+    <Grid Name="TopBar" DockPanel.Dock="Top" ColumnDefinitions="*,Auto"
+          Margin="{StaticResource DsPagePadding}" Container.Name="topbar" Container.Sizing="Width">
+      <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center" Margin="0,0,16,0">
+        <DockPanel LastChildFill="True" HorizontalAlignment="Left">
+          <Border Name="ExampleBadge" DockPanel.Dock="Right" Classes="ds-accent-badge"
+                  VerticalAlignment="Center" ClipToBounds="True" IsVisible="{Binding IsExample}">
+            <TextBlock Classes="ds-accent-badge" Text="Example chapter" />
+          </Border>
+          <TextBlock Name="DocumentHeadingText" Classes="ds-title" Text="{Binding HeadingTitle}"
+                     TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Name="DocumentFileText" Classes="ds-muted" Text="{Binding HeadingFileName}"
+                     TextWrapping="NoWrap" />
+          <TextBlock Classes="ds-muted" Text="· analyzed" IsVisible="{Binding IsAnalyzed}" />
+          <TextBlock Classes="ds-muted" Text="· stale" Foreground="{DynamicResource DsWarningBrush}"
+                     FontWeight="Bold"
+                     ToolTip.Tip="The text has changed since the last analysis, so the highlights describe older prose. Press Re-analyze."
+                     IsVisible="{Binding IsStale}" />
+          <TextBlock Classes="ds-muted" Text="· analyzing…" IsVisible="{Binding IsAnalyzing}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <!--
+          Hierarchy (SPEC §8.6): Re-analyze is the one primary action. "Open example" is a
+          one-off that a returning user never presses again, so it is the quietest.
+        -->
+        <Button Name="OpenExampleButton" Content="Open example" Classes="ds-quiet"
+                ToolTip.Tip="Loads a short sample chapter so you can see highlights, the inspector and the score straight away. Nothing is downloaded — it ships with the app." />
+        <Border Classes="ds-pill" Padding="12,0,16,0">
+          <ToggleSwitch Name="AutoAnalyzeCheck" Classes="ds-switch" VerticalAlignment="Center"
+                        AutomationProperties.Name="Auto re-analyze"
+                        IsChecked="{Binding AutoAnalyze}"
+                        ToolTip.Tip="Re-runs the analysis about a second and a half after you stop typing, instead of waiting for the button. Still entirely local." />
+        </Border>
+        <Border Classes="ds-pill" Padding="3,0">
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button Name="PrevFindingButton" Classes="ds-icon compact"
+                    AutomationProperties.Name="Previous finding"
+                    ToolTip.Tip="Jump to the previous finding in the document (Shift+F3)">
+              <Path Classes="ds-glyph small" Data="{StaticResource DsIconPrevious}" />
+            </Button>
+            <TextBlock Name="FindingPositionText" Classes="ds-muted" Text="{Binding FindingPosition}"
+                       FontWeight="SemiBold" MinWidth="56" TextAlignment="Center"
+                       VerticalAlignment="Center" />
+            <Button Name="NextFindingButton" Classes="ds-icon compact"
+                    AutomationProperties.Name="Next finding"
+                    ToolTip.Tip="Jump to the next finding in the document (F3)">
+              <Path Classes="ds-glyph small" Data="{StaticResource DsIconNext}" />
+            </Button>
+          </StackPanel>
+        </Border>
+        <Button Name="ReanalyzeButton" Classes="ds-primary" ToolTip.Tip="{Binding ReanalyzeHint}"
+                AutomationProperties.Name="Re-analyze">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Path Classes="ds-glyph small" Data="{StaticResource DsIconRefresh}" />
+            <TextBlock Text="Re-analyze" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <!--
+      Read-only import warning (SPEC §8.6, §10). Dismissals key off the file path, and a
+      .docx import has none, so without this the writer loses the work silently on close.
+    -->
+    <Border Name="UnsavedDismissalsBanner" DockPanel.Dock="Top" Padding="10,6" Background="{DynamicResource DsWarningSoftBrush}"
+            IsVisible="{Binding ShowUnsavedDismissalsWarning}">
+      <DockPanel LastChildFill="True">
+        <TextBlock Text="⚠" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,10,0" />
+        <Button Name="SaveAsTextButton" DockPanel.Dock="Right" Content="Save as .txt or .md"
+                FontSize="11" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center" />
+        <TextBlock Name="UnsavedDismissalsText" FontSize="12" VerticalAlignment="Center"
+                   TextWrapping="Wrap" Text="{Binding UnsavedDismissalsWarning}" />
+      </DockPanel>
+    </Border>
+
+    <!--
+      Messages only. The counts and the score live in the score card; this line appears when
+      there is something the card does not say — a failed save, an import, dismissals.
+    -->
+    <Border DockPanel.Dock="Bottom" Padding="28,0,28,10" IsVisible="{Binding HasStatusNotice}">
+      <TextBlock Name="StatusBarText" Classes="ds-muted" Text="{Binding StatusText}" />
+    </Border>
+
+    <Grid Name="EditorGrid" ColumnDefinitions="*,20,420" Margin="24,0,24,16">
+
+      <!-- The manuscript card: the text, and under it the categories it contains. -->
+      <Border Grid.Column="0" Classes="ds-card" Padding="0" ClipToBounds="True">
+        <DockPanel LastChildFill="True">
+
+          <!--
+            Legend strip (SPEC §8.6). A control, not a key: it lists only the categories this
+            document actually contains, and each chip is the switch for that category — the
+            same enablement the rule tree and the presets drive, never a copy of it. Two rows
+            at most, so it never takes meaningful height from the editor.
+          -->
+          <Border Name="LegendStrip" DockPanel.Dock="Bottom" Classes="ds-chipbar"
+                  IsVisible="{Binding HasLegend}">
+            <DockPanel LastChildFill="True">
+              <Button Name="LegendToggleButton" DockPanel.Dock="Left" Classes="ds-quiet"
+                      Height="34" Padding="6,0" Margin="0,0,8,0" VerticalAlignment="Top"
+                      Foreground="{DynamicResource DsTextMutedBrush}"
+                      AutomationProperties.Name="Show or fold the category key"
+                      ToolTip.Tip="Fold the categories away. They stay folded next time.">
+                <TextBlock Text="Show" />
+              </Button>
+
+              <TextBlock Classes="ds-muted" Text="{Binding LegendSummary}" VerticalAlignment="Center"
+                         IsVisible="{Binding LegendCollapsed}" />
+
+              <!-- MaxHeight is two rows: the editor is the star and keeps its height. -->
+              <ScrollViewer Name="LegendEntriesScroller" MaxHeight="76" VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled"
+                            IsVisible="{Binding !LegendCollapsed}">
+                <ItemsControl Name="LegendEntries" ItemsSource="{Binding Legend}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CategoryLegendItemViewModel">
+                      <Button Classes="legend-entry ds-chip" Classes.off="{Binding IsHidden}"
+                              ToolTip.Tip="{Binding Hint}" Opacity="{Binding Dimming}"
+                              AutomationProperties.Name="{Binding Label}">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                          <render:CategorySwatch Category="{Binding Category}" IsHidden="{Binding IsHidden}"
+                                                 Width="14" VerticalAlignment="Center" />
+                          <!-- Struck through when hidden: a categorical signal, not a fainter one. -->
+                          <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"
+                                     Classes.hidden-category="{Binding IsHidden}" />
+                          <TextBlock Text="{Binding CountText}" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+
+          <!-- Width and line height are set in code: see FitManuscript. -->
+          <ae:TextEditor Name="Editor"
+                         FontFamily="{DynamicResource DsProseFont}"
+                         FontSize="{DynamicResource DsFontSizeProse}"
+                         Foreground="{DynamicResource DsTextProseBrush}"
+                         WordWrap="True"
+                         ShowLineNumbers="False"
+                         HorizontalScrollBarVisibility="Disabled" />
+        </DockPanel>
+      </Border>
+
+      <GridSplitter Grid.Column="1" Background="Transparent" />
+
+      <Grid Grid.Column="2" RowDefinitions="Auto,12,*">
+
+        <!-- SPEC §7: the number, never without its caveat, and the breakdown within reach. -->
+        <Border Name="ScoreCard" Classes="ds-card" Padding="22,16">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <TextBlock Name="ScoreValueText" Classes="ds-score" Classes.empty="{Binding !HasScore}"
+                         Text="{Binding ScoreText}"
+                         VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Margin="14,0,8,0" VerticalAlignment="Center">
+                <TextBlock Classes="ds-subheading" Text="Slop density" />
+                <TextBlock Name="ScoreSummaryText" Classes="ds-muted" Text="{Binding ScoreSummary}" />
+              </StackPanel>
+            <Button Name="SdiCaveatButton" Grid.Column="2" Content="What is this?" Classes="ds-quiet"
+                    VerticalAlignment="Center"
+                    ToolTip.Tip="What the Slop Density Index measures, and what it does not.">
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <StackPanel Width="400" Spacing="8">
+                    <TextBlock Text="Slop Density Index" FontWeight="Bold" />
+                    <TextBlock Name="SdiCaveatText" TextWrapping="Wrap" FontSize="12"
+                               Text="Not an AI detector, and this number is not a probability that a machine wrote anything. It is an estimate of how strongly the text exhibits patterns that readers and AI-detection tools associate with machine writing." />
+                    <TextBlock TextWrapping="Wrap" FontSize="12"
+                               Text="It measures the Style Quality slice of the Shaib et al. taxonomy and nothing else. Information density, relevance and tone — the dimensions human judgements of slop correlate with most strongly — are not measurable by pattern matching, which is what the AI: Chapter review is for." />
+                    <TextBlock TextWrapping="Wrap" FontSize="12"
+                               Text="Human writing can score high; edited AI text can score low. That is the point of the tool. The best single rule reaches 42% true positives at a 10% false-positive rate, which is a writing aid, not evidence." />
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.7"
+                               Text="The breakdown beside this number is the useful part: it says which patterns are dense, and where." />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            </Grid>
+
+            <render:CategoryBar Name="ScoreBar" Shares="{Binding CategoryShares}"
+                                AutomationProperties.Name="{Binding CategorySharesDescription}"
+                                ToolTip.Tip="{Binding CategorySharesDescription}"
+                                IsVisible="{Binding CategoryShares.Count}" />
+
+            <TextBlock Name="ScoreCaveatLine" Classes="ds-muted" Text="{Binding ScoreCaveat}" />
+
+            <Button Name="BreakdownButton" Content="Breakdown by rule" Classes="ds-quiet" Padding="0" MinHeight="0"
+                    HorizontalAlignment="Left"
+                    IsVisible="{Binding Breakdown.Count}">
+              <Button.Flyout>
+                <Flyout>
+                  <StackPanel Width="380" Spacing="6">
+                    <TextBlock Text="Top contributors to the Slop Density Index" FontWeight="Bold" />
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.7"
+                               Text="Not an AI detector — an estimate of how strongly the text shows patterns readers associate with machine writing." />
+                    <ItemsControl ItemsSource="{Binding Breakdown}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="scoring:RuleContribution">
+                          <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                            <StackPanel Grid.Column="0">
+                              <TextBlock Text="{Binding RuleId}" FontSize="12" />
+                              <ProgressBar Minimum="0" Maximum="1" Value="{Binding Normalized}"
+                                           Height="4" Margin="0,2,8,0" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" FontSize="11" VerticalAlignment="Center"
+                                       Text="{Binding DensityPer1000, StringFormat={}{0:0.0}/1000}" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <!-- The segment track sits behind the first row of tabs; the badge ends the second. -->
+        <Grid Grid.Row="2">
+          <Border Classes="ds-segment-track" Height="46" VerticalAlignment="Top" />
+
+      <!--
+        Inspector (SPEC §8.3, §8.5). The two rows are the offline/AI boundary, not a width
+        artifact: row one works with no provider at all, row two needs one and is banded
+        together so the three read as a single unavailable-or-not unit.
+      -->
+      <TabControl Name="Inspector" Background="Transparent" Padding="0">
+        <TabControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <render:InspectorTabPanel BreakAfter="3" />
+          </ItemsPanelTemplate>
+        </TabControl.ItemsPanel>
+
+        <TabItem Name="RuleTab" Header="Rule">
+          <Border Classes="ds-card inspector" VerticalAlignment="Top" Margin="0,12,0,0" Padding="0"
+                  DataContext="{Binding Inspector}" x:DataType="vm:InspectorViewModel">
+            <DockPanel LastChildFill="True">
+
+              <!-- Pinned under the text, so a long explanation never scrolls the actions away. -->
+              <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,10,*" Margin="20,8,20,18"
+                    IsVisible="{Binding HasSelection}">
+                <Button Name="DismissButton" Content="Mark intentional" Classes="ds-secondary"
+                        HorizontalAlignment="Stretch"
+                        ToolTip.Tip="Hides this one finding and removes it from the score for this document. Saved beside the file." />
+                <Button Name="AskAiButton" Grid.Column="2" Content="✦ Ask AI" Classes="ds-soft"
+                        HorizontalAlignment="Stretch"
+                        ToolTip.Tip="Opens AI: Sentence for this finding. Nothing is sent until you press Analyze there." />
+              </Grid>
+
+              <ScrollViewer>
+                <StackPanel Spacing="12" Margin="20,18,20,10">
+                  <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasSelection}">
+                    <render:CategorySwatch Category="{Binding Category}" Width="14" VerticalAlignment="Center" />
+                    <TextBlock Name="RuleMetaText" Classes="ds-muted" Text="{Binding RuleMeta}"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+
+                  <StackPanel Spacing="6">
+                    <TextBlock Name="RuleNameText" Classes="ds-heading" Text="{Binding RuleName}" />
+                    <TextBlock Classes="ds-body" Text="{Binding Summary}" />
+                  </StackPanel>
+
+                  <Grid IsVisible="{Binding HasSelection}">
+                    <render:CategoryWash Name="InstanceWash" Category="{Binding Category}" />
+                    <StackPanel Spacing="4" Margin="16,12">
+                      <TextBlock Classes="ds-subheading" Text="This instance" />
+                      <TextBlock Classes="ds-prose" Text="{Binding MatchedText, StringFormat=“{0}”}" />
+                      <TextBlock Name="OccurrenceText" Classes="ds-muted" Text="{Binding Occurrences}"
+                                 IsVisible="{Binding Occurrences.Length}" />
+                      <TextBlock Classes="ds-muted" Text="{Binding Note}" IsVisible="{Binding Note.Length}" />
+                      <TextBlock Classes="ds-muted"
+                                 Text="Below the density threshold — counted toward the score, not highlighted at full strength."
+                                 IsVisible="{Binding IsSuppressed}" />
+                    </StackPanel>
+                  </Grid>
+
+                  <StackPanel Spacing="4" IsVisible="{Binding HasSelection}">
+                    <TextBlock Classes="ds-subheading" Text="Why it's flagged" />
+                    <TextBlock Classes="ds-body" Text="{Binding Why}" />
+                  </StackPanel>
+
+                  <StackPanel Spacing="4" IsVisible="{Binding HasSelection}">
+                    <TextBlock Classes="ds-subheading" Text="When it's fine" />
+                    <TextBlock Classes="ds-body" Text="{Binding WhenItsFine}" />
+                  </StackPanel>
+
+                  <StackPanel Spacing="4" IsVisible="{Binding Fixes.Count}">
+                    <TextBlock Classes="ds-subheading" Text="Fixes" />
+                    <ItemsControl ItemsSource="{Binding Fixes}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:String">
+                          <TextBlock Classes="ds-body" Text="{Binding}" Margin="0,2" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+
+                  <StackPanel Spacing="4" IsVisible="{Binding Examples.Count}">
+                    <TextBlock Classes="ds-subheading" Text="Try instead" />
+                    <ItemsControl ItemsSource="{Binding Examples}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="core:RuleExample">
+                          <Border Classes="ds-example" Margin="0,2">
+                            <StackPanel>
+                              <Border Classes="ds-before">
+                                <TextBlock Classes="ds-prose ds-before" Text="{Binding Before}"
+                                           AutomationProperties.Name="{Binding Before, StringFormat=Before: {0}}" />
+                              </Border>
+                              <Border Classes="ds-after">
+                                <TextBlock Classes="ds-prose ds-after" Text="{Binding After}"
+                                           AutomationProperties.Name="{Binding After, StringFormat=After: {0}}" />
+                              </Border>
+                            </StackPanel>
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+
+                  <TextBlock Classes="ds-muted" Text="{Binding RuleId, StringFormat=Rule id: {0}}"
+                             IsVisible="{Binding HasSelection}" />
+                </StackPanel>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+        </TabItem>
+
+        <!-- AI: Sentence (SPEC §8.3, §8.5, §9.1): on-demand only, never automatic. -->
+
+        <TabItem Name="FindingsTab" Header="{Binding FindingsTabLabel}"
+                 AutomationProperties.Name="{Binding FindingsTabLabel}">
+          <Border Classes="ds-card inspector" Margin="0,12,0,0" Padding="0" ClipToBounds="True">
+          <Grid RowDefinitions="Auto,*">
+            <!--
+              §8.6: the list and the highlights are one dataset in two views, and nothing on
+              screen said so. Selection is already two-way; this is the sentence that tells
+              the user that before they discover it.
+            -->
+            <Border Grid.Row="0" Classes="ds-card-header"
+                    IsVisible="{Binding VisibleFindings.Count}">
+              <TextBlock Name="FindingsViewHintText" Classes="ds-muted" Text="{Binding FindingsViewHint}" />
+            </Border>
+
+            <!-- §8.6: a clean chapter says which of the two things it means. -->
+            <StackPanel Grid.Row="1" Name="FindingsEmptyState" Margin="20" Spacing="8" VerticalAlignment="Top"
+                        IsVisible="{Binding !VisibleFindings.Count}">
+              <TextBlock Classes="ds-heading" Text="{Binding EmptyFindingsTitle}" />
+              <TextBlock Classes="ds-body" Text="{Binding EmptyFindingsDetail}" />
+            </StackPanel>
+
+            <ListBox Grid.Row="1" Name="FindingsList" Margin="6" Background="Transparent" ItemsSource="{Binding VisibleFindings}">
+            <ListBox.ContextMenu>
+              <ContextMenu>
+                <MenuItem Name="DismissMenuItem" Header="Mark instance intentional" />
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FindingItemViewModel">
+                <DockPanel Margin="0,2" LastChildFill="True">
+                  <render:CategorySwatch Category="{Binding Category}" DockPanel.Dock="Left"
+                                         VerticalAlignment="Center" Margin="0,0,8,0"
+                                         ToolTip.Tip="{Binding CategoryHint}" />
+                  <StackPanel>
+                    <TextBlock Text="{Binding Excerpt}" TextWrapping="NoWrap" />
+                    <TextBlock Classes="ds-muted" TextWrapping="NoWrap">
+                      <Run Text="{Binding RuleName}" />
+                      <Run Text=" · " />
+                      <Run Text="{Binding Detail}" />
+                    </TextBlock>
+                  </StackPanel>
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+          </Border>
+        </TabItem>
+
+        <TabItem Name="SettingsTab" Header="Settings">
+          <ScrollViewer Margin="0,12,0,0">
+            <StackPanel Spacing="12" Margin="0,0,0,4">
+              <Border Classes="ds-card inspector"><StackPanel Spacing="8">
+              <!-- LLM provider (SPEC §9.2). Nothing here calls out except Test connection. -->
+              <TextBlock Classes="ds-heading" Text="AI provider" />
+              <StackPanel DataContext="{Binding LlmSettings}" x:DataType="vm:LlmSettingsViewModel" Spacing="6">
+
+                <Border Classes="ds-local-badge" Classes.remote="{Binding !IsLocal}" HorizontalAlignment="Left">
+                  <TextBlock Classes="ds-local-badge" Text="{Binding LocalityLabel}" />
+                </Border>
+                <TextBlock Text="{Binding LocalityDetail}" FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
+
+                <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}"
+                          HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="llm:ProviderPreset">
+                      <TextBlock Text="{Binding DisplayName}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Text="{Binding PresetHint}" FontSize="11" Opacity="0.7" TextWrapping="Wrap" />
+
+                <StackPanel Spacing="4" IsVisible="{Binding UsesHttpEndpoint}">
+                  <TextBlock Text="Base URL" FontSize="11" Opacity="0.7" />
+                  <TextBox Text="{Binding BaseUrl}" PlaceholderText="http://localhost:1234/v1" />
+                  <TextBlock Text="Model" FontSize="11" Opacity="0.7" />
+                  <TextBox Text="{Binding Model}" PlaceholderText="local-model" />
+                </StackPanel>
+
+                <StackPanel Spacing="4" IsVisible="{Binding NeedsApiKey}">
+                  <TextBlock Text="API key" FontSize="11" Opacity="0.7" />
+                  <TextBox Text="{Binding ApiKey}" PasswordChar="•" />
+                  <TextBlock Text="{Binding KeyStorageNote}" FontSize="11" TextWrapping="Wrap"
+                             Opacity="0.7" />
+                  <Border Classes="ds-warning" IsVisible="{Binding KeyStorageIsInsecure}">
+                    <TextBlock Text="⚠ This platform has no keychain integration — the key is stored in plain text." />
+                  </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="Timeout (s)" FontSize="11" Opacity="0.7" VerticalAlignment="Center" />
+                  <NumericUpDown Value="{Binding TimeoutSeconds}" Minimum="5" Maximum="600" Increment="15"
+                                 FormatString="0" Width="110" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="Genre hint" FontSize="11" Opacity="0.7" VerticalAlignment="Center" />
+                  <ComboBox ItemsSource="{Binding Genres}" SelectedItem="{Binding GenreHint}" Width="150" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Name="TestConnectionButton" Content="Test connection" Classes="ds-soft compact"
+                          IsEnabled="{Binding !IsTesting}" />
+                  <TextBlock Text="{Binding TestResult}" FontSize="11" TextWrapping="Wrap"
+                             VerticalAlignment="Center" MaxWidth="200" />
+                </StackPanel>
+              </StackPanel>
+
+              </StackPanel></Border>
+              <Border Classes="ds-card inspector"><StackPanel Spacing="8">
+
+              <TextBlock Classes="ds-heading" Text="Display" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Theme" VerticalAlignment="Center" Width="60" />
+                <ComboBox Name="ThemePicker" Width="150"
+                          ItemsSource="{Binding Themes}"
+                          SelectedItem="{Binding Theme}"
+                          ToolTip.Tip="{Binding ThemeHint}" />
+              </StackPanel>
+              <TextBlock FontSize="11" Opacity="0.6" TextWrapping="Wrap" Text="{Binding ThemeHint}" />
+              <CheckBox Content="Show below-threshold findings" IsChecked="{Binding ShowSuppressed}"
+                        ToolTip.Tip="Findings under a rule's density threshold still count toward the score. Untick to hide them entirely." />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="ClearRecentFilesButton" Content="Clear recent files" Classes="ds-secondary compact"
+                        IsEnabled="{Binding HasRecentFiles}"
+                        ToolTip.Tip="Erases the list of documents you have opened. The paths themselves name working titles and folders, so this is the one preference worth being able to wipe." />
+                <TextBlock VerticalAlignment="Center" FontSize="11" Opacity="0.6"
+                           Text="{Binding RecentFiles.Count, StringFormat={}{0} remembered}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="RestoreDismissedButton" Content="Restore dismissed" Classes="ds-secondary compact" />
+                <TextBlock VerticalAlignment="Center" FontSize="11" Opacity="0.6"
+                           Text="{Binding DismissedCount, StringFormat={}{0} dismissed in this document}" />
+              </StackPanel>
+
+              </StackPanel></Border>
+              <Border Classes="ds-card inspector"><StackPanel Spacing="8">
+
+              <TextBlock Classes="ds-heading" Text="Filter presets" />
+              <TextBlock FontSize="11" Opacity="0.6" TextWrapping="Wrap"
+                         Text="Named rule sets for sweeping a chapter one concern at a time. Built-in passes follow their categories, so new rules join them automatically; your own presets keep exactly the rules you saved." />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <ComboBox Name="PresetPicker" Width="190" ItemsSource="{Binding Presets}"
+                          SelectedItem="{Binding SelectedPreset}"
+                          PlaceholderText="Choose a preset">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FilterPreset">
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Name="ApplyPresetButton" Content="Apply" Classes="ds-secondary compact"
+                        ToolTip.Tip="Switches the rule filter to this preset. Findings are re-filtered and the score recomputed; analysis is not re-run." />
+                <Button Name="DeletePresetButton" Content="Delete" Classes="ds-secondary compact"
+                        IsEnabled="{Binding CanDeleteSelectedPreset}"
+                        ToolTip.Tip="Deletes the selected preset. Built-in passes cannot be deleted." />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBox Name="NewPresetNameBox" Width="190" FontSize="12"
+                         Text="{Binding NewPresetName}" PlaceholderText="New preset name" />
+                <Button Name="SavePresetButton" Content="Save current filter" Classes="ds-secondary compact"
+                        ToolTip.Tip="Saves the rules currently ticked below as a preset under this name." />
+              </StackPanel>
+
+              </StackPanel></Border>
+              <Border Classes="ds-card inspector"><StackPanel Spacing="8">
+
+              <TextBlock Classes="ds-heading" Text="Rule filter" />
+              <TextBlock FontSize="11" Opacity="0.6" TextWrapping="Wrap"
+                         Text="Turning rules off hides their findings and removes them from the score. Analysis is not re-run." />
+              <ItemsControl ItemsSource="{Binding RuleTree.Packs}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RuleGroupViewModel">
+                    <StackPanel Margin="0,6,0,0">
+                      <CheckBox Content="{Binding Name}" IsChecked="{Binding IsEnabled}"
+                                IsThreeState="True" FontWeight="Bold" />
+                      <ItemsControl ItemsSource="{Binding Children}" Margin="16,0,0,0">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:RuleGroupViewModel">
+                            <StackPanel>
+                              <StackPanel Orientation="Horizontal" Spacing="6">
+                                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsEnabled}"
+                                          IsThreeState="True" />
+                                <!-- The key to the highlight layer, drawn by the renderer itself. -->
+                                <render:CategorySwatch Category="{Binding Name}" VerticalAlignment="Center"
+                                                       ToolTip.Tip="How this category is drawn in the editor." />
+                              </StackPanel>
+                              <ItemsControl ItemsSource="{Binding Rules}" Margin="16,0,0,0">
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate x:DataType="vm:RuleNodeViewModel">
+                                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsEnabled}"
+                                              ToolTip.Tip="{Binding Summary}" FontSize="12" />
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                            </StackPanel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              </StackPanel></Border>
+            </StackPanel>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Name="AiSentenceTab" Classes="ai" AutomationProperties.Name="AI: Sentence" ToolTip.Tip="{Binding LlmTabHint}">
+          <TabItem.Header>
+            <StackPanel Orientation="Horizontal" Spacing="5"
+                        Opacity="{Binding LlmAvailable, Converter={x:Static vm:AvailableOpacityConverter.Instance}}">
+              <TextBlock Text="◆" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding LlmAvailable}" />
+              <TextBlock Text="◇" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding !LlmAvailable}" />
+              <TextBlock Text="Sentence" />
+            </StackPanel>
+          </TabItem.Header>
+
+          <Grid>
+            <!-- Unconfigured: what the feature is, what it needs, and where to go (§8.5). -->
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding !LlmAvailable}">
+              <Border Classes="ds-card inspector" VerticalAlignment="Top"><StackPanel Spacing="10">
+                <TextBlock Classes="ds-heading" Text="AI: Sentence" />
+                <TextBlock Classes="ds-body"
+                           Text="Asks a model whether one flagged phrase is really a problem where it sits, and offers rewrites of the sentence around it." />
+                <TextBlock Classes="ds-muted"
+                           Text="Needs an AI provider — one you choose and point at yourself, local or remote. Everything else in Deslopify works offline and always will." />
+                <Button Content="Open Settings" Classes="open-settings ds-secondary" HorizontalAlignment="Left" />
+              </StackPanel></Border>
+            </ScrollViewer>
+
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding LlmAvailable}">
+            <Border Classes="ds-card inspector" VerticalAlignment="Top">
+            <StackPanel Spacing="10" DataContext="{Binding AiAnalysis}"
+                        x:DataType="vm:AiAnalysisViewModel">
+
+              <TextBlock Classes="ds-heading" Text="{Binding TargetDescription}" />
+
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasSelection}">
+                <Button Name="AnalyzeWithAiButton" Content="Analyze with AI" Classes="ds-soft"
+                        IsEnabled="{Binding !IsBusy}" />
+                <Button Name="CancelAiButton" Content="Cancel" Classes="ds-secondary" IsVisible="{Binding IsBusy}" />
+                <TextBlock Text="contacting the model…" Opacity="0.7" FontSize="11"
+                           VerticalAlignment="Center" IsVisible="{Binding IsBusy}" />
+              </StackPanel>
+
+              <TextBlock Classes="ds-muted"
+                         IsVisible="{Binding HasSelection}"
+                         Text="Nothing is sent until you press Analyze. Only the flagged phrase and the paragraph around it leave this app." />
+
+              <Border Classes="ds-warning"
+                      IsVisible="{Binding DocumentIsStale}">
+                <TextBlock TextWrapping="Wrap" FontSize="11"
+                           Text="⚠ The document has changed since the last analysis. Analyzing now would send the text as it was analyzed, not what you see. Press Re-analyze first." />
+              </Border>
+
+              <!-- Error panel -->
+              <Border Classes="ds-error" IsVisible="{Binding HasError}">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+                  <Expander Header="Show what the model returned" IsVisible="{Binding RawResponse.Length}">
+                    <TextBlock Text="{Binding RawResponse}" TextWrapping="Wrap" FontSize="11"
+                               FontFamily="monospace" />
+                  </Expander>
+                </StackPanel>
+              </Border>
+
+              <!-- Result -->
+              <StackPanel Spacing="10" IsVisible="{Binding HasResult}">
+                <Border Classes="ds-callout">
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="{Binding VerdictLabel}" FontWeight="Bold" FontSize="15" />
+                    <TextBlock Text="{Binding VerdictDetail}" FontSize="11" Opacity="0.7"
+                               TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+
+                <StackPanel Spacing="3" IsVisible="{Binding Reasoning.Length}">
+                  <TextBlock Classes="ds-subheading" Text="Reasoning" />
+                  <TextBlock Text="{Binding Reasoning}" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Spacing="3" IsVisible="{Binding Rewrites.Count}">
+                  <TextBlock Classes="ds-subheading" Text="Suggested rewrites" />
+                  <ItemsControl ItemsSource="{Binding Rewrites}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="sys:String">
+                        <Border Classes="ds-callout" Margin="0,3">
+                          <StackPanel Spacing="6">
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                            <Button Content="Apply" HorizontalAlignment="Left"
+                                    Classes="apply-rewrite ds-secondary compact"
+                                    ToolTip.Tip="Replaces the flagged text in the editor. Undo with Cmd+Z." />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <TextBlock Text="{Binding ProviderLabel}" FontSize="11" Opacity="0.6" />
+              </StackPanel>
+            </StackPanel>
+            </Border>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+
+        <!-- AI: Sweep (SPEC §9.1): triage one rule across the chapter. No bulk editing. -->
+
+        <TabItem Name="AiSweepTab" Classes="ai" AutomationProperties.Name="AI: Sweep" ToolTip.Tip="{Binding LlmTabHint}">
+          <TabItem.Header>
+            <StackPanel Orientation="Horizontal" Spacing="5"
+                        Opacity="{Binding LlmAvailable, Converter={x:Static vm:AvailableOpacityConverter.Instance}}">
+              <TextBlock Text="◆" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding LlmAvailable}" />
+              <TextBlock Text="◇" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding !LlmAvailable}" />
+              <TextBlock Text="Sweep" />
+            </StackPanel>
+          </TabItem.Header>
+
+          <Grid>
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding !LlmAvailable}">
+              <Border Classes="ds-card inspector" VerticalAlignment="Top"><StackPanel Spacing="10">
+                <TextBlock Classes="ds-heading" Text="AI: Sweep" />
+                <TextBlock Classes="ds-body"
+                           Text="Puts that same question to every finding of one rule across the chapter, and hands back a triaged list — worth changing, borderline, fine as written." />
+                <TextBlock Classes="ds-muted"
+                           Text="Needs an AI provider — one you choose and point at yourself, local or remote. Nothing is ever edited for you." />
+                <Button Content="Open Settings" Classes="open-settings ds-secondary" HorizontalAlignment="Left" />
+              </StackPanel></Border>
+            </ScrollViewer>
+
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding LlmAvailable}">
+            <Border Classes="ds-card inspector" VerticalAlignment="Top">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="ds-heading" Text="Review one rule across the chapter" />
+              <TextBlock Classes="ds-muted"
+                         Text="Select a finding, then review every finding of the same rule. One request per finding, and nothing is edited for you." />
+
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="BatchReviewButton" Content="{Binding BatchReviewLabel}" Classes="ds-soft"
+                        IsEnabled="{Binding CanDismiss}" />
+                <Button Name="CancelBatchButton" Content="Cancel" Classes="ds-secondary"
+                        IsVisible="{Binding BatchReview.IsRunning}" />
+              </StackPanel>
+
+              <StackPanel DataContext="{Binding BatchReview}" x:DataType="vm:BatchReviewViewModel"
+                          Spacing="8">
+                <TextBlock Text="{Binding ProgressLabel}" FontSize="11" Opacity="0.7"
+                           IsVisible="{Binding ProgressLabel.Length}" />
+
+                <Border Classes="ds-error" IsVisible="{Binding HasError}">
+                  <TextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+                </Border>
+
+                <Border Classes="ds-callout"
+                        IsVisible="{Binding Summary.Length}">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding RuleName}" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Summary}" FontSize="12" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+
+                <ListBox Name="BatchResultsList" ItemsSource="{Binding Items}" MaxHeight="380"
+                         IsVisible="{Binding HasRun}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BatchReviewItem">
+                      <StackPanel Margin="0,3" Spacing="2">
+                        <TextBlock Text="{Binding Excerpt}" TextWrapping="NoWrap" />
+                        <TextBlock Text="{Binding VerdictLabel}" FontSize="11" FontWeight="Bold"
+                                   Opacity="0.8" />
+                        <TextBlock Text="{Binding Reasoning}" FontSize="11" Opacity="0.7"
+                                   TextWrapping="Wrap" IsVisible="{Binding Reasoning.Length}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+            </StackPanel>
+            </Border>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+
+        <!--
+          AI: Chapter (SPEC §9.5). Advisory only: no score, no highlights, no verdicts.
+          The send panel is always visible because this tab, alone in the app, transmits the
+          entire document rather than a paragraph window.
+        -->
+
+        <TabItem Name="AiChapterTab" Classes="ai" AutomationProperties.Name="AI: Chapter" ToolTip.Tip="{Binding LlmTabHint}">
+          <TabItem.Header>
+            <StackPanel Orientation="Horizontal" Spacing="5"
+                        Opacity="{Binding LlmAvailable, Converter={x:Static vm:AvailableOpacityConverter.Instance}}">
+              <TextBlock Text="◆" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding LlmAvailable}" />
+              <TextBlock Text="◇" FontSize="9" VerticalAlignment="Center"
+                         IsVisible="{Binding !LlmAvailable}" />
+              <TextBlock Text="Chapter" />
+            </StackPanel>
+          </TabItem.Header>
+
+          <Grid>
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding !LlmAvailable}">
+              <Border Classes="ds-card inspector" VerticalAlignment="Top"><StackPanel Spacing="10">
+                <TextBlock Classes="ds-heading" Text="AI: Chapter" />
+                <TextBlock Classes="ds-body"
+                           Text="Reads the whole chapter for the things no rule can see — whether it states its own theme, whether every thread resolves tidily, whether anyone in the dialogue actually wants something — and answers with observations and quoted passages." />
+                <TextBlock Classes="ds-muted"
+                           Text="Needs an AI provider — one you choose and point at yourself. This is the one feature that sends the whole chapter, so it always shows you what would be sent before it sends it." />
+                <Button Content="Open Settings" Classes="open-settings ds-secondary" HorizontalAlignment="Left" />
+              </StackPanel></Border>
+            </ScrollViewer>
+
+            <ScrollViewer Margin="0,12,0,0" IsVisible="{Binding LlmAvailable}">
+            <Border Classes="ds-card inspector" VerticalAlignment="Top">
+            <StackPanel Spacing="10" DataContext="{Binding DiscourseReview}"
+                        x:DataType="vm:DiscourseReviewViewModel">
+
+              <TextBlock Classes="ds-heading" Text="Chapter-level review" />
+              <TextBlock Classes="ds-muted"
+                         Text="Reads the whole chapter against the discourse checklist — theme, plot shape, chronology, moral ambiguity, allusion, reader address, dialogue, and information density. It returns observations with quoted passages. Nothing here changes the score or highlights anything." />
+
+              <Border Classes="ds-error"
+                      IsVisible="{Binding !HasChecklist}">
+                <TextBlock TextWrapping="Wrap" FontSize="11"
+                           Text="No discourse checklist is loaded. The items live in the fiction rule pack; without them there is nothing to ask." />
+              </Border>
+
+              <!-- What is about to be sent, before it is sent. -->
+              <Border Classes="ds-callout"
+                      IsVisible="{Binding HasChecklist}">
+                <StackPanel Spacing="6">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Border Classes="ds-local-badge" Classes.remote="{Binding !IsLocal}">
+                      <TextBlock Classes="ds-local-badge" Text="{Binding LocalityLabel}" />
+                    </Border>
+                    <TextBlock Text="{Binding ProviderLabel}" FontSize="11" VerticalAlignment="Center"
+                               Opacity="0.8" />
+                  </StackPanel>
+                  <TextBlock Text="{Binding SendDetail}" FontSize="11" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+
+              <TextBlock Classes="ds-muted"
+                         Text="This pass asks for open-ended judgement over thousands of words, unlike the per-finding question. A capable model is strongly recommended — small local models tend to answer confidently and generically here. Any provider is allowed." />
+
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="ChapterReviewButton" Content="{Binding SendLabel}" Classes="ds-soft"
+                        IsEnabled="{Binding CanRun}" />
+                <Button Name="CancelChapterReviewButton" Content="Cancel" Classes="ds-secondary"
+                        IsVisible="{Binding IsRunning}" />
+              </StackPanel>
+
+              <TextBlock Text="{Binding ProgressLabel}" FontSize="11" Opacity="0.7"
+                         TextWrapping="Wrap" IsVisible="{Binding ProgressLabel.Length}" />
+
+              <Border Classes="ds-error" IsVisible="{Binding HasError}">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+                  <Expander Header="Show what the model returned" IsVisible="{Binding RawResponse.Length}">
+                    <TextBlock Text="{Binding RawResponse}" TextWrapping="Wrap" FontSize="11"
+                               FontFamily="monospace" />
+                  </Expander>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="ds-warning"
+                      IsVisible="{Binding IsStale}">
+                <TextBlock TextWrapping="Wrap" FontSize="11"
+                           Text="⚠ This report is stale. The chapter has been edited since it was written, so it describes prose that is no longer on screen. Run it again when you want a current one." />
+              </Border>
+
+              <StackPanel Spacing="8" IsVisible="{Binding HasReport}">
+                <TextBlock Text="{Binding ReportHeader}" FontSize="11" Opacity="0.6" />
+
+                <TextBlock FontSize="12" TextWrapping="Wrap" IsVisible="{Binding ReportIsEmpty}"
+                           Text="The model read the chapter and raised nothing under any checklist item." />
+
+                <ItemsControl Name="ChapterObservations" ItemsSource="{Binding Observations}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiscourseObservationViewModel">
+                      <Border Classes="ds-callout" Margin="0,4"
+                              Opacity="{Binding IsKept, Converter={x:Static vm:KeptOpacityConverter.Instance}}">
+                        <StackPanel Spacing="6">
+                          <TextBlock Text="{Binding ItemName}" FontWeight="Bold" TextWrapping="Wrap" />
+
+                          <TextBlock Text="{Binding UnknownItemNote}" FontSize="11" Opacity="0.7"
+                                     TextWrapping="Wrap" IsVisible="{Binding IsUnknownItem}" />
+
+                          <TextBlock Text="{Binding Text}" TextWrapping="Wrap"
+                                     IsVisible="{Binding Text.Length}" />
+
+                          <ItemsControl ItemsSource="{Binding Citations}">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="sys:String">
+                                <Border Classes="ds-quote">
+                                  <TextBlock Classes="ds-prose" Text="{Binding}" />
+                                </Border>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+
+                          <Button Content="{Binding KeepLabel}" Classes="keep-observation ds-secondary compact"
+                                  HorizontalAlignment="Left"
+                                  ToolTip.Tip="Marks this as a choice you have weighed and are keeping. It stays marked on the next run and after a restart." />
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Classes="ds-muted"
+                           Text="These are observations about common narrative choices, not evidence about how the text was written. Most human-written stories exhibit several of them. What to do about any of it is your call." />
+              </StackPanel>
+
+              <!-- Empty state before the first run, so the tab is never a blank panel (§8.6). -->
+              <Border Classes="ds-callout"
+                      IsVisible="{Binding !HasReport}">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="No report yet" FontWeight="Bold" FontSize="12" />
+                  <TextBlock Classes="ds-muted"
+                             Text="Press the button above when you want one. A chapter takes minutes on a local model and the report appears here; nothing is sent before you press it." />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+            </Border>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+
+      </TabControl>
+
+          <!-- SPEC §8.5: the pills' shared label. Each tab's accessible name says "AI:" too. -->
+          <Panel HorizontalAlignment="Left" VerticalAlignment="Top" Height="34" Margin="2,54,0,0"
+                 IsHitTestVisible="False">
+            <TextBlock Name="AiRowLabel" Text="AI" Classes="ds-subheading" VerticalAlignment="Center"
+                       Foreground="{DynamicResource DsAccentSoftTextBrush}" />
+          </Panel>
+
+          <!-- SPEC §9.4: whether text leaves the machine, in sight of the buttons that send it. -->
+          <Panel HorizontalAlignment="Right" VerticalAlignment="Top" Height="34" Margin="0,54,2,0"
+                 IsVisible="{Binding LlmAvailable}">
+            <StackPanel DataContext="{Binding LlmSettings}" x:DataType="vm:LlmSettingsViewModel"
+                        VerticalAlignment="Center">
+              <Border Name="LocalBadge" Classes="ds-local-badge" IsVisible="{Binding IsLocal}"
+                      ToolTip.Tip="{Binding LocalityDetail}">
+                <TextBlock Classes="ds-local-badge" Text="Local" />
+              </Border>
+              <Border Name="RemoteBadge" Classes="ds-local-badge remote" IsVisible="{Binding !IsLocal}"
+                      ToolTip.Tip="{Binding LocalityDetail}">
+                <TextBlock Classes="ds-local-badge" Text="Remote" />
+              </Border>
+            </StackPanel>
+          </Panel>
+        </Grid>
+      </Grid>
+
+    </Grid>
+  </DockPanel>
+</Window>

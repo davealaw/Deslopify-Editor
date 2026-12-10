@@ -1,0 +1,7 @@
+{
+  "disc.moral-clarity": "Aiden is never wrong in a way the narration lets stand. Where he is unkind, the next paragraph explains the unkindness away.",
+  "disc.vague-allusion": {
+    "observation": "The chapter reaches for 'an old song' and 'that famous painting' rather than naming either.",
+    "quotes": ["an old song her mother used to hum", "the famous painting of the wheatfield"]
+  }
+}

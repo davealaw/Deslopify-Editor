@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../packaging/Deslopify.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Versions proven by the Phase 0 spike (SPEC §12): Avalonia 12.1.1 + AvaloniaEdit 12.0.0. -->
+    <PackageReference Include="Avalonia" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.1" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The first-run sample (SPEC §8.6). Embedded so it ships inside the .app bundle. -->
+    <EmbeddedResource Include="Assets/example-chapter.md" />
+    <!-- The interface and manuscript fonts, with the licences that must travel with them. -->
+    <AvaloniaResource Include="Assets/Fonts/*" />
+    <!-- Window icon (single source of truth in packaging/). -->
+    <AvaloniaResource Include="../../packaging/AppIcon.png" Link="Assets/AppIcon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Deslopify.Core/Deslopify.Core.csproj" />
+    <ProjectReference Include="..\Deslopify.Llm\Deslopify.Llm.csproj" />
+  </ItemGroup>
+
+</Project>

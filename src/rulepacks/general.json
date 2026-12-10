@@ -1,0 +1,1256 @@
+{
+  "packId": "general",
+  "packName": "General AI-isms",
+  "version": "0.1",
+  "appliesTo": [
+    "general"
+  ],
+  "rules": [
+    {
+      "id": "gen.model-disclaimers",
+      "name": "Model disclaimers",
+      "category": "chatbot-residue",
+      "severity": "major",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bas an AI(?: language)? model\\b",
+          "\\bas of my (?:last|latest) (?:knowledge )?update\\b",
+          "\\bmy knowledge cutoff\\b",
+          "\\bI cannot directly (?:access|browse|view|open|verify)\\b",
+          "\\bI hope this helps\\b",
+          "\\bCertainly!",
+          "^Here (?:is|are) (?:a|an|the)\\b"
+        ]
+      },
+      "doc": {
+        "summary": "Chatbot boilerplate left in the text: 'as an AI language model', 'I hope this helps', 'Here is a…'.",
+        "why": "These phrases are assistant-conversation residue, not prose. Their presence means raw model output was pasted without even a skim — they are near-certain provenance tells.",
+        "whenItsFine": "Fiction in which a character is a chatbot, or quoted examples of AI output, legitimately contain these phrases.",
+        "fixes": [
+          "Delete the sentence; it addresses a chat user, not your reader.",
+          "If the surrounding passage is unedited model output, review the whole passage, not just this line."
+        ],
+        "examples": [
+          {
+            "before": "As an AI language model, I cannot verify the dates. I hope this helps!",
+            "after": "The dates could not be verified against the parish records."
+          }
+        ]
+      },
+      "saturationDensity": 0.3
+    },
+    {
+      "id": "gen.placeholder-text",
+      "name": "Unfilled placeholders",
+      "category": "chatbot-residue",
+      "severity": "major",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\[(?:your|insert|add|enter)\\b[^\\]\\n]{0,40}\\]",
+          "\\[(?:name|date|city|company|email|address|phone|recipient|title|amount|number|topic|details?)\\]"
+        ]
+      },
+      "doc": {
+        "summary": "Template slots that were never filled in: '[Your Name]', '[insert date]', '[city]'.",
+        "why": "LLMs generate letters and boilerplate with bracketed fill-in slots. Publishing one means nobody read the output before shipping it.",
+        "whenItsFine": "Deliberate editorial brackets ('[sic]', '[emphasis added]') and citation markers are different constructs and are not flagged.",
+        "fixes": [
+          "Fill in the real value.",
+          "If you cannot fill it, the sentence probably should not survive either."
+        ],
+        "examples": [
+          {
+            "before": "Thank you for your interest. Sincerely, [Your Name]",
+            "after": "Thank you for your interest. Sincerely, Ada Osei"
+          }
+        ]
+      },
+      "saturationDensity": 0.3
+    },
+    {
+      "id": "gen.sycophancy",
+      "name": "Sycophantic residue",
+      "category": "chatbot-residue",
+      "severity": "major",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bGreat question!",
+          "\\b(?:that|what)(?:('|’)s|\\s+is|\\s+was) an? (?:excellent|great|good|fantastic|important) (?:question|point|observation)\\b",
+          "\\bAbsolutely!",
+          "\\byou raise an important (?:point|consideration|question)\\b",
+          "\\byou('|’)?re absolutely right\\b"
+        ]
+      },
+      "doc": {
+        "summary": "Glazing residue: 'Great question!', 'You're absolutely right', 'Absolutely!'.",
+        "why": "Chat assistants are tuned to flatter the user before answering. In prose there is no user to flatter, so the phrases only appear when chat output was pasted wholesale.",
+        "whenItsFine": "Dialogue can contain flattery on purpose — a character may genuinely say 'Great question!' to another.",
+        "fixes": [
+          "Delete the flattery and keep the substance.",
+          "In dialogue, keep it only if the speaker is meant to sound like a chatbot or a toady."
+        ],
+        "examples": [
+          {
+            "before": "Great question! The treaty failed for three reasons.",
+            "after": "The treaty failed for three reasons."
+          }
+        ]
+      },
+      "saturationDensity": 0.3
+    },
+    {
+      "id": "gen.letter-structure",
+      "name": "Direct-address scaffolding",
+      "category": "chatbot-residue",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\blet('|’)?s explore\\b",
+          "\\bnow that we('|’)?ve (?:covered|explored|discussed|seen)\\b",
+          "\\bjoin me as we\\b",
+          "\\bin this (?:article|post|guide|section|chapter), (?:we('|’)?ll|we will|I('|’)?ll)\\b",
+          "\\bwithout further ado\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Tour-guide scaffolding aimed at a reader-as-student: 'Let's explore…', 'Now that we've covered…', 'join me as we…'.",
+        "why": "Assistants structure answers as guided walks ('let's', 'we', announcing what comes next). Prose that keeps this scaffolding reads like a course module, not writing.",
+        "whenItsFine": "Genuinely instructional, conversational writing (a tutorial with a strong first-person voice) can use direct address deliberately — the tell is scaffolding without a voice.",
+        "fixes": [
+          "Cut the announcement and start with the content itself.",
+          "Replace the guided-walk 'we' with a direct statement of what happens or what is true."
+        ],
+        "examples": [
+          {
+            "before": "Now that we've covered the setup, let's explore the failure modes.",
+            "after": "Three failure modes matter here."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.ai-vocabulary-tier1",
+      "name": "AI vocabulary (tier 1)",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "lexicon",
+        "inflections": true,
+        "entries": [
+          "delve",
+          "utilize",
+          "facilitate",
+          "elucidate",
+          "embark",
+          "endeavor",
+          "encompass",
+          "multifaceted",
+          "tapestry",
+          "testament to",
+          "paradigm",
+          "synergy",
+          "synergies",
+          "synergize",
+          "holistic",
+          "catalyze",
+          "juxtapose",
+          "realm",
+          "myriad",
+          "plethora",
+          "leveraging",
+          "leverages",
+          "leveraged",
+          "the landscape of",
+          "evolving landscape",
+          "digital landscape",
+          "competitive landscape"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Words that almost never appear in casual human writing but saturate LLM output: delve, utilize, tapestry, myriad, plethora…",
+        "why": "These lexemes are statistically overrepresented in model output versus human text (slop-forensics, EQ-Bench). 'Delve' alone went from rare to ubiquitous with GPT-era assistants; each occurrence reads as machine diction.",
+        "whenItsFine": "Any single word here can be the right word — a real tapestry, a legal endeavor, a chemistry catalyst. One deliberate use is fine; the tell is reaching for these instead of plain words, repeatedly.",
+        "fixes": [
+          "Swap for the plain word: delve → dig into; utilize → use; myriad → many.",
+          "If the fancy word is doing no work the plain word wouldn't do, the plain word wins."
+        ],
+        "examples": [
+          {
+            "before": "Let us delve into the myriad factors that facilitate a holistic understanding.",
+            "after": "Three factors matter here."
+          }
+        ]
+      },
+      "saturationDensity": 0.99
+    },
+    {
+      "id": "gen.ai-vocabulary-tier2",
+      "name": "AI vocabulary (tier 2, cluster tell)",
+      "category": "language",
+      "severity": "info",
+      "matcher": {
+        "type": "lexicon",
+        "inflections": true,
+        "entries": [
+          "robust",
+          "comprehensive",
+          "seamless",
+          "seamlessly",
+          "cutting-edge",
+          "innovative",
+          "streamline",
+          "empower",
+          "foster",
+          "enhance",
+          "elevate",
+          "optimize",
+          "scalable",
+          "pivotal",
+          "intricate",
+          "profound",
+          "resonate",
+          "underscore",
+          "harness",
+          "cultivate",
+          "bolster",
+          "galvanize",
+          "cornerstone",
+          "game-changer",
+          "vibrant",
+          "crucial",
+          "meticulous",
+          "showcase",
+          "boasts",
+          "enduring",
+          "interplay",
+          "navigating the",
+          "navigate the complexities"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Corporate-polish vocabulary that is fine alone but damning in clusters: robust, seamless, pivotal, foster, harness…",
+        "why": "Each word is ordinary; LLMs use them at several times human frequency and pack them together. Three in a paragraph is the ANTI-SLOP reference's rewrite threshold.",
+        "whenItsFine": "Isolated use is normal English — a robust bridge, a crucial witness. Only density flags these; below threshold they quietly feed the score.",
+        "fixes": [
+          "Keep the one that earns its place; replace the rest with plainer words.",
+          "Say what specifically is strong, complete, or new instead of labeling it."
+        ],
+        "examples": [
+          {
+            "before": "This robust, innovative framework seamlessly empowers teams to harness pivotal insights.",
+            "after": "The framework lets teams find the two numbers that matter without leaving the dashboard."
+          }
+        ]
+      },
+      "saturationDensity": 1
+    },
+    {
+      "id": "gen.puffery-lexicon",
+      "name": "Importance puffery",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "lexicon",
+        "entries": [
+          "plays a vital role",
+          "plays a significant role",
+          "plays a crucial role",
+          "plays a pivotal role",
+          "underscores its importance",
+          "underscoring its importance",
+          "continues to captivate",
+          "leaves a lasting impact",
+          "left a lasting impact",
+          "lasting legacy",
+          "enduring legacy",
+          "watershed moment",
+          "deeply rooted",
+          "rich tapestry",
+          "rich heritage",
+          "rich cultural heritage",
+          "vibrant tapestry",
+          "stands as a testament",
+          "is a testament to"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Stock importance-inflation phrases: 'plays a vital role', 'rich tapestry', 'watershed moment', 'lasting legacy'.",
+        "why": "LLMs decorate subjects with unearned significance. Wikipedia's signs-of-AI-writing essay lists these as classic puffery — claims of importance with no evidence attached.",
+        "whenItsFine": "A phrase like 'deeply rooted' is unremarkable once. The pattern is a document where everything plays a vital role in a rich tapestry of lasting legacies.",
+        "fixes": [
+          "State the specific fact that makes the thing matter, and let it carry the weight.",
+          "Delete the phrase; if the sentence collapses, there was no content."
+        ],
+        "examples": [
+          {
+            "before": "The festival plays a vital role in the region's rich cultural heritage.",
+            "after": "The festival draws forty thousand visitors each spring, twice the town's population."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.editorializing-lexicon",
+      "name": "Editorializing stance adverbs",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "ignoreCase": false,
+        "patterns": [
+          "(?:^|(?<=[.!?][\"”']?\\s))(?:Notably|Importantly|Interestingly|Ultimately|Overall),\\s"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Sentence-opening stance adverbs that tell the reader what to think: 'Notably, …', 'Interestingly, …', 'Ultimately, …'.",
+        "why": "LLMs use these as universal sentence lubricant. They editorialize — asserting noteworthiness or interest instead of demonstrating it — and add no information.",
+        "whenItsFine": "An occasional 'Ultimately,' before a genuine conclusion is ordinary prose. The tell is one of these heading every third sentence.",
+        "fixes": [
+          "Delete the adverb; the sentence almost always survives intact.",
+          "If the fact is notable, show why it is notable instead of labeling it."
+        ],
+        "examples": [
+          {
+            "before": "Notably, the bridge was finished two years early. Interestingly, it came in under budget.",
+            "after": "The bridge was finished two years early, and under budget."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.filler-phrases",
+      "name": "Zero-information filler",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bit('|’)?s (?:worth noting|important to note)(?: that)?\\b",
+          "\\bit is (?:worth noting|important to note)(?: that)?\\b",
+          "\\bit bears mentioning\\b",
+          "\\bit goes without saying\\b",
+          "(?:^|(?<=[.!?][\"”']?\\s))(?:In conclusion|To summarize|Furthermore|Moreover|Additionally),",
+          "\\bin today('|’)?s (?:fast-paced|digital|modern|ever-changing|ever-evolving) world\\b",
+          "\\bat the end of the day\\b",
+          "\\bwhen it comes to\\b",
+          "\\bthis begs the question\\b",
+          "\\blet('|’)?s dive (?:into|in)\\b",
+          "\\bas we can see\\b",
+          "\\bone might argue that\\b",
+          "\\bit could be suggested that\\b",
+          "\\bin the realm of\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Tier-3 verbal tics that carry zero information: 'It's worth noting that…', 'In conclusion,', 'when it comes to', 'at the end of the day'.",
+        "why": "LLMs insert these reflexively as connective padding. Deleting them never loses content, which is the definition of filler.",
+        "whenItsFine": "Spoken-register writing (a chatty blog, dialogue) uses fillers as voice; one or two are rhythm, a parade of them is padding.",
+        "fixes": [
+          "Delete the phrase and start with the content.",
+          "Replace 'when it comes to X' with just 'X' as the subject of a real sentence."
+        ],
+        "examples": [
+          {
+            "before": "It's worth noting that, when it comes to caching, the defaults are wrong.",
+            "after": "The caching defaults are wrong."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.magic-adverbs",
+      "name": "Magic adverbs",
+      "category": "language",
+      "severity": "info",
+      "matcher": {
+        "type": "lexicon",
+        "entries": [
+          "quietly",
+          "deeply",
+          "fundamentally",
+          "remarkably",
+          "arguably"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.67,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Significance-inflating adverbs: quietly, deeply, fundamentally, remarkably, arguably.",
+        "why": "AI reaches for these to make mundane statements feel weighty ('quietly reshaping', 'fundamentally transforms'). Density is the tell — models sprinkle them everywhere.",
+        "whenItsFine": "Each is a normal English adverb. Someone can speak quietly and feel deeply; below the density threshold these only feed the score.",
+        "fixes": [
+          "Cut the adverb and check whether the sentence lost anything true.",
+          "If the claim needs weight, add the evidence, not the adverb."
+        ],
+        "examples": [
+          {
+            "before": "The startup is quietly and fundamentally reshaping a deeply traditional industry.",
+            "after": "The startup has signed four of the industry's ten largest suppliers since March."
+          }
+        ]
+      },
+      "saturationDensity": 2
+    },
+    {
+      "id": "gen.hedge-parade",
+      "name": "Stacked hedges",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:may|might|could|can) (?:potentially|possibly|arguably|conceivably)\\b",
+          "\\bit (?:is|('|’)s) possible that\\b[^.!?\\n]{0,120}\\bin (?:some|certain) (?:cases|situations|contexts)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Double hedges: 'may potentially', 'could possibly', 'it's possible that … in some cases'.",
+        "why": "Models hedge compulsively, and a modal plus a possibility adverb hedges the same clause twice. Human experts state things once, with one qualifier at most.",
+        "whenItsFine": "Genuine uncertainty deserves one hedge. 'May' alone, or 'possibly' alone, is honest writing.",
+        "fixes": [
+          "Keep one hedge and delete the other: 'may potentially help' → 'may help'.",
+          "If you know the claim is true, state it; if you don't, say what is unknown."
+        ],
+        "examples": [
+          {
+            "before": "This approach may potentially improve performance in some cases.",
+            "after": "This approach is faster on cold caches; we haven't benchmarked warm ones."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.concept-labels",
+      "name": "Invented concept labels",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bthe (?!liar |grandfather |twin |birthday |sorites |fermi )\\w+ paradox\\b",
+          "\\bthe (?!tourist |thirst |bear |sand |booby |speed |parent )\\w+ trap\\b",
+          "\\bthe (?!mission |scope )\\w+ creep\\b",
+          "\\bthe (?!digital |great |continental )\\w+ divide\\b",
+          "\\bthe (?!power )\\w+ vacuum\\b",
+          "\\bthe \\w+ inversion\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Invented compound labels used as if established: 'the supervision paradox', 'the acceleration trap', 'the empathy divide'.",
+        "why": "AI coins abstract problem-nouns and treats them as defined terms — naming a thing as a substitute for arguing it. Multiple distinct labels in one piece is a strong slop signal (tropes.fyi).",
+        "whenItsFine": "Real, established terms ('the liar paradox', 'mission creep' as military jargon) and a single coined label the piece actually develops are legitimate.",
+        "fixes": [
+          "Replace the label with the concrete claim it stands for.",
+          "If the concept deserves a name, introduce it once, define it, and earn it."
+        ],
+        "examples": [
+          {
+            "before": "Teams face the supervision paradox and, worse, the acceleration trap.",
+            "after": "Reviewing the model's work takes longer than doing it — and shipping faster only compounds the review debt."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.copulative-avoidance",
+      "name": "Copula avoidance",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:serves|serving|served|stands|standing|stood|functions|functioning|operates|operating) as (?:a|an|the)\\b",
+          "\\b(?:marks|marked|represents|represented) an? (?:pivotal|significant|major|new|important|key|defining|watershed) (?:moment|milestone|shift|turning point|step|chapter|era)\\b",
+          "\\b(?:boasts|features|offers) (?:a|an|the)\\b",
+          "(?-i:^[A-Z][\\w'’-]*(?: (?:of|the|de|la|von|van|[A-Z][\\w'’-]*|\\d[\\w-]*)){0,6} refers to (?:a|an|the))\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Pompous substitutes for 'is' and 'has': 'serves as', 'stands as', 'boasts a', lead-sentence 'refers to'.",
+        "why": "Repetition penalties push models away from plain copulas toward fancier constructions. Humans mostly just write 'is' and 'has'.",
+        "whenItsFine": "'Serves as' is exact when something acts in a capacity ('the barn serves as a theater each June'). One or two per chapter is invisible; a pileup is the tell.",
+        "fixes": [
+          "Replace with 'is' or 'has' and see if anything was lost.",
+          "'The building serves as a reminder' → 'The building reminds'."
+        ],
+        "examples": [
+          {
+            "before": "The station stands as a gateway and boasts a restored clock tower.",
+            "after": "The station is the town's gateway; its clock tower was restored in 1998."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.vague-attribution",
+      "name": "Vague attribution",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bindustry (?:reports|observers|experts|analysts)\\b",
+          "\\bobservers have (?:noted|cited|pointed|argued)\\b",
+          "\\bsome critics (?:argue|say|contend|suggest)\\b",
+          "\\b(?:many |several |numerous )?experts (?:believe|argue|suggest|agree|say|warn)\\b",
+          "\\bseveral publications have\\b",
+          "\\bit is widely (?:believed|regarded|considered|acknowledged|seen)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Claims hung on unnamed authorities: 'experts believe', 'observers have noted', 'industry reports suggest'.",
+        "why": "Models invoke anonymous consensus because they have no actual source. If you can't name the expert, you don't have a source (tropes.fyi); Wikipedia flags this as weasel wording.",
+        "whenItsFine": "A named source directly afterward redeems the frame ('experts believe — among them Dr. Reyes —…'), and fiction narrators may gesture at rumor deliberately.",
+        "fixes": [
+          "Name the person, publication, or study — or drop the claim.",
+          "Convert 'experts believe X' into 'X, according to [named source]'."
+        ],
+        "examples": [
+          {
+            "before": "Experts believe the adoption curve will steepen, and industry reports agree.",
+            "after": "Gartner's March survey projects adoption doubling by 2027."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.notability-canned",
+      "name": "Canned notability claims",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bhas been (?:covered|featured|profiled) (?:in|by|on)\\b",
+          "\\breceived (?:national|international|widespread) (?:media )?(?:coverage|attention|acclaim|recognition)\\b",
+          "\\b(?:recognized|acknowledged) by (?:leading|major|prominent|national|numerous)\\b",
+          "\\bgarner(?:ed|ing)? (?:significant|widespread|national|considerable) (?:attention|acclaim|praise|recognition)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Formulaic media-coverage résumés: 'has been featured in', 'received national media coverage', 'garnered widespread acclaim'.",
+        "why": "Newer models assert notability with canned coverage claims instead of letting facts speak — a tell the Wikipedia essay singles out in promotional drafts.",
+        "whenItsFine": "A specific, verifiable mention ('profiled in the Times, 12 March 2024') is reporting, not padding.",
+        "fixes": [
+          "Cite the specific outlet, date, and what was actually said.",
+          "Cut the coverage claim and state the achievement that earned it."
+        ],
+        "examples": [
+          {
+            "before": "The bakery has been featured in numerous outlets and garnered widespread acclaim.",
+            "after": "The Chronicle's 2023 'best rye in the city' pick tripled the bakery's weekend queue."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.superficial-analysis",
+      "name": "Superficial participial analysis",
+      "category": "language",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          ",\\s(?:highlighting|underscoring|reflecting|emphasizing|showcasing|demonstrating|cementing|solidifying|signaling) (?:its|their|his|her|the) [^.!?\\n]{0,80}[.!?]",
+          ",\\scontributing to (?:the|its|their) [^.!?\\n]{0,80}[.!?]"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Trailing '-ing' clauses that bolt significance onto a fact: '…, highlighting its enduring importance.', '…, reflecting broader trends.'",
+        "why": "The model attaches legacy and meaning to mundane facts with a participial tail that says nothing checkable. It is the signature shape of AI 'analysis'.",
+        "whenItsFine": "A participial tail that adds a concrete fact ('…, cutting the commute to nine minutes.') is fine — the tell is abstraction, and one instance proves nothing.",
+        "fixes": [
+          "Delete the tail; the sentence usually loses nothing.",
+          "If the significance is real, give it its own sentence with evidence."
+        ],
+        "examples": [
+          {
+            "before": "The market reopened in May, underscoring its role as a dynamic hub of activity.",
+            "after": "The market reopened in May with forty of its sixty original stalls."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.negative-parallelism",
+      "name": "Negative parallelism",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:not|\\w+n('|’)t) (?:just|only|merely|simply) [^.!?\\n]{1,60}?[,;—–]\\s*but(?: also)?\\b",
+          "\\bnot (?:just|only|merely|simply) about [^.!?\\n]{1,50}?\\b(?:but|it('|’)s about)\\b",
+          "\\b(?:isn('|’)t|aren('|’)t|wasn('|’)t|weren('|’)t|(?:it|this|that)('|’)s not) [^.!?\\n]{1,50}?[.;—–]\\s*(?:(?:it|this|that)('|’)s|they('|’)re|it is)\\b",
+          "\\bnot because [^.!?\\n]{1,50}?, but because\\b",
+          "\\brather than\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "The 'not X, but Y' family: 'It's not bold. It's backwards.', 'not because…, but because…', 'X rather than Y'.",
+        "why": "The single most commonly identified AI tell (tropes.fyi, slop-forensics trigram lists). Framing every point as a surprising reframe manufactures profundity; before LLMs, nobody wrote like this at scale.",
+        "whenItsFine": "One negative parallelism in a piece can be genuinely effective, and 'rather than' is ordinary English — only density trips this rule.",
+        "fixes": [
+          "State the positive claim directly and cut the negated strawman.",
+          "Keep the single best contrast in the piece and rewrite the rest."
+        ],
+        "examples": [
+          {
+            "before": "It's not a tool — it's a paradigm shift. Not because it's faster, but because it changes how we think.",
+            "after": "It cuts the review loop from days to minutes, which changes what teams attempt."
+          }
+        ]
+      },
+      "saturationDensity": 1
+    },
+    {
+      "id": "gen.antithesis-seesaw",
+      "name": "Antithesis seesaw",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:isn('|’)t|is not|was never) (?:just )?about [^.!?\\n]{1,60}?[—–;,]\\s*(?:it|this|that)('|’)?s about\\b",
+          "\\bThe (\\w+) (?:isn('|’)t|is not|was never)\\b[^.!?\\n]{0,60}[.!?]\\s+The \\1 (?:is|was)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Chiastic reframes: 'X isn't just about A — it's about B'; 'The question isn't X. The question is Y.'",
+        "why": "The model's favorite way to simulate insight: negate a framing, then reassert the same noun with new freight. It reads as depth and delivers a see-saw.",
+        "whenItsFine": "A single, earned reframe at a genuine turning point of an argument is classic rhetoric.",
+        "fixes": [
+          "Say what the thing IS about, once, without the staged negation.",
+          "If both halves matter, write two plain sentences and let the reader weigh them."
+        ],
+        "examples": [
+          {
+            "before": "The question isn't budget. The question is trust.",
+            "after": "The council has the money; what it lacks is anyone willing to sign the permit."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.countdown",
+      "name": "Dramatic negation countdown",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bNot (?:a |an |the )?[^.!?\\n]{1,30}[.!?—–]\\s*Not (?:a |an |the )?[^.!?\\n]{1,30}[.!?—–]",
+          "\\bnot \\w[^,.!?\\n]{0,25}, not \\w[^,.!?\\n]{0,25}[,—–]\\s*(?:but|just|only)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Negation countdowns: 'Not a bug. Not a feature. A fundamental design flaw.'",
+        "why": "AI builds fake tension by eliminating two or more decoys before the reveal — a false sense of narrowing down to truth (tropes.fyi).",
+        "whenItsFine": "As a once-per-book dramatic beat in fiction, the device works; as a recurring paragraph shape it is pure template.",
+        "fixes": [
+          "Lead with the actual point; cut the decoy negations.",
+          "If the contrast matters, name the one alternative readers actually assumed."
+        ],
+        "examples": [
+          {
+            "before": "Not a bug. Not a feature. A fundamental design flaw.",
+            "after": "The flaw is in the design: the cache and the ledger disagree by construction."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.rhetorical-selfqa",
+      "name": "Self-posed question and answer",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "ignoreCase": false,
+        "patterns": [
+          "\\b(?:The|His|Her|Their|Its) [\\w' ]{1,25}\\?\\s+[A-Z][^.!?\\n]{0,60}[.!?]",
+          "\\b(?:The|His|Her|Their|Its) (?:result|kicker|catch|problem|worst part|best part|scary part|strange part)\\?"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Self-posed rhetorical questions answered immediately: 'The result? Devastating.' 'The worst part? Nobody saw it coming.'",
+        "why": "The model asks a question nobody was asking, then answers it for drama. It mistakes this tic for great writing (tropes.fyi).",
+        "whenItsFine": "Occasional self-Q&A is a legitimate colloquial rhythm, especially in first-person voice; one per piece passes unnoticed.",
+        "fixes": [
+          "Fold question and answer into one declarative sentence.",
+          "'The result? Devastating.' → 'It destroyed the department in a quarter.'"
+        ],
+        "examples": [
+          {
+            "before": "The worst part? Nobody saw it coming.",
+            "after": "Nobody saw it coming, least of all the auditors."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.false-range",
+      "name": "False ranges",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bfrom [^.!?\\n,;]{2,40} to [^.!?\\n,;]{2,40} to [^.!?\\n,;]{2,40}\\b",
+          "\\bfrom (?:\\w+(?:ing|ion|ity|ness|ment|ship|ism)) to (?:\\w+ ){0,2}?(?:\\w+(?:ing|ion|ity|ness|ment|ship|ism))\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "'From X to Y' where X and Y sit on no real scale: 'from innovation to cultural transformation'.",
+        "why": "A legitimate range implies a spectrum with a meaningful middle. AI uses the construction as a fancy way to list two loosely related abstractions (tropes.fyi).",
+        "whenItsFine": "Real ranges — 'from 9 to 5', 'from Lisbon to Porto', 'from novice to expert' — have an actual axis and read naturally.",
+        "fixes": [
+          "If there is no spectrum, write a plain list: 'X, Y, and Z'.",
+          "If there is a spectrum, name its axis so the range means something."
+        ],
+        "examples": [
+          {
+            "before": "The program spans everything from innovation to cultural transformation.",
+            "after": "The program funds prototype grants, residencies, and two community studios."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.false-suspense",
+      "name": "Manufactured revelation",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bhere('|’)?s (?:the (?:kicker|thing|deal|catch|rub|twist)|where it gets (?:interesting|tricky|weird|complicated)|what (?:most people|nobody|everyone) (?:misses|miss|gets wrong|talks about))\\b",
+          "\\bthe truth is (?:simple|stark|simpler|uncomfortable|harder)\\b",
+          "\\bthe real (?:story|question|problem|issue) is\\b",
+          "\\bnone of (?:them|these|those) is the real story\\b",
+          "\\bwhat happens next (?:will|might) surprise\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "False-suspense transitions: 'Here's the kicker.', 'Here's where it gets interesting.', 'The truth is simpler.'",
+        "why": "The model promises a revelation, then delivers an unremarkable observation. The buildup substitutes for content (tropes.fyi).",
+        "whenItsFine": "In conversational writing, one 'here's the thing' before a genuinely surprising turn is voice, not filler.",
+        "fixes": [
+          "Cut the drumroll and state the point.",
+          "If the point genuinely surprises, it needs no announcement."
+        ],
+        "examples": [
+          {
+            "before": "Here's the kicker: the fix was one line.",
+            "after": "The fix was one line."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.teacher-mode",
+      "name": "Patronizing pedagogy",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bthink of it (?:as|like)\\b",
+          "\\bit('|’)?s like a\\b",
+          "\\blet('|’)?s (?:break (?:this|it|that) down|unpack (?:this|that|what))\\b",
+          "\\bimagine a world where\\b",
+          "\\bin that world,\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Teacher-mode moves: 'Think of it as…', 'Let's break this down', 'Imagine a world where…'.",
+        "why": "The model defaults to a teacher-student dynamic and assumes every reader needs a metaphor and hand-holding — often producing analogies less clear than the concept (tropes.fyi).",
+        "whenItsFine": "Actual teaching material for beginners earns an analogy or two; the tell is pedagogy aimed at readers who didn't ask for it.",
+        "fixes": [
+          "Explain the thing itself; delete the announcement that you are about to explain.",
+          "Keep an analogy only if it is clearer than the literal description."
+        ],
+        "examples": [
+          {
+            "before": "Think of it as a highway system for data. Let's break this down.",
+            "after": "Messages route through three hops: gateway, broker, consumer."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.despite-challenges",
+      "name": "Acknowledge-and-dismiss formula",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bdespite (?:these|those) challenges,",
+          "\\bdespite (?:its|their|numerous|significant|ongoing) [^.!?\\n]{0,40}?challenges\\b",
+          "\\bfaces? challenges (?:typical of|common to|that must be addressed)\\b",
+          "\\bchallenges remain, (?:but|yet|however)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "The 'Despite these challenges, X continues to thrive' formula.",
+        "why": "AI acknowledges problems only to wave them away in the same breath — a rigid beat the Wikipedia essay and tropes.fyi both flag. The challenges are never named, and neither is the evidence for the optimism.",
+        "whenItsFine": "Naming a specific obstacle and showing how it was actually overcome is just narrative.",
+        "fixes": [
+          "Name the challenge concretely, or cut the clause.",
+          "Let the reader weigh the difficulty; don't pre-dismiss it."
+        ],
+        "examples": [
+          {
+            "before": "Despite these challenges, the initiative continues to thrive.",
+            "after": "Enrollment held at 240 through both funding cuts, largely because the parish covered the bus route."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.section-summaries",
+      "name": "Signposted summaries",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "ignoreCase": false,
+        "patterns": [
+          "(?:^|(?<=[.!?][\"”']?\\s))(?:In summary|In short|In essence|To sum up|All in all|In closing|To recap),",
+          "\\bAnd so we return to where we began\\b",
+          "\\b[Aa]s we('|’)ve seen in this (?:section|chapter|article)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Announced restatements: 'In summary, …', 'To sum up, …', 'as we've seen in this section'.",
+        "why": "Template writing signals its structural moves; competent prose doesn't tell you it is concluding — the reader can feel it (tropes.fyi 'fractal summaries', ANTI-SLOP closing formulae).",
+        "whenItsFine": "Long technical documents sometimes need a genuine recap; one labeled summary at the end of a 30-page spec is a kindness.",
+        "fixes": [
+          "End with your actual last point instead of a restatement.",
+          "If a recap is needed, make it add something: a decision, a number, a next step."
+        ],
+        "examples": [
+          {
+            "before": "In summary, we have explored three key themes in this section.",
+            "after": "Ship the small fix first; the refactor can wait for the freeze to lift."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.em-dash-density",
+      "name": "Em-dash overload",
+      "category": "typography",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "—",
+          "(?<!-)--(?!-)"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 9,
+        "minCount": 4
+      },
+      "doc": {
+        "summary": "Em dashes (or their double-hyphen disguise) far above human density.",
+        "why": "A human writer uses two or three per piece; models use twenty, for pauses, asides, and pivots alike. Swapping — for -- keeps the compulsive pivot, which is the actual tell (tropes.fyi; Shaib et al. 2025).",
+        "whenItsFine": "The em dash is a fine punctuation mark. Below the density threshold, occurrences only feed the score — this rule is purely about excess.",
+        "fixes": [
+          "Convert asides to commas or parentheses; split pivots into two sentences.",
+          "Keep the two dashes that earn their drama."
+        ],
+        "examples": [
+          {
+            "before": "The problem — and this is the part nobody talks about — is systemic — deeply so.",
+            "after": "The problem is systemic, and nobody talks about that part."
+          }
+        ]
+      },
+      "saturationDensity": 27
+    },
+    {
+      "id": "gen.curly-artifacts",
+      "name": "Machine-provenance characters",
+      "category": "typography",
+      "severity": "info",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "[→⇒←⇐↔➔➜]",
+          " ",
+          "[​‌‍﻿�]"
+        ]
+      },
+      "doc": {
+        "summary": "Characters a keyboard doesn't produce: → arrows, non-breaking spaces, zero-width characters.",
+        "why": "Writers typing in an editor produce '->' and plain spaces. Arrows and invisible Unicode usually mean the text passed through a model or a rendering pipeline unedited (tropes.fyi).",
+        "whenItsFine": "Technical docs use → deliberately in diagrams and key sequences, and some typesetting workflows insert non-breaking spaces on purpose.",
+        "fixes": [
+          "Replace arrows with words ('leads to') or ASCII '->'.",
+          "Strip zero-width characters and non-breaking spaces with a clean-up pass."
+        ],
+        "examples": [
+          {
+            "before": "Input → Processing → Output, which means higher engagement.",
+            "after": "Input feeds processing, and the output is what drives engagement."
+          }
+        ]
+      },
+      "saturationDensity": 0.3
+    },
+    {
+      "id": "gen.bold-slop",
+      "name": "Markdown residue in prose",
+      "category": "typography",
+      "severity": "info",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\*\\*[^*\\n]{1,60}\\*\\*",
+          "^#{1,6}\\s",
+          "^\\s*[-*•]\\s+\\*\\*"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Markdown artifacts in running prose: **bold** mid-sentence, stray # headings, bold-first bullets.",
+        "why": "Chat models emit markdown by default; bold keywords and #-headings surviving in prose mean the output was pasted without conversion. Almost nobody hand-formats lists with a bolded first phrase (tropes.fyi).",
+        "whenItsFine": "In an actual markdown document, deliberate formatting is the point — disable this rule for .md sources you authored.",
+        "fixes": [
+          "Convert emphasis to sentence structure; delete decoration that carries no meaning.",
+          "Replace bold-label bullets with plain sentences or a real table."
+        ],
+        "examples": [
+          {
+            "before": "- **Security**: environment-based configuration with **robust** defaults.",
+            "after": "Configuration comes from the environment, so secrets never live in the repo."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.inline-header-lists",
+      "name": "Inline-header vertical lists",
+      "category": "typography",
+      "severity": "info",
+      "matcher": {
+        "type": "regex",
+        "ignoreCase": false,
+        "patterns": [
+          "\\*\\*[^*\\n]{1,40}\\*\\*\\s*[:：]",
+          "\\*\\*[^*\\n]{1,40}[:：]\\*\\*",
+          "(?:^[A-Z][\\w /–-]{0,30}: [^\\n]+(?:\\n|$)){3,}"
+        ]
+      },
+      "doc": {
+        "summary": "'**Label:** text' constructions and runs of 'Label: text' lines standing in for prose.",
+        "why": "The label-colon-elaboration shape is a chat-model formatting default ('Key highlights:' followed by bold-label bullets). Humans write sentences; models write labeled slots.",
+        "whenItsFine": "Reference material (glossaries, changelogs, specs) legitimately uses definition-list formatting.",
+        "fixes": [
+          "Merge each label into its sentence: '**Speed**: fast' → 'It finishes a chapter in under a second.'",
+          "If the content is truly tabular, use an actual table."
+        ],
+        "examples": [
+          {
+            "before": "**Performance:** lazy loading of expensive resources.",
+            "after": "Expensive resources load only when first used."
+          }
+        ]
+      },
+      "saturationDensity": 0.3
+    },
+    {
+      "id": "gen.emoji-decoration",
+      "name": "Decorative emoji",
+      "category": "typography",
+      "severity": "info",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]",
+          "[☀-➿⭐⭕️]"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Emoji used as decoration in running prose or as list bullets.",
+        "why": "Rocket-and-sparkles formatting is a chat-model default, especially in READMEs and marketing copy; prose written for the page rarely needs pictograms.",
+        "whenItsFine": "Quoted text messages, social-media excerpts, and deliberately informal notes use emoji as content, not decoration.",
+        "fixes": [
+          "Delete the emoji; if it carried meaning, put the meaning in words.",
+          "Keep emoji only inside quoted material."
+        ],
+        "examples": [
+          {
+            "before": "🚀 Performance: the new parser is ✨ blazingly fast ✨.",
+            "after": "The new parser handles a chapter in 40 ms, a tenth of the old time."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "gen.rule-of-three",
+      "name": "Rule-of-three overuse",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "rule-of-three"
+      },
+      "frequency": {
+        "per1000Words": 5,
+        "minCount": 4
+      },
+      "doc": {
+        "summary": "Triads everywhere: 'A, B, and C' lists of exactly three, sentence after sentence.",
+        "why": "LLMs gravitate to three-item lists as a house rhythm — 'workflows, decisions, and interactions'. One tricolon is elegant; three back-to-back is pattern-recognition failure (tropes.fyi).",
+        "whenItsFine": "The rule of three is a legitimate, ancient rhetorical device. Only triad density trips this rule; isolated triads just feed the score quietly.",
+        "fixes": [
+          "Vary list lengths: sometimes two items, sometimes four, sometimes none.",
+          "Ask which item matters and cut the other two."
+        ],
+        "examples": [
+          {
+            "before": "The tool improves speed, accuracy, and morale. It reduces cost, risk, and friction.",
+            "after": "The tool halves review time, and the error rate followed it down."
+          }
+        ]
+      },
+      "saturationDensity": 15
+    },
+    {
+      "id": "gen.repeated-opener",
+      "name": "Repeated openers",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "repeated-opener",
+        "parameters": {
+          "minRepeats": 6
+        }
+      },
+      "doc": {
+        "summary": "Three or more nearby sentences opening with the same word, or paragraphs that keep starting with However / Furthermore / Additionally.",
+        "why": "Anaphora is a deliberate device; models produce it by accident, at scale ('They assume… They assume… They assume…'), and chain transition words at paragraph starts because templates demand a connective (ANTI-SLOP, tropes.fyi).",
+        "whenItsFine": "Intentional anaphora in a speech or a heightened passage is classic rhetoric — used once, for effect, on purpose.",
+        "fixes": [
+          "Start paragraphs with their subject instead of a transition word.",
+          "Break the run: merge sentences, reorder, or vary the opening."
+        ],
+        "examples": [
+          {
+            "before": "They assume users will pay. They assume developers will build. They assume ecosystems will emerge.",
+            "after": "The plan leans on three assumptions: paying users, willing developers, and an ecosystem that shows up on schedule."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen.sentence-uniformity",
+      "name": "Uniform sentence lengths",
+      "category": "rhetoric",
+      "severity": "info",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "sentence-uniformity",
+        "parameters": {
+          "windowSentences": 12,
+          "maxCv": 0.28
+        }
+      },
+      "doc": {
+        "summary": "Stretches where every sentence is roughly the same length — low 'burstiness'.",
+        "why": "Humans mix short punchy sentences with long winding ones; models stay in a narrow band. Detection tools measure exactly this: the coefficient of variation of sentence length (ANTI-SLOP detection signals).",
+        "whenItsFine": "Deliberately metronomic prose — instructions, legal boilerplate, some minimalist styles — is uniform on purpose.",
+        "fixes": [
+          "Add a short sentence. Like this one.",
+          "Let one sentence run long where the thought genuinely winds, then stop."
+        ],
+        "examples": [
+          {
+            "before": "The team reviewed the plan carefully. The manager approved the budget quickly. The vendors delivered the parts promptly.",
+            "after": "The team reviewed the plan. Approval took a day — the budget line nobody expected to survive did, somehow — and the parts arrived Friday."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen.vocab-diversity",
+      "name": "Low vocabulary diversity",
+      "category": "rhetoric",
+      "severity": "info",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "vocab-diversity",
+        "parameters": {
+          "windowTokens": 100,
+          "minMattr": 0.68
+        }
+      },
+      "doc": {
+        "summary": "The document reuses the same words far more than varied prose does (low MATTR).",
+        "why": "LLMs recycle vocabulary; detection tools measure this as the moving-average type-token ratio (ANTI-SLOP). This is a document-level signal — it feeds the score without highlighting any span.",
+        "whenItsFine": "Deliberate repetition (refrains, minimalism, technical writing that reuses precise terms) lowers the ratio honestly; texts under the window size are never judged.",
+        "fixes": [
+          "Find the two or three workhorse words and vary or cut their appearances.",
+          "Read aloud; where your ear catches an echo, the reader's did too."
+        ],
+        "examples": [
+          {
+            "before": "The system processes the data, and the system stores the data after the system checks the data.",
+            "after": "The pipeline validates each record, then writes it to the archive."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gen.dead-metaphor",
+      "name": "Dead metaphor",
+      "category": "rhetoric",
+      "severity": "minor",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "dead-metaphor",
+        "parameters": {
+          "minOccurrences": 10,
+          "minPer1000Words": 8.0
+        }
+      },
+      "doc": {
+        "summary": "One content word beaten to death across the document — 'walls' and 'doors' thirty times, 'primitives' in every paragraph.",
+        "why": "A human introduces a metaphor, uses it, and moves on; a model latches onto one and repeats it five to ten times (tropes.fyi). Every occurrence of the offending word is highlighted so the echo is visible.",
+        "whenItsFine": "Technical terms recur because precision demands it, and a deliberate refrain is a craft choice. Character and place names are excluded automatically.",
+        "fixes": [
+          "Keep the metaphor's first and best appearance; rewrite the rest literally.",
+          "If the word is a technical term, consider whether a pronoun or synonym serves in half the spots."
+        ],
+        "examples": [
+          {
+            "before": "The ecosystem needs ecosystems to build ecosystem value across the ecosystem.",
+            "after": "Developers stay where their tools, buyers, and distribution already live."
+          }
+        ]
+      }
+    }
+  ]
+}

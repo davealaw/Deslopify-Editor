@@ -1,0 +1,7 @@
+This approach may potentially improve throughput.
+---
+The change could possibly break older clients.
+---
+Readers might arguably prefer the shorter cut.
+---
+It is possible that the vaccine underperforms in some cases.

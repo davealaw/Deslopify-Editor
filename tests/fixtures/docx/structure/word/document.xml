@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Paragraph boundaries and the containers that hide runs. Expected extraction,
+  paragraphs separated by a blank line:
+    "First paragraph."
+    "Second paragraph,\nsame paragraph after a line break."
+    "Cell one"
+    "Cell two"
+    "Linked text and content-control text."
+    "Tabbed\tafter a tab."
+  The empty w:p contributes nothing; each table cell is its own paragraph and
+  appears exactly once.
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>First paragraph.</w:t></w:r></w:p>
+    <w:p/>
+    <w:p>
+      <w:r><w:t>Second paragraph,</w:t></w:r>
+      <w:r><w:br/></w:r>
+      <w:r><w:t>same paragraph after a line break.</w:t></w:r>
+    </w:p>
+    <w:tbl>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>Cell one</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>Cell two</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:hyperlink r:id="rId1" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+        <w:r><w:t xml:space="preserve">Linked text </w:t></w:r>
+      </w:hyperlink>
+      <w:r><w:t xml:space="preserve">and </w:t></w:r>
+      <w:sdt>
+        <w:sdtPr><w:alias w:val="Title"/></w:sdtPr>
+        <w:sdtContent>
+          <w:r><w:t>content-control text.</w:t></w:r>
+        </w:sdtContent>
+      </w:sdt>
+    </w:p>
+    <w:p>
+      <w:r><w:t>Tabbed</w:t></w:r>
+      <w:r><w:tab/></w:r>
+      <w:r><w:t>after a tab.</w:t></w:r>
+    </w:p>
+  </w:body>
+</w:document>

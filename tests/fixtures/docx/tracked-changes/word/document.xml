@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Tracked changes and field codes. Expected extraction:
+    "She walked into the kept room."
+    "Page follows."
+  DELETEDWORD (a w:delText inside w:del) and the PAGE field instruction must
+  both be absent — the first is not in the manuscript any more, the second was
+  never prose.
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p>
+      <w:r><w:t xml:space="preserve">She walked into the </w:t></w:r>
+      <w:del w:id="1" w:author="Editor">
+        <w:r><w:delText xml:space="preserve">DELETEDWORD </w:delText></w:r>
+      </w:del>
+      <w:ins w:id="2" w:author="Editor">
+        <w:r><w:t xml:space="preserve">kept </w:t></w:r>
+      </w:ins>
+      <w:r><w:t>room.</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:r><w:t xml:space="preserve">Page </w:t></w:r>
+      <w:r><w:instrText xml:space="preserve"> PAGE \* MERGEFORMAT </w:instrText></w:r>
+      <w:r><w:t>follows.</w:t></w:r>
+    </w:p>
+  </w:body>
+</w:document>

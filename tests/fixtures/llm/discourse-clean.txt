@@ -1,0 +1,17 @@
+{
+  "observations": [
+    {
+      "itemId": "disc.theme-overexplained",
+      "observation": "The chapter's last two paragraphs step back and name what the scene meant — that grief is a kind of attention. The dramatised version of that idea is already in the coat-pocket business a page earlier. Was the summary intended as a landing, or is it habit?",
+      "citations": [
+        "She understood, then, that missing someone was only love with nowhere to go.",
+        "It was, he thought, the truest thing anyone had told him all year."
+      ]
+    },
+    {
+      "itemId": "disc.plot-tidiness",
+      "observation": "Every thread opened here closes here, and each one closes because Marta decides something. The neighbour's dispute is raised and settled in the same scene without touching her want.",
+      "citations": ["Marta made up her mind before the kettle boiled."]
+    }
+  ]
+}

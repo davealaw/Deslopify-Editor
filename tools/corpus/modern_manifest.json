@@ -1,0 +1,125 @@
+{
+  "_comment": [
+    "Modern human-fiction sub-corpus. Input only: fetch_corpus.py --modern resolves these",
+    "and writes derived hashes, word counts and the license it ACTUALLY FOUND into",
+    "corpus-lock.json. Selection criteria and the vetting rationale live in",
+    "docs/corpus-sources.md — this file is the machine-readable subset that proved",
+    "fetchable in an allowed format.",
+    "",
+    "ALLOWED FORMATS: txt, html, docx, epub, rtf. PDF IS DELIBERATELY EXCLUDED — PDF text",
+    "extraction normalises dashes and quotes, drops ligatures and soft hyphens, and bleeds",
+    "running heads into the text. A punctuation threshold derived from extracted PDF would",
+    "measure the extractor, and gen.em-dash-density is the whole point of this corpus.",
+    "",
+    "Works from docs/corpus-sources.md that are NOT here could not be fetched in an allowed",
+    "format. They are listed by fetch_corpus.py under 'manual download needed' and must",
+    "never be silently replaced by a different work — see 'unavailable' below.",
+    "",
+    "author_key drives the per-author cap. The Small Beer authors are four separate people,",
+    "not one 'Small Beer' source. Co-authored work gets its own key so it cannot inflate",
+    "either author's share."
+  ],
+  "_manual_comment": [
+    "Works supplied by hand rather than fetched. These BREAK the property that",
+    "`fetch_corpus.py --all` reproduces the corpus on another machine, so they live in",
+    "their own section, are never attempted as downloads, and are reported as manually",
+    "supplied on every run. source_sha256 is the hash of the ORIGINAL file, checked before",
+    "extraction so a different copy cannot silently take its place.",
+    "",
+    "excluded_from names rule groups this source must not inform. The mechanism is the same",
+    "one the Wu Ming translations use."
+  ],
+  "manual": [
+    {
+      "id": "sanderson-warbreaker",
+      "title": "Warbreaker",
+      "author": "Brandon Sanderson",
+      "author_key": "sanderson",
+      "publisher": "Tor",
+      "year": 2009,
+      "genre": "Commercial epic fantasy",
+      "language_of_composition": "English",
+      "translated": false,
+      "manual": true,
+      "draft": true,
+      "local_file": "Warbreaker - Brandon Sanderson.mobi",
+      "source_sha256": "2128a5ae05f51fe1e484889deded2560204cdc72a33dd346f4d2cdec5d5d98f4",
+      "format": "mobi",
+      "license": "CC BY-NC-ND 3.0 US",
+      "draft_provenance": "Draft 6 of ~8, before copy editing. Author's own front matter: 'Though this is the sixth draft of the book, my novels usually see near eight drafts before they go to press. This is still a work in progress.' metadata.opf: 'Final draft of upcoming book before copy editing and final publication in spring of 2009.' Sanderson released every draft under CC, so no copy-edited CC text exists.",
+      "excluded_from": ["punctuation"],
+      "exclusion_reason": "Copy editing is a line-level pass that normalises dashes, quotes and house style. This text contains ZERO em dashes and 1,168 double hyphens — a manuscript convention a copy editor would have converted — so its punctuation measures the author's typing, not published practice. Craft-level habits (dialogue beats, somatic narration, paragraph rhythm) are authorial and survive copy editing, so the draft still informs those. See docs/corpus-sources.md.",
+      "body_start_marker": "Prologue",
+      "body_end_marker": "Ars Arcanum",
+      "matter_stripped": "Front: introduction, rights/CC licence explanation, dedication, acknowledgements (1,851 words). Back: Ars Arcanum appendix (bare terms and numbers), author's revision notes, and sample chapters of THREE other novels — Elantris, Mistborn and Alcatraz Versus the Evil Librarians (40,488 words total). The samples are other books and would have been measured as this author's craft.",
+      "extraction_note": "Extracted from the .mobi, not the supplied .docx. Both were extracted and compared: all seven punctuation counts (em dash, en dash, four curly quotes, double hyphen) matched EXACTLY, so the conversion was clean and either would have served. The .mobi is the original artifact rather than a derivative, so it was preferred."
+    }
+  ],
+  "unavailable": [
+    {
+      "title": "Walkaway", "author": "Cory Doctorow",
+      "source_page": "https://craphound.com/walkaway/",
+      "why": "No plain-text or epub download exposed on the book page.",
+      "cost": "Low — Doctorow is already the largest contributor and is capped."
+    },
+    {
+      "title": "The Ant King and Other Stories", "author": "Benjamin Rosenbaum",
+      "source_page": "https://smallbeerpress.com/creative-commons/",
+      "license": "CC BY-NC-SA 3.0",
+      "why": "Listed on the Small Beer CC page but no working download URL found under the wp-content/uploads pattern that serves the other three titles.",
+      "cost": "Low — three other Small Beer authors carry the literary short-fiction register."
+    },
+    {
+      "title": "Nevada", "author": "Imogen Binnie",
+      "source_page": "https://topsidepress.com/",
+      "why": "No CC full-text download located.",
+      "cost": "HIGH — the only contemporary literary first-person voice in the list. Requested for manual download."
+    },
+    {
+      "title": "The Prize in the Game", "author": "Jo Walton",
+      "source_page": "https://www.tor.com/",
+      "why": "No CC full-text download located.",
+      "cost": "HIGH — the only mythic fantasy in the list. Requested for manual download."
+    },
+    {
+      "title": "Q / 54 / Manituana", "author": "Wu Ming / Luther Blissett",
+      "source_page": "https://www.wumingfoundation.com/",
+      "why": "Download index not resolvable (the giap/downloads path 404s).",
+      "cost": "Low for this pass — these are translations and were already excluded from punctuation and typography rules by docs/corpus-sources.md."
+    },
+    {
+      "title": "Ware tetralogy, Postsingular", "author": "Rudy Rucker",
+      "source_page": "https://www.rudyrucker.com/",
+      "why": "No download index resolvable in an allowed format.",
+      "cost": "Low — SF is already the most over-represented register here."
+    },
+    {
+      "title": "Ventus", "author": "Karl Schroeder",
+      "source_page": "https://www.kschroeder.com/",
+      "why": "No CC full-text download located in an allowed format.",
+      "cost": "Low — SF, over-represented."
+    }
+  ],
+  "works": [
+    { "id": "doctorow-down-and-out", "title": "Down and Out in the Magic Kingdom", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2003, "genre": "SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/down/download/", "text_url": "https://craphound.com/down/Cory_Doctorow_-_Down_and_Out_in_the_Magic_Kingdom.txt", "format": "txt" },
+    { "id": "doctorow-eastern-standard-tribe", "title": "Eastern Standard Tribe", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2004, "genre": "SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/est/download/", "text_url": "https://craphound.com/est/Cory_Doctorow_-_Eastern_Standard_Tribe.txt", "format": "txt" },
+    { "id": "doctorow-someone-comes-to-town", "title": "Someone Comes to Town, Someone Leaves Town", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2005, "genre": "Contemporary fantasy", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/someone/download/", "text_url": "https://craphound.com/someone/Cory_Doctorow_-_Someone_Comes_to_Town_Someone_Leaves_Town.txt", "format": "txt" },
+    { "id": "doctorow-little-brother", "title": "Little Brother", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2008, "genre": "YA technothriller", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/littlebrother/download/", "text_url": "https://craphound.com/littlebrother/Cory_Doctorow_-_Little_Brother.txt", "format": "txt" },
+    { "id": "doctorow-makers", "title": "Makers", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2009, "genre": "SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/makers/download/", "text_url": "https://craphound.com/makers/Cory_Doctorow_-_Makers.txt", "format": "txt" },
+    { "id": "doctorow-for-the-win", "title": "For the Win", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2010, "genre": "YA SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/ftw/download/", "text_url": "https://craphound.com/ftw/Cory_Doctorow_-_For_the_Win.txt", "format": "txt" },
+    { "id": "doctorow-pirate-cinema", "title": "Pirate Cinema", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2012, "genre": "YA SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/pc/download/", "text_url": "https://craphound.com/pc/Cory_Doctorow_-_Pirate_Cinema.txt", "format": "txt" },
+    { "id": "doctorow-homeland", "title": "Homeland", "author": "Cory Doctorow", "author_key": "doctorow", "publisher": "Tor", "year": 2013, "genre": "YA technothriller", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/homeland/download/", "text_url": "https://craphound.com/homeland/Cory_Doctorow_-_Homeland.txt", "format": "txt" },
+    { "id": "doctorow-stross-rapture-of-the-nerds", "title": "The Rapture of the Nerds", "author": "Cory Doctorow and Charles Stross", "author_key": "doctorow-stross", "publisher": "Tor", "year": 2012, "genre": "SF", "language_of_composition": "English", "translated": false, "source_page": "https://craphound.com/rotn/download/", "text_url": "https://craphound.com/rotn/Cory_Doctorow_and_Charles_Stross_-_Rapture_of_the_Nerds.txt", "format": "txt" },
+
+    { "id": "watts-blindsight", "title": "Blindsight", "author": "Peter Watts", "author_key": "watts", "publisher": "Tor", "year": 2006, "genre": "Hard SF", "language_of_composition": "English", "translated": false, "source_page": "https://www.rifters.com/real/Blindsight.htm", "text_url": "https://www.rifters.com/real/Blindsight.htm", "format": "html" },
+    { "id": "watts-starfish", "title": "Starfish", "author": "Peter Watts", "author_key": "watts", "publisher": "Tor", "year": 1999, "genre": "Hard SF", "language_of_composition": "English", "translated": false, "source_page": "https://www.rifters.com/real/STARFISH.htm", "text_url": "https://www.rifters.com/real/STARFISH.htm", "format": "html" },
+    { "id": "watts-maelstrom", "title": "Maelstrom", "author": "Peter Watts", "author_key": "watts", "publisher": "Tor", "year": 2001, "genre": "Hard SF", "language_of_composition": "English", "translated": false, "source_page": "https://www.rifters.com/real/MAELSTROM.htm", "text_url": "https://www.rifters.com/real/MAELSTROM.htm", "format": "html" },
+    { "id": "watts-behemoth", "title": "Behemoth", "author": "Peter Watts", "author_key": "watts", "publisher": "Tor", "year": 2004, "genre": "Hard SF", "language_of_composition": "English", "translated": false, "source_page": "https://www.rifters.com/real/Behemoth.htm", "text_url": "https://www.rifters.com/real/Behemoth.htm", "format": "html" },
+
+    { "id": "stross-accelerando", "title": "Accelerando", "author": "Charles Stross", "author_key": "stross", "publisher": "Ace/Orbit", "year": 2005, "genre": "SF", "language_of_composition": "English", "translated": false, "source_page": "https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html", "text_url": "https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html", "format": "html" },
+
+    { "id": "link-stranger-things-happen", "title": "Stranger Things Happen", "author": "Kelly Link", "author_key": "link", "publisher": "Small Beer Press", "year": 2001, "genre": "Literary short fiction", "language_of_composition": "English", "translated": false, "source_page": "https://smallbeerpress.com/creative-commons/", "text_url": "https://smallbeerpress.com/wp-content/uploads/Kelly_Link_Stranger_Things.htm", "format": "html" },
+    { "id": "kessel-baum-plan", "title": "The Baum Plan for Financial Independence", "author": "John Kessel", "author_key": "kessel", "publisher": "Small Beer Press", "year": 2008, "genre": "Literary short fiction", "language_of_composition": "English", "translated": false, "source_page": "https://smallbeerpress.com/creative-commons/", "text_url": "https://smallbeerpress.com/wp-content/uploads/John_Kessel_Baum_Plan.htm", "format": "html" },
+    { "id": "mchugh-mothers-and-other-monsters", "title": "Mothers and Other Monsters", "author": "Maureen McHugh", "author_key": "mchugh", "publisher": "Small Beer Press", "year": 2005, "genre": "Literary short fiction", "language_of_composition": "English", "translated": false, "source_page": "https://smallbeerpress.com/creative-commons/", "text_url": "https://smallbeerpress.com/wp-content/uploads/McHugh_Mothers.htm", "format": "html" }
+  ]
+}

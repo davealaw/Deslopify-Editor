@@ -1,0 +1,7 @@
+The plan was **robust** and the team knew it.
+---
+# Key Takeaways
+The quarter ended well.
+---
+- **Security**: environment-based configuration
+- **Performance**: lazy loading everywhere

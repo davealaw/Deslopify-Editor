@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Punctuation fidelity. Known counts, asserted exactly by DocxTextExtractorTests:
+    em dash (U+2014)          2
+    en dash (U+2013)          2
+    left double quote (U+201C)  2
+    right double quote (U+201D) 2
+    right single quote (U+2019) 3
+    ellipsis (U+2026)         2
+  The last two paragraphs cover whitespace handling rather than punctuation:
+  runs split mid-word with xml:space="preserve", and a w:t without the attribute
+  whose value is indented by the XML itself.
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>A—B—C</w:t></w:r></w:p>
+    <w:p><w:r><w:t>1943–1945 and 10–20</w:t></w:r></w:p>
+    <w:p><w:r><w:t>“Hello,” she said. “Go.”</w:t></w:r></w:p>
+    <w:p><w:r><w:t>It’s Tom’s dog’s bone.</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Wait… really…</w:t></w:r></w:p>
+    <w:p>
+      <w:r><w:t xml:space="preserve">Hel</w:t></w:r>
+      <w:r><w:t xml:space="preserve">lo </w:t></w:r>
+      <w:r><w:t>world</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:t>
+          trimmed
+        </w:t>
+      </w:r>
+    </w:p>
+  </w:body>
+</w:document>

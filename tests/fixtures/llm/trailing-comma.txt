@@ -1,0 +1,7 @@
+{
+  "verdict": "problem",
+  "reasoning": "Third stock gesture in six lines of dialogue.",
+  "rewrites": [
+    "He went on stacking plates while she talked.",
+  ],
+}

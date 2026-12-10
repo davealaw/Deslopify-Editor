@@ -1,0 +1,11 @@
+Great question! The difference comes down to memory layout.
+---
+That's an excellent point about the licensing terms.
+---
+Absolutely! Let me explain the tradeoffs involved.
+---
+You raise an important consideration regarding data residency.
+---
+You're absolutely right that the cache was the bottleneck.
+---
+That is a fantastic observation about the third act.

@@ -1,0 +1,5 @@
+Use -> for the mapping and => for the closure, the docs said.
+---
+She drew an arrow on the whiteboard and circled it twice.
+---
+“Curly quotes alone are fine in a typeset manuscript,” she said.

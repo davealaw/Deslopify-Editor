@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deslopify.dev/schemas/rulepack.schema.json",
+  "title": "Deslopify rule pack",
+  "description": "A pack of slop-detection rules. Rules are data: adding one must never require recompiling. 'frequency' is a sibling property of the rule (density gating wraps any matcher semantically, but is not itself a matcher type).",
+  "type": "object",
+  "required": ["packId", "packName", "version", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "packId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "packName": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "appliesTo": { "type": "array", "items": { "type": "string" } },
+    "discourse": {
+      "description": "Chapter-level review checklist items consumed by the LLM discourse review (SPEC §6.3, §9.5). Not used by the deterministic engine. Adding an item is a pack edit and requires no code change.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/discourseItem" }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "discourseItem": {
+      "description": "One checklist item. 'prompt' is asked of the model verbatim, so it must stay phrased as a question with a request for citations — the review reports observations, never verdicts (SPEC §9.5).",
+      "type": "object",
+      "required": ["id", "name", "prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^disc\\.[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "prompt": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "name", "category", "severity", "matcher", "doc"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*\\.[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["info", "minor", "major"] },
+        "matcher": { "$ref": "#/$defs/matcher" },
+        "frequency": { "$ref": "#/$defs/frequency" },
+        "saturationDensity": {
+          "description": "Density (findings per 1000 words) at which this rule's score contribution saturates at 1.0 (SPEC §7).",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 5.0
+        },
+        "doc": { "$ref": "#/$defs/doc" }
+      }
+    },
+    "matcher": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "patterns"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "regex" },
+            "patterns": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "ignoreCase": { "type": "boolean", "default": true }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "entries"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "lexicon" },
+            "entries": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "inflections": { "type": "boolean", "default": false }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "analyzerId"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "structural" },
+            "analyzerId": { "type": "string", "minLength": 1 },
+            "parameters": { "type": "object", "additionalProperties": { "type": "number" } }
+          }
+        }
+      ]
+    },
+    "frequency": {
+      "type": "object",
+      "required": ["per1000Words"],
+      "additionalProperties": false,
+      "properties": {
+        "per1000Words": { "type": "number", "exclusiveMinimum": 0 },
+        "minCount": { "type": "integer", "minimum": 1, "default": 1 }
+      }
+    },
+    "doc": {
+      "type": "object",
+      "required": ["summary", "why", "whenItsFine", "fixes", "examples"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "why": { "type": "string", "minLength": 1 },
+        "whenItsFine": {
+          "description": "Mandatory: operationalizes the 'presence isn't the problem' philosophy (SPEC §5).",
+          "type": "string",
+          "minLength": 1
+        },
+        "fixes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["before", "after"],
+            "additionalProperties": false,
+            "properties": {
+              "before": { "type": "string", "minLength": 1 },
+              "after": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"verdict":"problem","reasoning":"The author writes {like this} with braces, which must not break parsing.","rewrites":["A plainer sentence."]}

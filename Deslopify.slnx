@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Deslopify.App/Deslopify.App.csproj" />
+    <Project Path="src/Deslopify.Core/Deslopify.Core.csproj" />
+    <Project Path="src/Deslopify.Llm/Deslopify.Llm.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <!-- Calibration harness: measures thresholds against a real corpus. Not shipped;
+         nothing in src/ references it. See docs/calibration.md. -->
+    <Project Path="tools/Deslopify.Calibration/Deslopify.Calibration.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Deslopify.App.Tests/Deslopify.App.Tests.csproj" />
+    <Project Path="tests/Deslopify.Core.Tests/Deslopify.Core.Tests.csproj" />
+    <Project Path="tests/Deslopify.Llm.Tests/Deslopify.Llm.Tests.csproj" />
+  </Folder>
+</Solution>

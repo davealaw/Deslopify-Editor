@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Core supplies Rule/RuleDoc/Finding for the prompt and TextSegmenter for the
+         context window. No UI dependency here, same rule as Core. -->
+    <ProjectReference Include="../Deslopify.Core/Deslopify.Core.csproj" />
+  </ItemGroup>
+
+</Project>

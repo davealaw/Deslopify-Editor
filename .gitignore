@@ -1,0 +1,24 @@
+.DS_Store
+bin/
+obj/
+*.user
+.vs/
+.idea/
+*.deslop.json
+
+# Calibration corpus: fetched, never committed. Reproducible from
+# tools/corpus/gutenberg_manifest.json + corpus-lock.json.
+tools/corpus-cache/
+
+# Local app bundles and publish output from scripts/make-app-bundle.sh
+dist/
+artifacts/
+
+# Primary sources are other people's documents — linked, never redistributed.
+# See reference/README.md.
+reference/*
+!reference/README.md
+
+# Per-developer Claude Code permissions: local paths and session scratch dirs.
+.claude/settings.local.json
+__pycache__/

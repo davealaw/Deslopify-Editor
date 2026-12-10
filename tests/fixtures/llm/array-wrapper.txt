@@ -1,0 +1,1 @@
+[{"verdict":"problem","reasoning":"The triad is the third in this paragraph.","rewrites":["The tool halves review time."]}]

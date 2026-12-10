@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  The manuscript body. Every sibling part in this fixture (header, footer,
+  footnotes, endnotes, comments) contains the marker word NOTMANUSCRIPT, which
+  must not appear in the extracted text: those parts are never opened.
+-->
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>The manuscript itself.</w:t></w:r></w:p>
+    <w:p><w:r><w:t>A second paragraph of prose.</w:t></w:r></w:p>
+  </w:body>
+</w:document>

@@ -1,0 +1,596 @@
+{
+  "packId": "fiction",
+  "packName": "Fiction AI-isms",
+  "version": "0.1",
+  "appliesTo": [
+    "fiction"
+  ],
+  "rules": [
+    {
+      "id": "fic.body-parts-acting",
+      "name": "Autonomous body parts",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:her|his|their|my) (?:heart|stomach|breath|chest|throat|pulse|hands?|eyes|jaw|shoulders) (?:hammered|pounded|raced|thudded|clenched|tightened|caught|hitched|widened|narrowed|fluttered|dropped|sank|twisted|churned|burned)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Body parts acting on their own: 'her heart hammered', 'his breath caught', 'her stomach clenched'.",
+        "why": "LLMs lean on a small stock of physiological reaction beats to convey emotion — StoryScope finds AI conveys emotion through physical sensation in 81% of stories versus 38% for humans — producing repetitive body-part autonomy across a manuscript.",
+        "whenItsFine": "Occasional use is standard craft. It reads as slop only when the same few reactions recur every scene.",
+        "fixes": [
+          "Replace with a character-specific action or piece of business.",
+          "Convey the emotion through dialogue or decision instead of physiology.",
+          "Vary the physical beat; avoid the stock heart/breath/stomach trio."
+        ],
+        "examples": [
+          {
+            "before": "Her heart hammered as the door creaked open.",
+            "after": "She counted the creaks — three, same as last night — and reached for the bat."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.emotion-narration",
+      "name": "Stock told-emotion phrasing",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bfelt a (?:wave|surge|pang|flicker|rush|jolt|stab|flood) of\\b",
+          "\\ba (?:wave|surge|pang|flicker|rush|flood) of [\\w' ]{1,30}?(?:washed|swept|crashed|coursed|flooded|rolled) (?:over|through)\\b",
+          "\\ba mixture of \\w+ and \\w+\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Formulaic emotion delivery: 'she felt a wave of relief', 'a surge of anger washed over him', 'a mixture of fear and hope'.",
+        "why": "The tell is the wave/surge/pang template, not naming an emotion — StoryScope finds humans plainly name feelings MORE than AI (29% vs 8%). 'Show don't tell' zealotry is itself an AI trait; what models do instead is run every feeling through the same hydraulic metaphor.",
+        "whenItsFine": "Plainly naming a feeling ('she was relieved') is honest narration. One wave or pang per chapter drowns nobody.",
+        "fixes": [
+          "Name the feeling plainly, or show its specific consequence.",
+          "Cut the container: 'felt a wave of relief' → 'was relieved', then ask if the sentence is needed at all."
+        ],
+        "examples": [
+          {
+            "before": "A wave of relief washed over her as she felt a flicker of hope.",
+            "after": "Relief, then — and something she hadn't let herself feel since June."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.lesson-stated",
+      "name": "Narrator announces the theme",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:she|he|they|I) had learned that\\b",
+          "\\bin that moment,? (?:she|he|they|I) (?:understood|realized|knew)\\b",
+          "\\bit (?:wasn('|’)t|was never) (?:really )?about [^.!?\\n]{1,40}?[,;—–. ]+it was about\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "The lesson, stated outright: 'she had learned that…', 'in that moment, she understood…', 'it wasn't about winning after all — it was about family.'",
+        "why": "StoryScope: AI states the story's lesson explicitly in 77% of stories versus 52% for humans. Announcing the theme does the reader's job for them and flattens the ending it decorates.",
+        "whenItsFine": "Retrospective narrators earn occasional explicit reflection — memoir voice runs on it. The tell is every scene closing with its own moral.",
+        "fixes": [
+          "Cut the statement and let the preceding action carry the meaning.",
+          "If the realization matters, dramatize the moment it lands instead of summarizing it."
+        ],
+        "examples": [
+          {
+            "before": "In that moment, she understood that home had never been a place.",
+            "after": "She put the key back under the mat, where her mother had always left it."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.breath-cliches",
+      "name": "Breath clichés",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bbreath (?:she|he|they) (?:didn('|’)t|hadn('|’)t) (?:know|known|realized?) (?:she|he|they) (?:was|were|had been) holding\\b",
+          "\\blet out a (?:breath|long breath|shaky breath|breath (?:she|he|they) had been holding)\\b",
+          "\\breleased (?:a|the) breath\\b",
+          "\\bexhaled a breath (?:she|he|they)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "The breath she didn't know she was holding, and its relatives: 'let out a breath', 'released a breath'.",
+        "why": "The unknowingly-held breath is one of fiction's most catalogued clichés, and LLMs reproduce it at far above its (already high) human rate as an all-purpose tension-release beat.",
+        "whenItsFine": "People do breathe in fiction. A single deliberate exhale at a genuine release point is invisible.",
+        "fixes": [
+          "Find the character-specific release: what do THEY do when tension breaks?",
+          "Cut the beat entirely — the dialogue or action around it usually already carries the release."
+        ],
+        "examples": [
+          {
+            "before": "She let out a breath she didn't know she'd been holding.",
+            "after": "She unclenched her hand from the railing, one finger at a time."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.something-shifted",
+      "name": "Vague portent",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bsomething (?:shifted|changed|passed) (?:in the air|between them|in (?:his|her|their) (?:face|eyes|expression|voice))\\b",
+          "\\bsomething shifted\\b",
+          "\\bthe air (?:in the room )?(?:changed|shifted)\\b",
+          "\\ba beat passed\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Unnamed atmospheric change: 'something shifted', 'the air changed', 'a beat passed'.",
+        "why": "The model signals significance without committing to any content — what shifted? Vague portent is tension on credit, and LLMs draw on it constantly because it fits every scene.",
+        "whenItsFine": "A viewpoint character genuinely unable to name what changed can honestly perceive 'something' — once, at a moment that earns the vagueness.",
+        "fixes": [
+          "Name the actual change: whose posture, what sound, which assumption died.",
+          "If the character can't name it, show the behavior that betrays it."
+        ],
+        "examples": [
+          {
+            "before": "Something shifted in the air between them. A beat passed.",
+            "after": "He stopped refilling her glass without asking. She noticed, and he saw her notice."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.knew-with-certainty",
+      "name": "Sudden certainty",
+      "category": "narration",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bknew,? with (?:sudden |absolute |perfect |cold |quiet )?(?:clarity|certainty),? that\\b",
+          "\\bwith sudden clarity\\b",
+          "\\bin that moment,? everything changed\\b",
+          "\\bnothing would ever be the same\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Unearned epiphany: 'she knew with sudden clarity that…', 'in that moment, everything changed', 'nothing would ever be the same.'",
+        "why": "LLMs compress character development into instant, total realizations — certainty arrives on schedule, at scene climaxes, with no work shown. Human change is usually slower and messier on the page.",
+        "whenItsFine": "Real epiphanies exist in fiction; one per book, dramatized rather than declared, is a classic beat.",
+        "fixes": [
+          "Replace declared certainty with the evidence that produced it.",
+          "Let the change surface later, in an action the earlier scenes make legible."
+        ],
+        "examples": [
+          {
+            "before": "She knew, with sudden clarity, that she would never go back.",
+            "after": "She sold the return ticket to a student at the harbor for half its price."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.paragraph-punch",
+      "name": "Paragraph punch lines",
+      "category": "rhythm",
+      "severity": "minor",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "paragraph-punch",
+        "parameters": {
+          "maxWords": 4,
+          "minConsecutive": 6
+        }
+      },
+      "doc": {
+        "summary": "Every scene beat landing on a short dramatic closer: 'It was going to be a long night.'",
+        "why": "RLHF-tuned models write for readability at the lowest common denominator — one thought per sentence, a punchy button on every paragraph. Three paragraphs in a row ending this way is a rhythm no first draft produces naturally.",
+        "whenItsFine": "A short closing line is a real technique; chapter and scene endings earn it. The rule only fires on consecutive runs, so isolated punches never flag.",
+        "fixes": [
+          "Let some paragraphs end mid-thought, or on the longest sentence instead of the shortest.",
+          "Move the punch into dialogue, or cut it and trust the scene."
+        ],
+        "examples": [
+          {
+            "before": "…and the door closed. It was going to be a long night.\n\n…she counted the money twice. It wasn't enough.\n\n…the engine turned over. Finally.",
+            "after": "…and the door closed behind him, leaving her with the ledger, the cold coffee, and eleven hours until the bank opened."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fic.echo-name",
+      "name": "Character-name echo",
+      "category": "rhythm",
+      "severity": "minor",
+      "matcher": {
+        "type": "structural",
+        "analyzerId": "name-echo",
+        "parameters": {
+          "minOccurrences": 4,
+          "windowSentences": 3
+        }
+      },
+      "doc": {
+        "summary": "The same character name repeated in close succession where a pronoun would serve.",
+        "why": "Models re-anchor the subject constantly rather than trusting pronoun reference, producing 'Sarah walked to the window. Sarah opened it. Sarah looked out.' Human prose leans on pronouns until ambiguity demands otherwise.",
+        "whenItsFine": "When another character is present, repeating the name IS the disambiguation — so a run containing any other name is never flagged. Deliberate anaphora and formal or biblical registers also repeat names on purpose.",
+        "fixes": [
+          "Replace the second and third mentions with pronouns.",
+          "Combine the sentences so one subject governs several verbs."
+        ],
+        "examples": [
+          {
+            "before": "Sarah walked to the window. Sarah opened it. Sarah looked out at the rain.",
+            "after": "Sarah walked to the window, opened it, and looked out at the rain."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fic.fragment-cascade",
+      "name": "Fragment cascade",
+      "category": "rhythm",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "(?:(?:^|(?<=[.!?]\\s))[A-Z][\\w'’]*(?:[ ][\\w'’]+){0,2}[.!?][ ]+){2,}[A-Z][\\w'’]*(?:[ ][\\w'’]+){0,2}[.!?]"
+        ],
+        "ignoreCase": false
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Stacked ultra-short sentences for manufactured emphasis: 'One word. One chance. Everything.'",
+        "why": "Three or more clipped sentences in a row is an inhuman rhythm — no real person drafts this way, because it doesn't match how people think or speak. Models produce it because short sentences score as readable (tropes.fyi).",
+        "whenItsFine": "Action sequences and moments of shock genuinely use fragments; two in a row is punchy, and the rule only fires on three or more.",
+        "fixes": [
+          "Join two of the fragments into one sentence with real syntax.",
+          "Keep the single most forceful fragment and cut the rest."
+        ],
+        "examples": [
+          {
+            "before": "One word. One chance. Everything.",
+            "after": "One word, and she would have exactly one chance to use it."
+          }
+        ]
+      },
+      "saturationDensity": 0.99
+    },
+    {
+      "id": "fic.metaphor-stacking",
+      "name": "Stacked similes",
+      "category": "rhythm",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:like|as if|as though) [^.!?\\n]{4,60}?\\b(?:like|as if|as though)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Two or more similes crowded into one sentence or adjacent clauses.",
+        "why": "Models reach for figurative language to signal literary quality, then stack comparisons that fight each other. Two images in one breath cancel out — the reader pictures neither.",
+        "whenItsFine": "Extended or deliberately compounded comparison is a real technique, and 'like' has plenty of non-simile uses that density gating tolerates.",
+        "fixes": [
+          "Keep the stronger image and delete the other.",
+          "Replace one simile with a concrete detail that does the same work literally."
+        ],
+        "examples": [
+          {
+            "before": "The room felt like a held breath, like a wire drawn tight before it snaps.",
+            "after": "The room felt like a held breath."
+          }
+        ]
+      },
+      "saturationDensity": 0.99
+    },
+    {
+      "id": "fic.participial-tail",
+      "name": "Participial tails",
+      "category": "rhythm",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          ",\\s(?!nothing|something|anything|everything|morning|evening|during|nothing)\\w+ing\\b[^.!?\\n]{0,50},\\s(?!nothing|something|anything|everything|morning|evening|during)\\w+ing\\b",
+          "\\b(?:said|asked|replied|murmured|whispered|answered|added)[^,.!?\\n]{0,20},\\s(?!nothing|something|anything|everything|morning|evening|during)\\w+ing\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 3.3,
+        "minCount": 3
+      },
+      "doc": {
+        "summary": "Habitual trailing '-ing' clauses: 'she said, closing the door, wondering if he had heard.'",
+        "why": "The participial tail lets a model append action and interiority to any sentence without committing to sequence or causation. Used habitually it flattens every beat into simultaneous mush.",
+        "whenItsFine": "One participial phrase is ordinary English and often the most economical construction. Only the habit — several per page — is the tell.",
+        "fixes": [
+          "Make the trailing action its own sentence, in the order it happens.",
+          "Cut the second participle; one trailing clause per sentence is plenty."
+        ],
+        "examples": [
+          {
+            "before": "“Fine,” she said, closing the door, wondering if he had heard.",
+            "after": "“Fine.” She closed the door. He might have heard; she decided she didn't care."
+          }
+        ]
+      },
+      "saturationDensity": 9.9
+    },
+    {
+      "id": "fic.dialogue-adverbs",
+      "name": "Adverbial dialogue tags",
+      "category": "dialogue",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:said|asked|replied|answered|murmured|whispered|muttered|shouted|snapped|hissed|breathed|purred|growled)\\s+(?:she|he|they|[A-Z][\\w'’]+\\s+)?\\w+ly\\b",
+          "\\b(?:she|he|they|[A-Z][\\w'’]+)\\s+(?:murmured|whispered|muttered|purred|growled|hissed|breathed|drawled|intoned)\\s+\\w+ly\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.67,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Said-bookisms carrying adverbs: 'she murmured softly', 'he replied coldly'.",
+        "why": "Models decorate dialogue tags to convey tone they haven't earned in the dialogue itself. The adverb usually restates what the line already does — 'murmured softly' says one thing twice.",
+        "whenItsFine": "An adverb that contradicts or complicates the line ('\"Wonderful,\" she said flatly') does real work. The habit, not the instance, is the tell.",
+        "fixes": [
+          "Cut the adverb and let the dialogue carry the tone; if it can't, rewrite the line.",
+          "Replace the tag with an action beat that shows the manner."
+        ],
+        "examples": [
+          {
+            "before": "\"You could have told me,\" she murmured softly.",
+            "after": "\"You could have told me.\" She did not look up from the sink."
+          }
+        ]
+      },
+      "saturationDensity": 2
+    },
+    {
+      "id": "fic.dialogue-beats-stock",
+      "name": "Stock dialogue beats",
+      "category": "dialogue",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:she|he|they|[A-Z][\\w'’]+)\\s+(?:nodded|smiled|shrugged|sighed|blinked|frowned)\\b",
+          "\\braised (?:an|one|his|her|their) eyebrow\\b",
+          "\\b(?:tilted|cocked) (?:his|her|their) head\\b",
+          "\\bran a hand through (?:his|her|their) hair\\b",
+          "\\bletting out a (?:sigh|laugh)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 3,
+        "minCount": 3
+      },
+      "doc": {
+        "summary": "The same small repertoire of gestures between every line: nodded, smiled, shrugged, raised an eyebrow, ran a hand through his hair.",
+        "why": "LLMs punctuate dialogue with beats drawn from a tiny stock set, so characters spend whole scenes nodding and tilting their heads. Real gesture is specific to the person and the room.",
+        "whenItsFine": "People do nod and smile, and a beat is often exactly what a line of dialogue needs. Only the density — a stock gesture between nearly every exchange — is the problem.",
+        "fixes": [
+          "Give the beat to the setting: what the character does with the objects at hand.",
+          "Delete half the beats; unbroken dialogue is faster and often clearer."
+        ],
+        "examples": [
+          {
+            "before": "He nodded. She smiled. He shrugged and ran a hand through his hair.",
+            "after": "He went on stacking the plates while she talked, and did not stack them any faster."
+          }
+        ]
+      },
+      "saturationDensity": 9
+    },
+    {
+      "id": "fic.purple-lexicon",
+      "name": "Purple description",
+      "category": "description",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\b(?:orbs|raven locks|porcelain skin|alabaster skin|ivory skin)\\b",
+          "\\bimpossibly\\s+\\w+",
+          "\\ba symphony of\\b",
+          "\\b(?:danced across|ghosted over|caressed) (?:her|his|their|the)\\b",
+          "\\bpools of (?:blue|green|brown|amber|liquid)\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Romance-novel filler: 'orbs' for eyes, 'porcelain skin', 'impossibly blue', 'a symphony of', 'danced across'.",
+        "why": "These phrases are so heavily represented in the training data's genre fiction that models reach for them by default. They signal 'literary description' while conveying nothing specific.",
+        "whenItsFine": "Deliberate genre pastiche and heightened romantic registers use this vocabulary knowingly. Once, with intent, is style.",
+        "fixes": [
+          "Say the plain thing: 'orbs' → 'eyes', 'porcelain skin' → whatever her skin actually looks like.",
+          "Replace the ornament with one specific, unexpected detail."
+        ],
+        "examples": [
+          {
+            "before": "Her impossibly green orbs shone against porcelain skin.",
+            "after": "Her eyes were the green of bottle glass, and she knew it."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.air-thick-with",
+      "name": "Atmosphere clichés",
+      "category": "description",
+      "severity": "minor",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bthe air was (?:thick|heavy|charged) with\\b",
+          "\\bsilence (?:hung|stretched|settled)\\b",
+          "\\btension (?:crackled|hung|filled|thickened)\\b",
+          "\\byou could (?:have )?cut the (?:air|tension) with a knife\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.5,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Stock atmosphere: 'the air was thick with tension', 'silence hung heavy', 'tension crackled'.",
+        "why": "Models render mood by declaring it, using a handful of set phrases that appear across every genre in the training data. The room is described, but never this room.",
+        "whenItsFine": "Establishing mood in a line is legitimate craft — the tell is reaching for the same three phrases every scene.",
+        "fixes": [
+          "Show the mood through what people do and avoid doing.",
+          "Anchor it to a specific sensory fact of this particular room."
+        ],
+        "examples": [
+          {
+            "before": "The air was thick with tension. Silence hung heavy between them.",
+            "after": "Neither of them turned the radio back on."
+          }
+        ]
+      },
+      "saturationDensity": 1.5
+    },
+    {
+      "id": "fic.scent-density",
+      "name": "Olfactory overuse",
+      "category": "description",
+      "severity": "info",
+      "matcher": {
+        "type": "regex",
+        "patterns": [
+          "\\bthe (?:scent|smell|aroma|odou?r) of\\b",
+          "\\b(?:scent|smell|aroma) (?:hung|filled|wafted|drifted|lingered|permeated)\\b",
+          "\\bsmelled of\\b"
+        ]
+      },
+      "frequency": {
+        "per1000Words": 0.33,
+        "minCount": 2
+      },
+      "doc": {
+        "summary": "Scent imagery on nearly every page: 'the smell of rain', 'the aroma of coffee filled the room'.",
+        "why": "StoryScope finds olfactory imagery in 82% of AI stories versus 57% of human ones. Models learned that smell reads as immersive sensory writing and apply it everywhere, often in the same 'the scent of X hung in the air' frame.",
+        "whenItsFine": "Scent is powerful and underused by many writers — this is a density rule precisely because a few well-placed smells are good craft, not slop.",
+        "fixes": [
+          "Keep the two or three smells that matter to this character and cut the rest.",
+          "Vary the construction; not every smell needs to hang, fill, or waft."
+        ],
+        "examples": [
+          {
+            "before": "The scent of rain hung in the air. The aroma of coffee filled the kitchen. The smell of woodsmoke drifted in.",
+            "after": "The kitchen smelled of yesterday's coffee, which told her he had not been home."
+          }
+        ]
+      },
+      "saturationDensity": 1
+    }
+  ],
+  "discourse": [
+    {
+      "id": "disc.theme-overexplained",
+      "name": "Over-explained themes and moralizing endings",
+      "prompt": "Does the chapter state its own meaning, or end by telling the reader what it meant? Cite the passages that moralize.",
+      "source": "StoryScope: AI states the lesson in 77% of stories vs 52% for humans."
+    },
+    {
+      "id": "disc.plot-tidiness",
+      "name": "Single-track plot, protagonist-driven resolution",
+      "prompt": "Are there subplots or complications not driven by the protagonist? Does every thread resolve tidily?",
+      "source": "StoryScope: 79% of AI stories have no subplots vs 57% of human stories."
+    },
+    {
+      "id": "disc.linear-chronology",
+      "name": "Strictly linear chronology",
+      "prompt": "Does the narrative use flashback, delayed revelation, or non-linear ordering anywhere, or is it strictly sequential?",
+      "source": "StoryScope: humans use nonlinearity to delay revelations; AI rarely does."
+    },
+    {
+      "id": "disc.moral-clarity",
+      "name": "Morally unambiguous protagonist",
+      "prompt": "Is the protagonist ever wrong in a way the text does not excuse? Cite moments of genuine moral ambiguity, or note their absence.",
+      "source": "StoryScope."
+    },
+    {
+      "id": "disc.vague-allusion",
+      "name": "Vague allusions instead of named specifics",
+      "prompt": "Does the chapter name real works, places, brands, and songs, or gesture at 'an old song' and 'a famous painting'?",
+      "source": "StoryScope."
+    },
+    {
+      "id": "disc.reader-address",
+      "name": "No fourth-wall breaks or reader address",
+      "prompt": "Does the narration ever acknowledge itself or the reader? Note whether the register would support it.",
+      "source": "StoryScope."
+    },
+    {
+      "id": "disc.dialogue-as-debate",
+      "name": "Dialogue used for philosophical debate",
+      "prompt": "Do characters speak to exchange positions rather than to get something from each other? Cite exchanges with no want behind them.",
+      "source": "StoryScope."
+    },
+    {
+      "id": "disc.density-relevance-tone",
+      "name": "Information density, relevance, and tone",
+      "prompt": "Rate the chapter on information density, relevance to the story's promise, and tonal consistency; cite the weakest passage for each.",
+      "source": "Shaib et al., Measuring AI Slop in Text — the dimensions human slop judgments correlate with most strongly."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+**Key highlights:** the launch beat every internal number.
+---
+**Performance:** lazy loading of expensive resources.
+---
+Speed: the parser finishes in forty milliseconds.
+Memory: the working set stays under a gigabyte.
+Cost: the cluster bill dropped by half.
+Support: two engineers now cover what took six.

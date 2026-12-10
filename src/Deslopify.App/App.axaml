@@ -1,0 +1,24 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Deslopify.App.App"
+             RequestedThemeVariant="Default">
+
+  <Application.Styles>
+    <!-- The accent for Fluent's own controls (check boxes, switches, focus, selection).
+         It has to be set here: FluentTheme resolves SystemAccentColor from its own scope,
+         so an override in DeslopifyTheme.axaml never reaches them. Keep these two in step
+         with DsAccentBrush there. -->
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#4B4FD9" />
+        <ColorPaletteResources x:Key="Dark" Accent="#5357E8" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <!-- Without this the TextEditor has no control template: it renders nothing and
+         cannot take focus, so the editor silently refuses input. -->
+    <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    <!-- The redesign's colours and ds-* styles. After the two above on purpose. -->
+    <StyleInclude Source="avares://Deslopify.App/Themes/DeslopifyTheme.axaml" />
+  </Application.Styles>
+
+</Application>

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+# A second push to the same branch cancels the first: nobody needs the results of a
+# superseded commit.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # Report every platform's result. A Linux-only failure is information, not a reason
+      # to hide whether macOS passed.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # The solution is Deslopify.slnx; SDK 10 reads it natively.
+      - name: Restore
+        run: dotnet restore Deslopify.slnx
+
+      - name: Build
+        run: dotnet build Deslopify.slnx --no-restore
+
+      # Debug on purpose. PerformanceTests asserts SPEC §4.2's 250 ms budget only in
+      # Release; shared CI runners have no timing guarantees, so asserting it here would
+      # produce flaky failures that say nothing about the code. Debug runs the same test
+      # against a 1,000 ms smoke threshold, which still catches an algorithmic regression.
+      # The real budget is checked locally in Release before a release.
+      - name: Test
+        run: dotnet test Deslopify.slnx --no-build --verbosity normal

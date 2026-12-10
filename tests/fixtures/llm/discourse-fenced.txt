@@ -1,0 +1,15 @@
+Here is my review of the chapter:
+
+```json
+{
+  "observations": [
+    {
+      "itemId": "disc.linear-chronology",
+      "observation": "The chapter runs strictly forward from the phone call to the funeral. Nothing is withheld and re-placed.",
+      "citations": ["At six he left the house.", "By nine they were all standing in the rain."]
+    }
+  ]
+}
+```
+
+Let me know if you would like me to look at anything else.

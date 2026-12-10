@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to add a rule
+    url: https://github.com/davealaw/deslopify-editor/blob/main/CONTRIBUTING.md#adding-a-rule
+    about: Rules are data — a JSON edit and two fixture files, no C# required. If you'd rather send the rule than describe it, start here.
+  - name: How the thresholds were measured
+    url: https://github.com/davealaw/deslopify-editor/blob/main/docs/calibration.md
+    about: Before reporting that a rule fires too often or too rarely, this explains where its number came from and what the measurement does not establish.

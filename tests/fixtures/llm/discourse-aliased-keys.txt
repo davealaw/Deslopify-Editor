@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "id": "disc.dialogue-as-debate", "text": "The kitchen exchange is two positions being stated at each other; neither speaker wants anything from the other.", "quote": "\"Freedom isn't a place,\" she said. \"It's a practice.\"" },
+    { "checklistItem": "disc.reader-address", "note": "The narration never acknowledges itself, and the close third register would not obviously support it." }
+  ]
+}
