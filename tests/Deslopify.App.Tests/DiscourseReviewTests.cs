@@ -546,6 +546,7 @@ public class DiscourseReviewTests : IDisposable
         Assert.Equal("disc.plot-tidiness", stored.ItemId);
 
         // A fresh window, as after a restart: the mark is applied to the next report.
+        await first.QuitAsync();
         var second = new MainWindow(new MainViewModel(new AnalysisService(), provider.AsService()));
         second.Show();
         await second.OpenDocumentAsync(path);

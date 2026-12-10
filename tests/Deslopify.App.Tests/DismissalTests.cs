@@ -59,6 +59,7 @@ public class DismissalTests : IDisposable
         await first.DismissSelectedAsync();
 
         Assert.True(File.Exists(DismissalStore.SidecarPathFor(path)));
+        await first.QuitAsync();
 
         // A fresh session on the same file restores the dismissal.
         var second = new MainWindow(new MainViewModel());

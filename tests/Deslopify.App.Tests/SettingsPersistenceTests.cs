@@ -79,7 +79,7 @@ public class SettingsPersistenceTests
         first.ViewModel.LlmSettings.SelectedPreset = ProviderPreset.For(ProviderKind.Ollama);
         first.ViewModel.LlmSettings.Model = "gemma3:27b";
         first.ViewModel.LlmSettings.TimeoutSeconds = 300;
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         // Session two: a fresh window loads from disk.
         var second = NewWindow();
@@ -155,7 +155,7 @@ public class SettingsPersistenceTests
             node.SetEnabled(chosen.Contains(node.Rule.Id), notify: false);
         first.ViewModel.RuleTree.NotifyChanged();
         first.ViewModel.SaveCurrentFilterAsPreset("Beat sweep");
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         // Session two: a fresh window, filter wound back to everything, preset re-applied.
         var second = NewWindow();
@@ -238,7 +238,7 @@ public class SettingsPersistenceTests
         var mine = first.ViewModel.SaveCurrentFilterAsPreset("Temporary")!;
         await first.FlushPendingWritesAsync();
         first.ViewModel.DeletePreset(mine);
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         var second = NewWindow();
         await second.LoadSettingsAsync();

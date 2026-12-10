@@ -103,7 +103,7 @@ public class ProviderMemoryTests
         first.ViewModel.LlmSettings.Model = "gemma3:27b";
         first.ViewModel.LlmSettings.SelectedPreset = ProviderPreset.For(ProviderKind.LmStudio);
         first.ViewModel.LlmSettings.Model = "openprose-2-flash";
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         var second = new MainWindow(new MainViewModel(new AnalysisService(), new FakeLlmProvider().AsService()));
         second.Show();

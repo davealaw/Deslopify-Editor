@@ -38,7 +38,7 @@ public class ApiKeyPerProviderTests
         first.ViewModel.LlmSettings.ApiKey = "sk-or-123";
         Choose(first, ProviderKind.Ollama);
         Assert.Null(first.ViewModel.Llm.Configuration.ApiKey);   // never sent to the local one
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         var second = await LoadedWindowAsync();
         Choose(second, ProviderKind.OpenRouter);
@@ -88,7 +88,7 @@ public class ApiKeyPerProviderTests
         Choose(window, ProviderKind.Anthropic);
         window.ViewModel.LlmSettings.ApiKey = "sk-ant-456";
         window.ViewModel.LlmSettings.ApiKey = string.Empty;
-        await window.FlushPendingWritesAsync();
+        await window.QuitAsync();
 
         var second = await LoadedWindowAsync();
         Assert.Equal(string.Empty, second.ViewModel.LlmSettings.ApiKey);

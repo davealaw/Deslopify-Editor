@@ -161,7 +161,7 @@ public class ThemeAndRecentFilesTests : IDisposable
         var first = NewWindow();
         await first.LoadSettingsAsync();
         first.ViewModel.Theme = AppTheme.Dark;
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         var second = NewWindow();
         await second.LoadSettingsAsync();
@@ -286,14 +286,14 @@ public class ThemeAndRecentFilesTests : IDisposable
         var first = NewWindow();
         await first.LoadSettingsAsync();
         await first.OpenDocumentAsync(WriteFile("chapter.txt", Prose));
-        await first.FlushPendingWritesAsync();
+        await first.QuitAsync();
 
         var second = NewWindow();
         await second.LoadSettingsAsync();
         Assert.Single(second.ViewModel.RecentFiles);
 
         second.ViewModel.ClearRecentFiles();
-        await second.FlushPendingWritesAsync();
+        await second.QuitAsync();
 
         var third = NewWindow();
         await third.LoadSettingsAsync();
