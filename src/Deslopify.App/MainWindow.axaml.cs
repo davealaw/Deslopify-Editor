@@ -1184,6 +1184,25 @@ public partial class MainWindow : Window
     /// would actually be lost, so it asks. Both exist on purpose: the banner is there for the
     /// twenty minutes of work, this is there for the second that ends it.
     /// </summary>
+    /// <summary>
+    /// TEST TEARDOWN ONLY. Closes the window without asking and without writing anything,
+    /// and stops every timer so nothing it armed can fire later.
+    ///
+    /// Headless tests share one UI thread, so a window a test left open went on living into
+    /// the tests after it, and its debounced layout save could land in the middle of one of
+    /// them — overwriting the settings file that test had just prepared. Closing alone does
+    /// not stop a <see cref="DispatcherTimer"/>; that is why this exists rather than Close().
+    /// </summary>
+    internal void CloseForTestTeardown()
+    {
+        _suppressSaves = true;
+        _layoutSaveTimer.Stop();
+        _autoAnalyzeTimer.Stop();
+        _chapterReviewTimer.Stop();
+        _closeConfirmed = true;
+        Close();
+    }
+
     private void OnWindowClosing(object? sender, WindowClosingEventArgs e)
     {
         // Before the fast-path check, so a geometry change still sitting in the debounce timer
