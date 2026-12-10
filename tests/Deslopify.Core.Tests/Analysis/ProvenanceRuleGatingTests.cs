@@ -81,11 +81,11 @@ public class ProvenanceRuleGatingTests
 
         // Guard the experiment: the filler must be silent for this rule, or "it fired"
         // would prove nothing about the planted occurrence.
-        var control = Analyzer.Analyze(Filler.Value, rules);
+        var control = CompleteAnalysis.Of(Filler.Value, rules);
         Assert.True(control.IsComplete);
         Assert.Empty(control.Findings);
 
-        var result = Analyzer.Analyze(Filler.Value + sample + "\n", rules);
+        var result = CompleteAnalysis.Of(Filler.Value + sample + "\n", rules);
         Assert.True(result.IsComplete);
 
         Assert.NotEmpty(result.Findings);

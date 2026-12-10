@@ -28,7 +28,7 @@ public class SlopScoreCalculatorTests
     {
         // 100 words, one "alpha" → density 10/1000 → norm 1.0 at saturation 10.
         var filler = string.Join(" ", Enumerable.Repeat("word", 99));
-        var result = Analyzer.Analyze("alpha " + filler, TwoRuleSet());
+        var result = CompleteAnalysis.Of("alpha " + filler, TwoRuleSet());
 
         // Σweights = 2.0 (major) + 0.5 (info); contribution = 1.0 × 2.0.
         Assert.Equal(100 * 2.0 / 2.5, result.Score.Sdi, precision: 5);
@@ -41,7 +41,7 @@ public class SlopScoreCalculatorTests
     [Fact]
     public void Norm_is_clamped_at_one()
     {
-        var result = Analyzer.Analyze("alpha alpha alpha alpha alpha", TwoRuleSet());
+        var result = CompleteAnalysis.Of("alpha alpha alpha alpha alpha", TwoRuleSet());
         Assert.Equal(1.0, result.Score.Breakdown.Single().Normalized);
         Assert.True(result.Score.Sdi <= 100);
     }
@@ -49,7 +49,7 @@ public class SlopScoreCalculatorTests
     [Fact]
     public void Empty_text_scores_zero()
     {
-        var result = Analyzer.Analyze("nothing to see here", TwoRuleSet());
+        var result = CompleteAnalysis.Of("nothing to see here", TwoRuleSet());
         Assert.Equal(0, result.Score.Sdi);
         Assert.Empty(result.Score.Breakdown);
     }
@@ -69,7 +69,7 @@ public class SlopScoreCalculatorTests
           ]
         }
         """)]);
-        var result = Analyzer.Analyze("alpha beta gamma delta", gated);
+        var result = CompleteAnalysis.Of("alpha beta gamma delta", gated);
 
         var contribution = result.Score.Breakdown.Single();
         Assert.True(contribution.Suppressed);
@@ -92,7 +92,7 @@ public class SlopScoreCalculatorTests
         }
         """);
         var text = string.Join(" ", Enumerable.Repeat("the the the the", 10));
-        var result = Analyzer.Analyze(text, RuleSet.Create([pack]));
+        var result = CompleteAnalysis.Of(text, RuleSet.Create([pack]));
 
         var contribution = result.Score.Breakdown.Single();
         Assert.Equal(1.0, contribution.Normalized);

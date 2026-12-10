@@ -29,7 +29,7 @@ public class AnalyzerTests
     {
         var rules = SingleRuleSet("""{ "type": "regex", "patterns": ["\\bnot just\\b"] }""");
         var text = "This is not just a tool. It is not just a paradigm.";
-        var result = Analyzer.Analyze(text, rules);
+        var result = CompleteAnalysis.Of(text, rules);
 
         Assert.Equal(2, result.Findings.Count);
         var first = result.Findings[0];
@@ -45,7 +45,7 @@ public class AnalyzerTests
     public void Lexicon_rule_matches_words_and_phrases_case_insensitively()
     {
         var rules = SingleRuleSet("""{ "type": "lexicon", "entries": ["delve", "testament to"] }""");
-        var result = Analyzer.Analyze("A Testament To greatness. We delve deep. Delderfield is fine.", rules);
+        var result = CompleteAnalysis.Of("A Testament To greatness. We delve deep. Delderfield is fine.", rules);
 
         Assert.Equal(2, result.Findings.Count);
         Assert.Equal("Testament To", result.Findings[0].MatchedText);
@@ -57,11 +57,11 @@ public class AnalyzerTests
     {
         var text = "Delving into delves, she delved. Delverton stayed put.";
 
-        var plain = Analyzer.Analyze(text,
+        var plain = CompleteAnalysis.Of(text,
             SingleRuleSet("""{ "type": "lexicon", "entries": ["delve"] }"""));
         Assert.Empty(plain.Findings);   // no exact "delve" in the text
 
-        var inflected = Analyzer.Analyze(text,
+        var inflected = CompleteAnalysis.Of(text,
             SingleRuleSet("""{ "type": "lexicon", "entries": ["delve"], "inflections": true }"""));
         Assert.Equal(["Delving", "delves", "delved"], inflected.Findings.Select(f => f.MatchedText));
     }
@@ -76,7 +76,7 @@ public class AnalyzerTests
     public void Findings_are_sorted_by_position()
     {
         var rules = SingleRuleSet("""{ "type": "regex", "patterns": ["beta", "alpha"] }""");
-        var result = Analyzer.Analyze("alpha then beta", rules);
+        var result = CompleteAnalysis.Of("alpha then beta", rules);
         Assert.Equal(["alpha", "beta"], result.Findings.Select(f => f.MatchedText));
     }
 
@@ -84,7 +84,7 @@ public class AnalyzerTests
     public void Identical_spans_from_multiple_patterns_are_reported_once()
     {
         var rules = SingleRuleSet("""{ "type": "regex", "patterns": ["\\bdelve\\b", "delve"] }""");
-        var result = Analyzer.Analyze("We delve in.", rules);
+        var result = CompleteAnalysis.Of("We delve in.", rules);
         Assert.Single(result.Findings);
     }
 
@@ -93,8 +93,8 @@ public class AnalyzerTests
     {
         var rules = SingleRuleSet("""{ "type": "lexicon", "entries": ["delve", "tapestry"] }""");
         var text = "A tapestry of delves. We delve into the rich tapestry again and again.";
-        var first = Analyzer.Analyze(text, rules);
-        var second = Analyzer.Analyze(text, rules);
+        var first = CompleteAnalysis.Of(text, rules);
+        var second = CompleteAnalysis.Of(text, rules);
         Assert.Equal(first.Findings, second.Findings);
         Assert.Equal(first.WordCount, second.WordCount);
     }
@@ -117,7 +117,7 @@ public class AnalyzerTests
         """;
         var pack = RulePackLoader.LoadFromJson(json);
         var rules = RuleSet.Create([pack], r => r.Id == "test.a");
-        var result = Analyzer.Analyze("alpha beta", rules);
+        var result = CompleteAnalysis.Of("alpha beta", rules);
         Assert.Single(result.Findings);
         Assert.Equal("test.a", result.Findings[0].RuleId);
     }

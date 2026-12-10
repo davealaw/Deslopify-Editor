@@ -20,7 +20,7 @@ public class DocumentSnapshotTests
     private static double AnalyzeSdi(string fixture)
     {
         var text = File.ReadAllText(Path.Combine(RepoPaths.DocumentFixtures, fixture));
-        return Analyzer.Analyze(text, GeneralRules.Value).Score.Sdi;
+        return CompleteAnalysis.Of(text, GeneralRules.Value).Score.Sdi;
     }
 
     private static Dictionary<string, double> Expected() =>
@@ -64,7 +64,7 @@ public class DocumentSnapshotTests
     public void Human_excess_fires_findings_but_gates_keep_them_quiet()
     {
         var text = File.ReadAllText(Path.Combine(RepoPaths.DocumentFixtures, "persuasion-excerpt.txt"));
-        var result = Analyzer.Analyze(text, GeneralRules.Value);
+        var result = CompleteAnalysis.Of(text, GeneralRules.Value);
         Assert.True(result.IsComplete);
 
         var gatedRuleIds = GeneralRules.Value.Rules

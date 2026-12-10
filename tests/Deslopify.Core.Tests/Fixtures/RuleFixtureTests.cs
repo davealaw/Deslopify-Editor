@@ -63,19 +63,7 @@ public class RuleFixtureTests
     {
         var rules = RuleSet.Create(Packs.Value, r => r.Id == ruleId);
         Assert.Single(rules.Rules);
-        var result = Analyzer.Analyze(sample, rules);
-
-        // The regex timeout is wall-clock. On a loaded machine a thread can sit unscheduled long
-        // enough to hit it while matching one short sentence. That kind of stall does not recur, so
-        // one retry absorbs it; a genuinely pathological pattern times out again and fails below.
-        if (!result.IsComplete)
-            result = Analyzer.Analyze(sample, rules);
-
-        Assert.True(result.IsComplete,
-            $"Regex timeout during {ruleId} fixture run — the analysis was partial, so this " +
-            "test proves nothing. Timed out: " +
-            string.Join(", ", result.TimedOutPatterns.Select(t => $"{t.RuleId} `{t.Pattern}`")));
-        return result.Findings;
+        return CompleteAnalysis.Of(sample, rules).Findings;
     }
 
     private static TheoryData<string, string> LoadSamples(string fileName)
